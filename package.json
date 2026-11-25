@@ -1,0 +1,20 @@
+{
+  "name": "maata-chalu",
+  "version": "1.0.0",
+  "description": "Voice-first health reminder system for rural Telangana and ASHA workers",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "telangana",
+    "asha",
+    "voice-first",
+    "health-reminder",
+    "telugu",
+    "hackathon-mvp"
+  ],
+  "author": "Maata Chalu Team",
+  "license": "MIT"
+}
