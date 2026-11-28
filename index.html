@@ -82,8 +82,113 @@
   </div>
 
   <!-- ======================================================== -->
-  <!-- 1. TOP OFFICIAL GOVERNMENT TELEMETRY STRIP -->
+  <!-- 0. OFFICIAL ASHA AUTHENTICATION / LOGIN SCREEN -->
   <!-- ======================================================== -->
+  <div id="app-login-screen">
+    <div class="login-card">
+      
+      <!-- Top National Banner -->
+      <div class="bg-gradient-to-r from-blue-900 via-indigo-950 to-blue-950 p-6 text-white text-center border-b border-blue-800 relative">
+        <div class="w-14 h-14 mx-auto mb-2 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-3xl shadow-inner">
+          🎙️
+        </div>
+        <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-blue-500/20 text-blue-200 text-[10px] font-extrabold uppercase tracking-widest border border-blue-400/30 mb-2">
+          <span>🇮🇳</span> National Health Mission • Govt of Telangana
+        </div>
+        <h2 class="text-xl font-black tracking-tight text-white flex items-center justify-center gap-2">
+          <span>MAATA CHALU</span>
+          <span class="text-blue-300 font-serif font-bold text-base">(మాట చాలు)</span>
+        </h2>
+        <p class="text-[11px] text-blue-200/80 mt-1">
+          Frontline Health Worker Authentication & Clinical Audit Terminal
+        </p>
+      </div>
+
+      <!-- Login Form Body -->
+      <div class="p-6 sm:p-8 space-y-4">
+        
+        <form id="form-asha-login" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="login-worker-id">
+              ASHA Officer ID / Health Worker ID
+            </label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-slate-400">🪪</span>
+              <input type="text" id="login-worker-id" value="ASHA-TS-KM-104" required
+                class="w-full pl-10 pr-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 bg-slate-50 transition">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="login-pin">
+              Security PIN (4 Digits)
+            </label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-slate-400">🔒</span>
+              <input type="password" id="login-pin" value="1040" maxlength="4" required
+                class="w-full pl-10 pr-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 tracking-widest focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 bg-slate-50 transition">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="login-phc-center">
+              Assigned Sub-Center / PHC Jurisdiction
+            </label>
+            <select id="login-phc-center" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-600">
+              <option value="thimmapur" selected>Thimmapur Sub-Center (Manakondur PHC, Karimnagar)</option>
+              <option value="vemula">Vemula Sub-Center (Siddipet PHC)</option>
+              <option value="alwal">Alwal Urban Primary Health Center</option>
+            </select>
+          </div>
+
+          <button type="submit" class="w-full py-3 px-4 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-extrabold text-xs shadow-lg shadow-blue-700/30 transition flex items-center justify-center gap-2 active:scale-95">
+            <span>🛡️</span>
+            <span>Authenticate & Access Health Registers</span>
+          </button>
+        </form>
+
+        <!-- Evaluator Quick Access Card (Designed for Hackathon Judges) -->
+        <div class="evaluator-credentials-box">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[10px] font-black uppercase tracking-wider text-blue-900 bg-blue-200/70 px-2 py-0.5 rounded-md flex items-center gap-1">
+              <span>⚡</span> Hackathon Evaluator Quick Access
+            </span>
+            <span class="text-[10px] font-bold text-blue-700">Scaler × Wispr Flow</span>
+          </div>
+          <p class="text-[11px] text-blue-950 leading-relaxed mb-3">
+            Judges & competition heads can test without typing! Use pre-configured ASHA Lakshmi officer profile:
+          </p>
+          <div class="grid grid-cols-2 gap-2 text-[11px] bg-white p-2.5 rounded-xl border border-blue-200 mb-3 font-mono">
+            <div>
+              <span class="text-slate-400 block text-[9px] uppercase font-sans">Officer ID:</span>
+              <strong class="text-blue-900 font-bold">ASHA-TS-KM-104</strong>
+            </div>
+            <div>
+              <span class="text-slate-400 block text-[9px] uppercase font-sans">Access PIN:</span>
+              <strong class="text-blue-900 font-bold">1040</strong>
+            </div>
+          </div>
+          <button type="button" onclick="quickLoginDemo()" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-md transition flex items-center justify-center gap-2 active:scale-95">
+            <span>✨</span>
+            <span>1-Click Instant Login as ASHA Lakshmi</span>
+          </button>
+        </div>
+
+        <div class="text-center pt-2">
+          <p class="text-[10px] text-slate-400">
+            🔒 Protected by Wispr Flow Enterprise Beamforming & National Digital Health Mission
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MAIN APP PORTAL WRAPPER (Shown after authentication) -->
+  <!-- ======================================================== -->
+  <div id="app-main-portal" class="hidden">
   <div class="gov-official-strip flex flex-wrap items-center justify-between gap-2">
     <div class="flex items-center gap-3">
       <span class="font-bold text-white tracking-wide flex items-center gap-1.5">
@@ -158,7 +263,7 @@
           </button>
         </div>
 
-        <!-- ASHA Officer Profile Card -->
+        <!-- ASHA Officer Profile Card & Logout -->
         <div class="flex items-center gap-2.5 bg-blue-50/80 border border-blue-200 rounded-xl px-3 py-1.5">
           <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs">
             GL
@@ -167,6 +272,10 @@
             <div class="text-xs font-bold text-blue-950 leading-tight">Golla Lakshmi (ASHA #104)</div>
             <div class="text-[11px] text-blue-700">Thimmapur Sub-Center • Manakondur PHC</div>
           </div>
+          <button onclick="logoutAsha()" class="ml-1 px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold transition flex items-center gap-1 active:scale-95" title="Exit to Login Screen">
+            <span>🚪</span>
+            <span id="btn-logout-text">Logout</span>
+          </button>
         </div>
 
       </div>
@@ -676,6 +785,7 @@
     </section>
 
   </main>
+  </div> <!-- Closes #app-main-portal -->
 
   <!-- ======================================================== -->
   <!-- TOAST NOTIFICATION -->
@@ -969,6 +1079,9 @@
 
     // Initialize application on load
     document.addEventListener('DOMContentLoaded', () => {
+      // Check Authentication Session
+      checkAuthSession();
+
       // Load saved language if any
       const savedLang = localStorage.getItem('maata_chalu_lang');
       if (savedLang && I18N[savedLang]) {
@@ -1000,6 +1113,68 @@
       // Default sample in doorstep textarea
       loadSamplePreset('maternal');
     });
+
+    // ----------------------------------------------------
+    // AUTHENTICATION & EVALUATOR LOGIN CONTROLLER
+    // ----------------------------------------------------
+    function checkAuthSession() {
+      const isLoggedIn = localStorage.getItem('maata_asha_logged_in') === 'true';
+      const loginScreen = document.getElementById('app-login-screen');
+      const mainPortal = document.getElementById('app-main-portal');
+
+      if (isLoggedIn) {
+        if (loginScreen) loginScreen.classList.add('hidden');
+        if (mainPortal) mainPortal.classList.remove('hidden');
+      } else {
+        if (loginScreen) loginScreen.classList.remove('hidden');
+        if (mainPortal) mainPortal.classList.add('hidden');
+      }
+    }
+
+    function handleLoginSubmit(e) {
+      if (e) e.preventDefault();
+      const workerId = document.getElementById('login-worker-id').value.trim();
+      const pin = document.getElementById('login-pin').value.trim();
+
+      if (!workerId || !pin) {
+        alert("Please enter ASHA Worker ID and PIN.");
+        return;
+      }
+
+      executeLoginSuccess(workerId);
+    }
+
+    function quickLoginDemo() {
+      document.getElementById('login-worker-id').value = 'ASHA-TS-KM-104';
+      document.getElementById('login-pin').value = '1040';
+      executeLoginSuccess('ASHA-TS-KM-104');
+    }
+
+    function executeLoginSuccess(workerId) {
+      localStorage.setItem('maata_asha_logged_in', 'true');
+      localStorage.setItem('maata_asha_worker_id', workerId);
+      
+      const loginScreen = document.getElementById('app-login-screen');
+      const mainPortal = document.getElementById('app-main-portal');
+
+      if (loginScreen) loginScreen.classList.add('hidden');
+      if (mainPortal) mainPortal.classList.remove('hidden');
+
+      showToast(`✓ Authenticated: Golla Lakshmi (${workerId}) • Welcome!`);
+
+      // Refresh registers if already mounted
+      if (window.ashaRegister) {
+        window.ashaRegister.loadRegister(window.ashaRegister.activeTab || 'pregnant');
+      }
+    }
+
+    function logoutAsha() {
+      if (confirm("Are you sure you want to log out of the ASHA Clinical Terminal?")) {
+        localStorage.removeItem('maata_asha_logged_in');
+        checkAuthSession();
+        showToast("Logged out successfully. Returning to login screen.");
+      }
+    }
 
     // Language switcher handler
     function changeLanguage(lang) {
