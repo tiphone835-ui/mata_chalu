@@ -1,0 +1,7 @@
+node_modules
+.git
+.DS_Store
+*.log
+activity_03_draft.txt
+scratch_count.txt
+scratch_count_800.txt

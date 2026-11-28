@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: maata-chalu-app
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      # Secret keys are NOT required to start or evaluate the app.
+      # If you have a Wispr Flow API key, you can optionally supply it:
+      - WISPR_FLOW_API_KEY=${WISPR_FLOW_API_KEY:-}
+    restart: unless-stopped
