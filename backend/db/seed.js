@@ -16,6 +16,15 @@ function seedDatabase() {
     DELETE FROM patients;
     DELETE FROM households;
     DELETE FROM asha_workers;
+    DELETE FROM users;
+    DELETE FROM user_roles;
+    DELETE FROM village_phc_mapping;
+    DELETE FROM health_facilities;
+    DELETE FROM villages;
+    DELETE FROM blocks;
+    DELETE FROM sub_districts;
+    DELETE FROM districts;
+    DELETE FROM states;
   `);
 
   const today = new Date().toISOString().split('T')[0];
@@ -218,7 +227,93 @@ function seedDatabase() {
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `, ['reg_4', 'asha_1', 'p_ravi', 'hiv', today, 'ప్రత్యేక నియమిత చికిత్స (ART)', 'missed', 'voice reply', 'rem_ravi_3', 'వరుసగా రెండు రోజులు మిస్ అయ్యారు. గృహ సందర్శన అవసరం.']);
 
-  console.log('✓ Maata Chalu SQLite database seeded successfully!');
+  // ========================================================
+  // 9. DeFRID / LGD ADMINISTRATIVE HIERARCHY & ROLES SEEDING
+  // ========================================================
+  
+  // States (LGD Code mapped)
+  db.run(`
+    INSERT INTO states (id, name, state_code, lgd_code) VALUES
+    ('st_telangana', 'Telangana', 'TS', '36'),
+    ('st_andhra', 'Andhra Pradesh', 'AP', '28'),
+    ('st_karnataka', 'Karnataka', 'KA', '29'),
+    ('st_tamilnadu', 'Tamil Nadu', 'TN', '33'),
+    ('st_maharashtra', 'Maharashtra', 'MH', '27'),
+    ('st_uttarpradesh', 'Uttar Pradesh', 'UP', '09')
+  `);
+
+  // Districts
+  db.run(`
+    INSERT INTO districts (id, state_id, name, district_code, lgd_code) VALUES
+    ('dist_karimnagar', 'st_telangana', 'Karimnagar', 'TS-KM', '506'),
+    ('dist_siddipet', 'st_telangana', 'Siddipet', 'TS-SD', '684'),
+    ('dist_hyderabad', 'st_telangana', 'Hyderabad', 'TS-HYD', '505')
+  `);
+
+  // Sub-Districts (Mandals / Taluks)
+  db.run(`
+    INSERT INTO sub_districts (id, district_id, name, sub_district_type, lgd_code) VALUES
+    ('sub_manakondur', 'dist_karimnagar', 'Manakondur', 'MANDAL', '04618'),
+    ('sub_chigurumamidi', 'dist_karimnagar', 'Chigurumamidi', 'MANDAL', '04619'),
+    ('sub_thimmapur', 'dist_karimnagar', 'Thimmapur', 'MANDAL', '04620')
+  `);
+
+  // Blocks
+  db.run(`
+    INSERT INTO blocks (id, district_id, name, lgd_code) VALUES
+    ('blk_manakondur', 'dist_karimnagar', 'Manakondur CD Block', 'B04618')
+  `);
+
+  // Villages (with official LGD codes)
+  db.run(`
+    INSERT INTO villages (id, sub_district_id, name, lgd_code) VALUES
+    ('vil_thimmapur', 'sub_manakondur', 'Thimmapur', '572450'),
+    ('vil_kothapalli', 'sub_manakondur', 'Kothapalli', '572451'),
+    ('vil_chenjarla', 'sub_manakondur', 'Chenjarla', '572452'),
+    ('vil_sundaragiri', 'sub_chigurumamidi', 'Sundaragiri', '572453'),
+    ('vil_mulkanoor', 'sub_chigurumamidi', 'Mulkanoor', '572454')
+  `);
+
+  // Health Facilities (HFR - Health Facility Registry ABDM standard)
+  db.run(`
+    INSERT INTO health_facilities (id, hfr_id, name, facility_type, district_id, sub_district_id) VALUES
+    ('fac_thimmapur_sub', 'IN360400891', 'Thimmapur Ayushman Arogya Mandir (Sub-Center)', 'SUB_CENTER', 'dist_karimnagar', 'sub_manakondur'),
+    ('fac_manakondur_phc', 'IN360400123', 'Manakondur Primary Health Centre (PHC)', 'PHC', 'dist_karimnagar', 'sub_manakondur'),
+    ('fac_chigurumamidi_chc', 'IN360400455', 'Chigurumamidi Community Health Centre (CHC)', 'CHC', 'dist_karimnagar', 'sub_chigurumamidi'),
+    ('fac_karimnagar_dh', 'IN360400010', 'Karimnagar District Headquarters Hospital', 'AREA_HOSPITAL', 'dist_karimnagar', NULL)
+  `);
+
+  // Village-to-Health-Facility Mapping (Crucial: 1 village maps to multiple facilities)
+  db.run(`
+    INSERT INTO village_phc_mapping (id, village_id, health_facility_id, is_primary_facility) VALUES
+    ('vpm_1', 'vil_thimmapur', 'fac_thimmapur_sub', 1),
+    ('vpm_2', 'vil_thimmapur', 'fac_manakondur_phc', 0),
+    ('vpm_3', 'vil_thimmapur', 'fac_karimnagar_dh', 0),
+    ('vpm_4', 'vil_kothapalli', 'fac_manakondur_phc', 1),
+    ('vpm_5', 'vil_sundaragiri', 'fac_chigurumamidi_chc', 1)
+  `);
+
+  // User Roles
+  db.run(`
+    INSERT INTO user_roles (id, role_key, role_name, description, permissions) VALUES
+    ('role_asha', 'ASHA', 'Accredited Social Health Activist (ASHA)', 'Doorstep health visit logging, family reminders, registers', '["REGISTERS_WRITE", "REMINDERS_CALL", "VOICE_INPUT"]'),
+    ('role_anm', 'ANM', 'Auxiliary Nurse Midwife (ANM)', 'Sub-center immunization oversight, clinical referral escalation', '["REGISTERS_VERIFY", "IMMUNIZATION_APPROVE", "REFERRAL_TRIAGE"]'),
+    ('role_mo', 'DOCTOR', 'Medical Officer / Doctor (MBBS)', 'Clinical diagnostic verification, prescription management', '["CLINICAL_DIAGNOSIS", "PRESCRIPTION_AUTHORIZE", "HIGH_RISK_AUDIT"]'),
+    ('role_nurse', 'NURSE', 'Staff Nurse', 'Ward admission, ANC clinic support, medication administration', '["ANC_CLINIC_ENTRY", "MEDICATION_ADMIN"]'),
+    ('role_pharmacist', 'PHARMACIST', 'Facility Pharmacist', 'Drug inventory, IFA/ORS distribution, medicine refill alerts', '["DRUG_DISPENSE", "STOCK_VERIFY"]'),
+    ('role_admin', 'ADMIN', 'District Health Administration Officer', 'User verification, facility jurisdiction mapping, system audit', '["ALL_PERMISSIONS", "USER_VERIFY"]')
+  `);
+
+  // Registered Users (LGD & HFR Linked)
+  db.run(`
+    INSERT INTO users (id, full_name, email, phone, role_id, health_facility_id, village_id, department, designation, council_registration_number, is_verified, verification_status) VALUES
+    ('usr_lakshmi', 'Golla Lakshmi', 'lakshmi.asha@telangana.gov.in', '9848022334', 'role_asha', 'fac_thimmapur_sub', 'vil_thimmapur', 'Maternal & Child Health', 'ASHA Worker', 'ASHA-TS-KM-104', 1, 'APPROVED'),
+    ('usr_dr_rajesh', 'Dr. Rajesh Varma, MBBS', 'dr.rajesh.varma@telangana.gov.in', '9440198765', 'role_mo', 'fac_manakondur_phc', 'vil_thimmapur', 'Primary Healthcare & Epidemics', 'Medical Officer', 'TSMC/2018/44120', 1, 'APPROVED'),
+    ('usr_swapna_anm', 'Swapna Kumari', 'swapna.anm@telangana.gov.in', '9849011223', 'role_anm', 'fac_thimmapur_sub', 'vil_thimmapur', 'Immunization & ANC', 'Auxiliary Nurse Midwife', 'TNMNC/ANM/2019/3321', 1, 'APPROVED'),
+    ('usr_venkat_pharma', 'P. Venkat Ramana', 'venkat.pharma@telangana.gov.in', '9989055443', 'role_pharmacist', 'fac_manakondur_phc', NULL, 'Pharmacy & Essential Drugs', 'Pharmacist Gr-II', 'TSPC/PH/2017/1298', 1, 'APPROVED')
+  `);
+
+  console.log('✓ Maata Chalu SQLite database seeded successfully with LGD & ABDM HFR data!');
 }
 
 if (require.main === module) {

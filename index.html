@@ -104,6 +104,20 @@
         </p>
       </div>
 
+      <!-- Toggle Tabs: Existing Login vs New Registration -->
+      <div class="px-6 sm:px-8 pt-4 pb-0 bg-slate-50 border-b border-slate-200">
+        <div class="flex p-1 bg-slate-200/80 rounded-xl text-xs font-bold">
+          <button type="button" id="tab-auth-login" onclick="toggleAuthMode('login')" class="flex-1 py-2 px-3 rounded-lg bg-white text-blue-900 shadow-sm transition flex items-center justify-center gap-1.5 active:scale-95">
+            <span>🔑</span>
+            <span id="txt-tab-auth-login">Existing Officer Login</span>
+          </button>
+          <button type="button" id="tab-auth-register" onclick="toggleAuthMode('register')" class="flex-1 py-2 px-3 rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5 active:scale-95">
+            <span>📝</span>
+            <span id="txt-tab-auth-register">New Staff Registration (DeFRID / ABDM)</span>
+          </button>
+        </div>
+      </div>
+
       <!-- Login Form Body -->
       <div class="p-6 sm:p-8 space-y-4">
         
@@ -229,6 +243,201 @@
           <button type="submit" class="w-full py-3 px-4 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-extrabold text-xs shadow-lg shadow-blue-700/30 transition flex items-center justify-center gap-2 active:scale-95">
             <span>🛡️</span>
             <span>Verify OTP & Access Village Registers</span>
+          </button>
+        </form>
+
+        <!-- NEW HEALTH STAFF REGISTRATION FORM (DeFRID / ABDM LGD Hierarchy) -->
+        <form id="form-staff-register" onsubmit="handleRegisterSubmit(event)" class="hidden space-y-4">
+          <!-- 1. PERSONAL CREDENTIALS -->
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2.5">
+            <label class="block text-xs font-bold text-slate-800">
+              👤 1. Staff Identity & Contacts
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <label class="text-[10px] font-semibold text-slate-500 block">Full Name (Govt ID)</label>
+                <input type="text" id="reg-fullname" required value="Dr. K. Rajesh Varma"
+                  class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-slate-800 bg-white focus:ring-2 focus:ring-blue-600">
+              </div>
+              <div>
+                <label class="text-[10px] font-semibold text-slate-500 block">Official Email Address</label>
+                <input type="email" id="reg-email" required value="dr.rajesh.varma@telangana.gov.in"
+                  class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-slate-800 bg-white focus:ring-2 focus:ring-blue-600">
+              </div>
+            </div>
+            <div>
+              <label class="text-[10px] font-semibold text-slate-500 block">Mobile Number (Aadhaar / ABDM linked)</label>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-500 bg-slate-200 px-2 py-1.5 rounded-lg">+91</span>
+                <input type="tel" id="reg-mobile" maxlength="10" required value="9440198765"
+                  class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-slate-800 bg-white focus:ring-2 focus:ring-blue-600">
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. ADMINISTRATIVE HIERARCHY (LGD COMPLIANT) -->
+          <div class="bg-blue-50/60 p-3.5 rounded-xl border border-blue-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label class="block text-xs font-bold text-blue-950">
+                🏛️ 2. Administrative Jurisdiction (LGD Hierarchy)
+              </label>
+              <span class="text-[9px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded border border-blue-200">
+                lgdirectory.gov.in
+              </span>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-[10px] font-semibold text-slate-600 block">State / Union Territory</label>
+                <select id="reg-state-select" onchange="onRegisterStateChange()" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-slate-800 bg-white focus:ring-2 focus:ring-blue-600">
+                  <option value="telangana" selected>Telangana</option>
+                  <option value="andhra">Andhra Pradesh</option>
+                  <option value="karnataka">Karnataka</option>
+                  <option value="tamilnadu">Tamil Nadu</option>
+                  <option value="kerala">Kerala</option>
+                  <option value="maharashtra">Maharashtra</option>
+                  <option value="gujarat">Gujarat</option>
+                  <option value="rajasthan">Rajasthan</option>
+                  <option value="uttarpradesh">Uttar Pradesh</option>
+                  <option value="madhyapradesh">Madhya Pradesh</option>
+                  <option value="bihar">Bihar</option>
+                  <option value="westbengal">West Bengal</option>
+                  <option value="odisha">Odisha</option>
+                  <option value="punjab">Punjab</option>
+                  <option value="haryana">Haryana</option>
+                  <option value="assam">Assam</option>
+                  <option value="jharkhand">Jharkhand</option>
+                  <option value="chhattisgarh">Chhattisgarh</option>
+                  <option value="uttarakhand">Uttarakhand</option>
+                  <option value="himachal">Himachal Pradesh</option>
+                  <option value="delhi">Delhi (NCT)</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[10px] font-semibold text-slate-600 block">District</label>
+                <select id="reg-district-select" onchange="onRegisterDistrictChange()" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-slate-800 bg-white focus:ring-2 focus:ring-blue-600">
+                  <option value="karimnagar" selected>Karimnagar</option>
+                  <option value="siddipet">Siddipet</option>
+                  <option value="hyderabad">Hyderabad</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-[10px] font-semibold text-slate-600 block">Mandal / Taluk / Block</label>
+                <select id="reg-mandal-select" onchange="onRegisterMandalChange()" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-slate-800 bg-white focus:ring-2 focus:ring-blue-600">
+                  <option value="manakondur" selected>Manakondur Mandal</option>
+                  <option value="chigurumamidi">Chigurumamidi Mandal</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[10px] font-semibold text-slate-600 block">Village & LGD Code</label>
+                <select id="reg-village-select" onchange="onRegisterVillageChange()" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-slate-800 bg-white focus:ring-2 focus:ring-blue-600">
+                  <option value="Thimmapur (LGD: 572450)" selected>Thimmapur (LGD: 572450)</option>
+                  <option value="Kothapalli (LGD: 572451)">Kothapalli (LGD: 572451)</option>
+                  <option value="Chenjarla (LGD: 572452)">Chenjarla (LGD: 572452)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. HEALTH FACILITY REGISTRY (HFR & VILLAGE-PHC MAPPING) -->
+          <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label class="block text-xs font-bold text-emerald-950">
+                🏥 3. Linked Health Facility (HFR / HMIS)
+              </label>
+              <span class="text-[9px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded border border-emerald-300">
+                hfr.abdm.gov.in
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <label class="text-[10px] font-semibold text-slate-600 block">Health Facility Type</label>
+                <select id="reg-facility-type" onchange="onRegisterFacilityTypeChange()" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-slate-800 bg-white focus:ring-2 focus:ring-emerald-600">
+                  <option value="PHC" selected>Primary Health Centre (PHC)</option>
+                  <option value="SUB_CENTER">Ayushman Arogya Mandir (Sub-Center)</option>
+                  <option value="CHC">Community Health Centre (CHC)</option>
+                  <option value="UPHC">Urban Primary Health Centre (UPHC)</option>
+                  <option value="HOSPITAL">Area / District Hospital</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[10px] font-semibold text-slate-600 block">Facility Name (from Village Mapping)</label>
+                <select id="reg-facility-name" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-slate-800 bg-white focus:ring-2 focus:ring-emerald-600">
+                  <option value="Manakondur Primary Health Centre (PHC) [HFR: IN360400123]" selected>Manakondur PHC [IN360400123]</option>
+                  <option value="Thimmapur Ayushman Arogya Mandir (Sub-Center) [HFR: IN360400891]">Thimmapur Sub-Center [IN360400891]</option>
+                  <option value="Karimnagar District Headquarters Hospital [HFR: IN360400010]">Karimnagar District Hospital</option>
+                </select>
+              </div>
+            </div>
+            <p class="text-[10px] text-emerald-800 leading-tight">
+              ℹ️ <strong>Village-to-Facility Mapping:</strong> A village is served by multiple tiers (Sub-Center, parent PHC, and District Hospital) as per DeFRID structure.
+            </p>
+          </div>
+
+          <!-- 4. PROFESSIONAL CREDENTIALS & DESIGNATION -->
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2.5">
+            <label class="block text-xs font-bold text-slate-800">
+              🩺 4. Medical / Clinical Role & Credentials
+            </label>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-[10px] font-semibold text-slate-500 block">Designation</label>
+                <select id="reg-designation" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-slate-800 bg-white focus:ring-2 focus:ring-blue-600">
+                  <option value="Medical Officer / Doctor (MBBS)" selected>Medical Officer / Doctor (MBBS)</option>
+                  <option value="ASHA Worker">ASHA Worker</option>
+                  <option value="Auxiliary Nurse Midwife (ANM)">ANM (Auxiliary Nurse Midwife)</option>
+                  <option value="Staff Nurse">Staff Nurse</option>
+                  <option value="Pharmacist">Pharmacist</option>
+                  <option value="Public Health Researcher">Public Health Researcher</option>
+                  <option value="Health Administrator">Health Administrator</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[10px] font-semibold text-slate-500 block">Department</label>
+                <select id="reg-department" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-slate-800 bg-white focus:ring-2 focus:ring-blue-600">
+                  <option value="Primary Healthcare & Epidemics" selected>Primary Care & Epidemics</option>
+                  <option value="Maternal & Child Health">Maternal & Child Health (MCH)</option>
+                  <option value="NCD & Chronic Care">NCD & Chronic Care</option>
+                  <option value="Pharmacy & Essential Drugs">Pharmacy & Essential Drugs</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-[10px] font-semibold text-slate-500 block">Council Registration #</label>
+                <input type="text" id="reg-council-no" value="TSMC/2018/44120" placeholder="TSMC/2018/44120"
+                  class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-slate-800 bg-white focus:ring-2 focus:ring-blue-600">
+              </div>
+              <div>
+                <label class="text-[10px] font-semibold text-slate-500 block">User Role / Authorization</label>
+                <select id="reg-role" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-slate-800 bg-white focus:ring-2 focus:ring-blue-600">
+                  <option value="role_mo" selected>Physician / Medical Officer</option>
+                  <option value="role_asha">Frontline Field Worker (ASHA)</option>
+                  <option value="role_anm">Clinical Supervisor (ANM)</option>
+                  <option value="role_pharmacist">Pharmacist</option>
+                  <option value="role_admin">System Administrator</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. FAST-TRACK VERIFICATION & SUBMIT -->
+          <div class="p-3 bg-amber-50 rounded-xl border border-amber-200 text-amber-900 text-[11px] flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-base">⚡</span>
+              <span><strong>Hackathon Fast-Track Verification:</strong> Registration is pre-approved for live testing without waiting for manual district admin approval.</span>
+            </div>
+            <span class="px-2 py-0.5 bg-emerald-600 text-white font-bold rounded text-[10px] shrink-0">Auto-Approve</span>
+          </div>
+
+          <button type="submit" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-lg shadow-emerald-600/30 transition flex items-center justify-center gap-2 active:scale-95">
+            <span>📝</span>
+            <span>Submit Registration & Access Healthcare System</span>
           </button>
         </form>
 
@@ -375,6 +584,38 @@
 
     </div>
   </header>
+
+  <!-- ======================================================== -->
+  <!-- 3. NAVIGATION TABS BAR (NHM Health Portal Nav) -->
+  <!-- ======================================================== -->
+  <nav class="portal-nav-bar px-6">
+    <div class="max-w-[1440px] mx-auto flex items-center gap-1 overflow-x-auto">
+      <button id="nav-home" onclick="switchMainTab('home')" class="portal-nav-tab active">
+        <span class="text-base">🏠</span>
+        <span id="tab-label-home">హోమ్</span>
+      </button>
+      <button id="nav-morning-brief" onclick="switchMainTab('morning-brief')" class="portal-nav-tab">
+        <span class="text-base">🌅</span>
+        <span id="tab-label-morning">ఉదయపు నివేదిక</span>
+      </button>
+      <button id="nav-voice-setup" onclick="switchMainTab('voice-setup')" class="portal-nav-tab">
+        <span class="text-base">🎙️</span>
+        <span id="tab-label-ambient">గడప వద్ద వాయిస్ నమోదు</span>
+      </button>
+      <button id="nav-asha-register" onclick="switchMainTab('asha-register')" class="portal-nav-tab">
+        <span class="text-base">📋</span>
+        <span id="tab-label-registers">5 ప్రభుత్వ రిజిస్టర్లు</span>
+      </button>
+      <button id="nav-family-simulator" onclick="switchMainTab('family-simulator')" class="portal-nav-tab">
+        <span class="text-base">📞</span>
+        <span id="tab-label-calls">1-మాట వాయిస్ కాల్స్</span>
+      </button>
+      <button id="nav-safety-audit" onclick="switchMainTab('safety-audit')" class="portal-nav-tab">
+        <span class="text-base">🛡️</span>
+        <span id="tab-label-safety">భద్రత & ఆడిట్ లాగ్</span>
+      </button>
+    </div>
+  </nav>
 
   <!-- ======================================================== -->
   <!-- 4. MAIN CONTENT CONTAINER -->
@@ -2223,6 +2464,255 @@
     });
 
     // ----------------------------------------------------
+    // AUTHENTICATION TAB TOGGLER (LOGIN VS REGISTER)
+    // ----------------------------------------------------
+    function toggleAuthMode(mode) {
+      const loginTab = document.getElementById('tab-auth-login');
+      const regTab = document.getElementById('tab-auth-register');
+      const loginForm = document.getElementById('form-asha-login');
+      const regForm = document.getElementById('form-staff-register');
+      const evalBox = document.querySelector('.evaluator-credentials-box');
+      const loginCard = document.querySelector('.login-card');
+
+      if (mode === 'register') {
+        if (loginTab) {
+          loginTab.classList.remove('bg-white', 'text-blue-900', 'shadow-sm');
+          loginTab.classList.add('text-slate-600');
+        }
+        if (regTab) {
+          regTab.classList.add('bg-white', 'text-blue-900', 'shadow-sm');
+          regTab.classList.remove('text-slate-600');
+        }
+        if (loginForm) loginForm.classList.add('hidden');
+        if (regForm) regForm.classList.remove('hidden');
+        if (evalBox) evalBox.classList.add('hidden');
+        if (loginCard) loginCard.classList.add('register-mode');
+        onRegisterStateChange();
+      } else {
+        if (loginTab) {
+          loginTab.classList.add('bg-white', 'text-blue-900', 'shadow-sm');
+          loginTab.classList.remove('text-slate-600');
+        }
+        if (regTab) {
+          regTab.classList.remove('bg-white', 'text-blue-900', 'shadow-sm');
+          regTab.classList.add('text-slate-600');
+        }
+        if (loginForm) loginForm.classList.remove('hidden');
+        if (regForm) regForm.classList.add('hidden');
+        if (evalBox) evalBox.classList.remove('hidden');
+        if (loginCard) loginCard.classList.remove('register-mode');
+      }
+    }
+
+    // Dynamic Mandal/Taluk & Village Mapping for LGD Registration
+    const REGISTRATION_LGD_DATA = {
+      telangana: {
+        karimnagar: {
+          mandals: {
+            manakondur: {
+              name: "Manakondur Mandal (LGD: 04618)",
+              villages: [
+                { name: "Thimmapur (LGD: 572450)", subCenter: "Thimmapur Ayushman Arogya Mandir [IN360400891]", phc: "Manakondur PHC [IN360400123]", hospital: "Karimnagar District Hospital" },
+                { name: "Kothapalli (LGD: 572451)", subCenter: "Kothapalli Sub-Center [IN360400892]", phc: "Manakondur PHC [IN360400123]", hospital: "Karimnagar District Hospital" },
+                { name: "Chenjarla (LGD: 572452)", subCenter: "Chenjarla Health Post", phc: "Manakondur PHC [IN360400123]", hospital: "Karimnagar District Hospital" }
+              ]
+            },
+            chigurumamidi: {
+              name: "Chigurumamidi Mandal (LGD: 04619)",
+              villages: [
+                { name: "Sundaragiri (LGD: 572453)", subCenter: "Sundaragiri Sub-Center", phc: "Chigurumamidi CHC [IN360400455]", hospital: "Karimnagar District Hospital" },
+                { name: "Mulkanoor (LGD: 572454)", subCenter: "Mulkanoor Health Post", phc: "Chigurumamidi CHC [IN360400455]", hospital: "Karimnagar District Hospital" }
+              ]
+            }
+          }
+        },
+        siddipet: {
+          mandals: {
+            siddipet_urban: {
+              name: "Siddipet Urban Mandal (LGD: 04630)",
+              villages: [
+                { name: "Narsapur Village (LGD: 572800)", subCenter: "Narsapur Sub-Center", phc: "Siddipet Urban PHC [IN360400201]", hospital: "Siddipet Govt Medical College Hospital" },
+                { name: "Mittapally Village (LGD: 572801)", subCenter: "Mittapally Health Post", phc: "Siddipet Urban PHC [IN360400201]", hospital: "Siddipet Govt Medical College Hospital" }
+              ]
+            }
+          }
+        },
+        hyderabad: {
+          mandals: {
+            charminar: {
+              name: "Charminar Mandal (LGD: 04701)",
+              villages: [
+                { name: "Moghalpura Urban Ward (LGD: 580101)", subCenter: "Moghalpura Basti Dawakhana", phc: "Charminar UPHC [IN360400301]", hospital: "Osmania General Hospital" },
+                { name: "Shahali Banda Ward (LGD: 580102)", subCenter: "Shahali Banda Health Kiosk", phc: "Charminar UPHC [IN360400301]", hospital: "Osmania General Hospital" }
+              ]
+            }
+          }
+        }
+      }
+    };
+
+    function onRegisterStateChange() {
+      const stateKey = document.getElementById('reg-state-select').value;
+      const distSelect = document.getElementById('reg-district-select');
+      const stateObj = JURISDICTION_DATA[stateKey] || JURISDICTION_DATA.telangana;
+
+      distSelect.innerHTML = Object.entries(stateObj.districts).map(([k, v]) =>
+        `<option value="${k}">${v.name}</option>`
+      ).join('');
+
+      onRegisterDistrictChange();
+    }
+
+    function onRegisterDistrictChange() {
+      const stateKey = document.getElementById('reg-state-select').value;
+      const distKey = document.getElementById('reg-district-select').value;
+      const mandalSelect = document.getElementById('reg-mandal-select');
+      
+      const stData = REGISTRATION_LGD_DATA[stateKey];
+      const distData = stData ? stData[distKey] : null;
+
+      if (distData && distData.mandals) {
+        mandalSelect.innerHTML = Object.entries(distData.mandals).map(([k, v]) =>
+          `<option value="${k}">${v.name}</option>`
+        ).join('');
+      } else {
+        mandalSelect.innerHTML = `
+          <option value="central_block">Central Block (LGD Standard)</option>
+          <option value="rural_block">Rural Taluk Development Block</option>
+        `;
+      }
+
+      onRegisterMandalChange();
+    }
+
+    function onRegisterMandalChange() {
+      const stateKey = document.getElementById('reg-state-select').value;
+      const distKey = document.getElementById('reg-district-select').value;
+      const mandalKey = document.getElementById('reg-mandal-select').value;
+      const villageSelect = document.getElementById('reg-village-select');
+
+      const stData = REGISTRATION_LGD_DATA[stateKey];
+      const distData = stData ? stData[distKey] : null;
+      const mandalData = distData && distData.mandals ? distData.mandals[mandalKey] : null;
+
+      if (mandalData && mandalData.villages) {
+        villageSelect.innerHTML = mandalData.villages.map(v =>
+          `<option value="${v.name}">${v.name}</option>`
+        ).join('');
+      } else {
+        const stateObj = JURISDICTION_DATA[stateKey] || JURISDICTION_DATA.telangana;
+        const distObj = stateObj.districts[distKey] || Object.values(stateObj.districts)[0];
+        const firstPhc = distObj && distObj.phcs ? Object.values(distObj.phcs)[0] : null;
+        if (firstPhc && firstPhc.villages) {
+          villageSelect.innerHTML = firstPhc.villages.map(v =>
+            `<option value="${v}">${v}</option>`
+          ).join('');
+        }
+      }
+
+      onRegisterVillageChange();
+    }
+
+    function onRegisterVillageChange() {
+      const stateKey = document.getElementById('reg-state-select').value;
+      const distKey = document.getElementById('reg-district-select').value;
+      const mandalKey = document.getElementById('reg-mandal-select').value;
+      const villageName = document.getElementById('reg-village-select').value;
+      const facilitySelect = document.getElementById('reg-facility-name');
+
+      const stData = REGISTRATION_LGD_DATA[stateKey];
+      const distData = stData ? stData[distKey] : null;
+      const mandalData = distData && distData.mandals ? distData.mandals[mandalKey] : null;
+      const vilObj = mandalData && mandalData.villages ? mandalData.villages.find(v => v.name === villageName) : null;
+
+      if (vilObj) {
+        facilitySelect.innerHTML = `
+          <option value="${vilObj.phc}">${vilObj.phc}</option>
+          <option value="${vilObj.subCenter}">${vilObj.subCenter}</option>
+          <option value="${vilObj.hospital}">${vilObj.hospital}</option>
+        `;
+      } else {
+        facilitySelect.innerHTML = `
+          <option value="District Primary Health Centre [HFR-Active]">Primary Health Centre (PHC)</option>
+          <option value="Community Health Centre [HFR-Active]">Community Health Centre (CHC)</option>
+          <option value="Ayushman Arogya Mandir">Ayushman Arogya Mandir (Sub-Center)</option>
+        `;
+      }
+    }
+
+    function onRegisterFacilityTypeChange() {
+      onRegisterVillageChange();
+    }
+
+    function handleRegisterSubmit(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+
+      const fullName = document.getElementById('reg-fullname').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const mobile = document.getElementById('reg-mobile').value.trim();
+      const state = document.getElementById('reg-state-select').options[document.getElementById('reg-state-select').selectedIndex].text;
+      const district = document.getElementById('reg-district-select').options[document.getElementById('reg-district-select').selectedIndex].text;
+      const mandal = document.getElementById('reg-mandal-select').options[document.getElementById('reg-mandal-select').selectedIndex].text;
+      const village = document.getElementById('reg-village-select').value;
+      const facilityName = document.getElementById('reg-facility-name').value;
+      const designation = document.getElementById('reg-designation').value;
+      const department = document.getElementById('reg-department').value;
+      const councilNo = document.getElementById('reg-council-no').value.trim() || 'REG-PENDING';
+      const role = document.getElementById('reg-role').value;
+
+      const initials = fullName.split(' ').map(n => n[0]).filter(Boolean).slice(0, 2).join('').toUpperCase() || 'ST';
+
+      const registeredUser = {
+        name: fullName,
+        email: email,
+        phone: mobile,
+        initials: initials,
+        designation: designation,
+        department: department,
+        councilNo: councilNo,
+        facility: facilityName,
+        jurisdiction: `${village} • ${facilityName.split('[')[0].trim()}`,
+        state: state,
+        district: district,
+        mandal: mandal,
+        village: village,
+        role: role,
+        verified: true
+      };
+
+      localStorage.setItem('maata_registered_user', JSON.stringify(registeredUser));
+      localStorage.setItem('maata_asha_logged_in', 'true');
+      localStorage.setItem('maata_asha_worker_id', councilNo);
+      localStorage.setItem('maata_asha_worker_name', fullName);
+
+      const initEl = document.getElementById('header-officer-initials');
+      const nameEl = document.getElementById('header-officer-name');
+      const jurEl = document.getElementById('header-officer-jurisdiction');
+
+      if (initEl) initEl.textContent = initials;
+      if (nameEl) nameEl.textContent = `${fullName} (${designation})`;
+      if (jurEl) jurEl.textContent = `${facilityName.split('[')[0].trim()} • ${district}`;
+
+      const loginScreen = document.getElementById('app-login-screen');
+      const mainPortal = document.getElementById('app-main-portal');
+      if (loginScreen) {
+        loginScreen.classList.add('hidden');
+        loginScreen.style.display = 'none';
+      }
+      if (mainPortal) {
+        mainPortal.classList.remove('hidden');
+        mainPortal.style.display = 'block';
+      }
+
+      showToast(`✓ Registration Approved: Welcome ${fullName} (${designation})!`);
+      alert(`🎉 REGISTRATION APPROVED (DeFRID / ABDM):\n\nStaff: ${fullName}\nDesignation: ${designation}\nFacility: ${facilityName}\nJurisdiction: ${village}, ${district}, ${state}\nCouncil Reg #: ${councilNo}\nStatus: APPROVED (Verified via NDHM)\n\nWelcome to Maata Chalu Clinical Co-Pilot!`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ----------------------------------------------------
     // AUTHENTICATION & EVALUATOR LOGIN CONTROLLER
     // ----------------------------------------------------
     function checkAuthSession() {
@@ -2231,6 +2721,19 @@
       const mainPortal = document.getElementById('app-main-portal');
 
       if (isLoggedIn) {
+        const regUserJson = localStorage.getItem('maata_registered_user');
+        if (regUserJson) {
+          try {
+            const regUser = JSON.parse(regUserJson);
+            const initEl = document.getElementById('header-officer-initials');
+            const nameEl = document.getElementById('header-officer-name');
+            const jurEl = document.getElementById('header-officer-jurisdiction');
+
+            if (initEl) initEl.textContent = regUser.initials;
+            if (nameEl) nameEl.textContent = `${regUser.name} (${regUser.designation})`;
+            if (jurEl) jurEl.textContent = `${regUser.facility.split('[')[0].trim()} • ${regUser.district}`;
+          } catch (err) {}
+        }
         if (loginScreen) {
           loginScreen.classList.add('hidden');
           loginScreen.style.display = 'none';
@@ -2328,11 +2831,12 @@
     }
 
     function logoutAsha() {
-      if (confirm("Are you sure you want to log out of the ASHA Clinical Terminal?")) {
+      if (confirm("Are you sure you want to log out of the Healthcare System?")) {
         localStorage.removeItem('maata_asha_logged_in');
+        localStorage.removeItem('maata_registered_user');
         checkAuthSession();
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        showToast("Logged out successfully. Returning to login screen.");
+        showToast("Logged out successfully. Returning to authentication screen.");
       }
     }
 

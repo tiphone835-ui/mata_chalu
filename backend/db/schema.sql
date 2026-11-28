@@ -121,3 +121,95 @@ CREATE TABLE IF NOT EXISTS audit_logs (
     details TEXT,
     timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
 );
+
+-- ========================================================
+-- DeFRID & ABDM NATIONAL ADMINISTRATIVE & HEALTH DIRECTORY
+-- Compliant with Local Government Directory (LGD) & HFR (ABDM)
+-- ========================================================
+
+CREATE TABLE IF NOT EXISTS states (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    state_code TEXT UNIQUE NOT NULL,
+    lgd_code TEXT UNIQUE NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS districts (
+    id TEXT PRIMARY KEY,
+    state_id TEXT NOT NULL REFERENCES states(id),
+    name TEXT NOT NULL,
+    district_code TEXT UNIQUE NOT NULL,
+    lgd_code TEXT UNIQUE NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS sub_districts (
+    id TEXT PRIMARY KEY,
+    district_id TEXT NOT NULL REFERENCES districts(id),
+    name TEXT NOT NULL,
+    sub_district_type TEXT NOT NULL DEFAULT 'MANDAL', -- 'MANDAL', 'TALUK', 'TEHSIL', 'BLOCK'
+    lgd_code TEXT UNIQUE NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS blocks (
+    id TEXT PRIMARY KEY,
+    district_id TEXT NOT NULL REFERENCES districts(id),
+    name TEXT NOT NULL,
+    lgd_code TEXT UNIQUE NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS villages (
+    id TEXT PRIMARY KEY,
+    sub_district_id TEXT NOT NULL REFERENCES sub_districts(id),
+    name TEXT NOT NULL,
+    lgd_code TEXT UNIQUE NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS health_facilities (
+    id TEXT PRIMARY KEY,
+    hfr_id TEXT UNIQUE NOT NULL, -- ABDM Health Facility Registry ID (e.g. IN360400123)
+    name TEXT NOT NULL,
+    facility_type TEXT NOT NULL, -- 'PHC', 'CHC', 'UPHC', 'SUB_CENTER', 'AREA_HOSPITAL'
+    district_id TEXT NOT NULL REFERENCES districts(id),
+    sub_district_id TEXT REFERENCES sub_districts(id),
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Crucial: A village is served by multiple facilities (Sub-Center, PHC, CHC, etc.)
+CREATE TABLE IF NOT EXISTS village_phc_mapping (
+    id TEXT PRIMARY KEY,
+    village_id TEXT NOT NULL REFERENCES villages(id),
+    health_facility_id TEXT NOT NULL REFERENCES health_facilities(id),
+    is_primary_facility INTEGER DEFAULT 1,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(village_id, health_facility_id)
+);
+
+CREATE TABLE IF NOT EXISTS user_roles (
+    id TEXT PRIMARY KEY,
+    role_key TEXT UNIQUE NOT NULL, -- 'ASHA', 'ANM', 'DOCTOR', 'NURSE', 'PHARMACIST', 'RESEARCHER', 'ADMIN'
+    role_name TEXT NOT NULL,
+    description TEXT,
+    permissions TEXT NOT NULL, -- JSON array of permissions
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS users (
+    id TEXT PRIMARY KEY,
+    full_name TEXT NOT NULL,
+    email TEXT UNIQUE NOT NULL,
+    phone TEXT NOT NULL,
+    role_id TEXT NOT NULL REFERENCES user_roles(id),
+    health_facility_id TEXT NOT NULL REFERENCES health_facilities(id),
+    village_id TEXT REFERENCES villages(id),
+    department TEXT,
+    designation TEXT NOT NULL,
+    council_registration_number TEXT,
+    is_verified INTEGER DEFAULT 1,
+    verification_status TEXT DEFAULT 'APPROVED', -- 'PENDING', 'APPROVED', 'REJECTED'
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
