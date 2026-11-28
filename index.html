@@ -320,37 +320,6 @@
   <!-- ======================================================== -->
   <main class="portal-container mt-6">
 
-    <!-- EXECUTIVE KPI STATS STRIP -->
-    <div class="enterprise-kpi-grid grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-      
-      <div class="kpi-card">
-        <div class="kpi-icon-wrap bg-blue-50 text-blue-700 border border-blue-200">
-          👥
-        </div>
-        <div>
-          <div class="text-2xl font-black text-slate-900 tracking-tight">1,240</div>
-          <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider" id="kpi-label-citizens">
-            Registered Citizens
-          </div>
-          <div class="text-[11px] text-emerald-600 font-bold mt-0.5">310 Rural Households</div>
-        </div>
-      </div>
-
-      <div class="kpi-card">
-        <div class="kpi-icon-wrap bg-amber-50 text-amber-700 border border-amber-200">
-          ⚠️
-        </div>
-        <div>
-          <div class="text-2xl font-black text-slate-900 tracking-tight">6 Cases</div>
-          <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider" id="kpi-label-visits">
-            Today's Priority Route
-          </div>
-          <div class="text-[11px] text-amber-700 font-bold mt-0.5">1 ANC • 2 Vaccines • 1 Fever</div>
-        </div>
-      </div>
-
-    </div>
-
     <!-- ======================================================== -->
     <!-- TAB 0: HOME PAGE MODULAR OPTION BOXES -->
     <!-- ======================================================== -->
@@ -382,7 +351,53 @@
 
       <!-- Action Option Boxes Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        
+
+        <!-- BOX A: Registered Citizens Directory (Previously static KPI) -->
+        <div class="home-action-box" onclick="switchMainTab('asha-register')">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <div class="box-icon-badge bg-gradient-to-br from-blue-600 to-indigo-800 text-white shadow-md">
+                👥
+              </div>
+              <span class="text-[11px] font-bold bg-blue-100 text-blue-900 px-2.5 py-0.5 rounded-full border border-blue-300">
+                1,240 Citizens
+              </span>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900 tracking-tight" id="box-kpi-citizens-title">
+              నమోదైన పౌరులు (Registered Citizens)
+            </h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed" id="box-kpi-citizens-desc">
+              310 గ్రామీణ కుటుంబాలు • 1,240 మంది పౌరుల డిజిటల్ ఆరోగ్య రికార్డులు. తక్షణ వెరిఫికేషన్ మరియు నివేదికల కోసం రిజిస్టర్ తెరవండి.
+            </p>
+          </div>
+          <div class="box-open-btn">
+            <span id="box-kpi-citizens-btn">పౌరుల రిజిస్టర్ తెరవండి (Open Registry)</span> <span>→</span>
+          </div>
+        </div>
+
+        <!-- BOX B: Today's Priority Route (Previously static KPI) -->
+        <div class="home-action-box" onclick="switchMainTab('morning-brief')">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <div class="box-icon-badge bg-gradient-to-br from-amber-500 to-amber-700 text-white shadow-md">
+                ⚠️
+              </div>
+              <span class="text-[11px] font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full border border-amber-300">
+                6 Cases Today
+              </span>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900 tracking-tight" id="box-kpi-visits-title">
+              నేటి ప్రాధాన్యత సందర్శనలు (Today's Route)
+            </h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed" id="box-kpi-visits-desc">
+              1 ANC గర్భిణి • 2 శిశు టీకాలు • 1 తీవ్ర జ్వరం. నేటి అత్యవసర సందర్శనల స్మార్ట్ ఆడియో మార్గాన్ని వినండి.
+            </p>
+          </div>
+          <div class="box-open-btn">
+            <span id="box-kpi-visits-btn">రూట్ సారాంశం తెరవండి (Open Route)</span> <span>→</span>
+          </div>
+        </div>
+
         <!-- BOX 1: Morning Briefing -->
         <div class="home-action-box" onclick="switchMainTab('morning-brief')">
           <div>
@@ -391,7 +406,7 @@
                 🌅
               </div>
               <span class="text-[11px] font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full border border-amber-300">
-                6 Cases Today
+                &lt;30s Spoken Audio
               </span>
             </div>
             <h3 class="text-base font-extrabold text-slate-900 tracking-tight" id="box1-title">
@@ -830,6 +845,12 @@
         backHome: "Back to Home Dashboard",
         homeWelcome: "Welcome ASHA Lakshmi • Thimmapur Sub-Center",
         homeInstruction: "Select a module box below to open. Voice co-pilot is ready for doorstep visits and register tracking.",
+        boxKpiCitizensTitle: "Registered Citizens (1,240)",
+        boxKpiCitizensDesc: "310 Rural Households • Digital health records for maternal, child, and chronic patients. Open official registry.",
+        boxKpiCitizensBtn: "Open Citizens Registry",
+        boxKpiVisitsTitle: "Today's Priority Route (6 Cases)",
+        boxKpiVisitsDesc: "1 ANC Pregnant Mother • 2 Child Immunizations • 1 Acute Fever. Listen to your prioritized morning visit route.",
+        boxKpiVisitsBtn: "Open Priority Route",
         box1Title: "Morning Route & Audio Briefing",
         box1Desc: "Listen to your <30s intelligent spoken route in Telugu. Prioritizes missed medications, due vaccines, and acute fevers. Zero paper needed.",
         box1Btn: "Open Briefing",
@@ -899,6 +920,12 @@
         backHome: "హోమ్ డాష్‌బోర్డ్‌కు తిరిగి వెళ్లండి",
         homeWelcome: "నమస్కారం లక్ష్మి అక్కా • తిమ్మాపూర్ సబ్-సెంటర్",
         homeInstruction: "ప్రారంభించడానికి క్రింది బాక్స్‌లలో ఒకదాన్ని ఎంచుకోండి. వాయిస్ కో-పైలట్ సిద్ధంగా ఉంది.",
+        boxKpiCitizensTitle: "నమోదైన పౌరులు (1,240 మంది)",
+        boxKpiCitizensDesc: "310 గ్రామీణ కుటుంబాలు • గర్భిణులు, చిన్నారులు మరియు దీర్ఘకాలిక రోగుల అధికారిక డిజిటల్ రిజిస్టర్ చూడండి.",
+        boxKpiCitizensBtn: "పౌరుల రిజిస్టర్ తెరవండి",
+        boxKpiVisitsTitle: "నేటి ప్రాధాన్యత సందర్శనలు (6 కేసులు)",
+        boxKpiVisitsDesc: "1 ANC గర్భిణి • 2 శిశు టీకాలు • 1 తీవ్ర జ్వరం. అత్యవసర సందర్శనల స్మార్ట్ ఆడియో నివేదిక వినండి.",
+        boxKpiVisitsBtn: "రూట్ నివేదిక తెరవండి",
         box1Title: "ఉదయపు మార్గదర్శక నివేదిక",
         box1Desc: "మిస్ అయిన మాత్రలు, రాబోయే టీకాలు మరియు జ్వరాల ఆధారంగా రూపొందించిన <30 సెకన్ల రూట్ వినండి.",
         box1Btn: "నివేదిక తెరవండి",
@@ -968,6 +995,12 @@
         backHome: "होम डैशबोर्ड पर वापस जाएं",
         homeWelcome: "नमस्ते लक्ष्मी दीदी • तिम्मापुर उप-केंद्र",
         homeInstruction: "शुरू करने के लिए नीचे दिए गए मॉड्यूल बॉक्स में से एक चुनें। वॉयस को-पायलट सक्रिय है।",
+        boxKpiCitizensTitle: "पंजीकृत नागरिक (1,240)",
+        boxKpiCitizensDesc: "310 ग्रामीण परिवार • गर्भवती, शिशु और पुराने रोगियों के डिजिटल स्वास्थ्य रिकॉर्ड। आधिकारिक रजिस्टर देखें।",
+        boxKpiCitizensBtn: "नागरिक रजिस्टर खोलें",
+        boxKpiVisitsTitle: "आज के प्राथमिकता दौरे (6 मामले)",
+        boxKpiVisitsDesc: "1 ANC गर्भवती • 2 शिशु टीकाकरण • 1 तेज बुखार। सुबह के प्राथमिकता दौरे का वॉयस रूट सुनें।",
+        boxKpiVisitsBtn: "प्राथमिकता रूट खोलें",
         box1Title: "दैनिक सुबह की ब्रीफिंग",
         box1Desc: "छूटी हुई दवाओं और टीकों के आधार पर <30 सेकंड का प्राथमिकता दौरा मार्ग सुनें।",
         box1Btn: "ब्रीफिंग खोलें",
@@ -1240,6 +1273,12 @@
         'tab-label-safety': t.tabSafety,
         'txt-home-welcome': t.homeWelcome,
         'txt-home-instruction': t.homeInstruction,
+        'box-kpi-citizens-title': t.boxKpiCitizensTitle,
+        'box-kpi-citizens-desc': t.boxKpiCitizensDesc,
+        'box-kpi-citizens-btn': t.boxKpiCitizensBtn,
+        'box-kpi-visits-title': t.boxKpiVisitsTitle,
+        'box-kpi-visits-desc': t.boxKpiVisitsDesc,
+        'box-kpi-visits-btn': t.boxKpiVisitsBtn,
         'box1-title': t.box1Title,
         'box1-desc': t.box1Desc,
         'box1-btn': t.box1Btn,
