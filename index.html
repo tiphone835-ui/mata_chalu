@@ -179,9 +179,13 @@
   <!-- ======================================================== -->
   <nav class="portal-nav-bar px-6">
     <div class="max-w-[1440px] mx-auto flex items-center gap-1 overflow-x-auto">
-      <button id="nav-morning-brief" onclick="switchMainTab('morning-brief')" class="portal-nav-tab active">
+      <button id="nav-home" onclick="switchMainTab('home')" class="portal-nav-tab active">
+        <span class="text-base">🏠</span>
+        <span id="tab-label-home">Home</span>
+      </button>
+      <button id="nav-morning-brief" onclick="switchMainTab('morning-brief')" class="portal-nav-tab">
         <span class="text-base">🌅</span>
-        <span id="tab-label-morning">Morning Briefing & Route</span>
+        <span id="tab-label-morning">Morning Briefing</span>
       </button>
       <button id="nav-voice-setup" onclick="switchMainTab('voice-setup')" class="portal-nav-tab">
         <span class="text-base">🎙️</span>
@@ -265,9 +269,164 @@
     </div>
 
     <!-- ======================================================== -->
+    <!-- TAB 0: HOME PAGE MODULAR OPTION BOXES -->
+    <!-- ======================================================== -->
+    <section id="tab-home" class="space-y-6">
+      
+      <!-- Welcome Strip -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center font-bold text-2xl border border-blue-200">
+            👩🏽‍⚕️
+          </div>
+          <div>
+            <h2 class="text-lg font-black text-slate-900 tracking-tight" id="txt-home-welcome">
+              నమస్కారం లక్ష్మి అక్కా • Welcome ASHA Lakshmi
+            </h2>
+            <p class="text-xs text-slate-500 font-medium" id="txt-home-instruction">
+              Select a module box below to open. Voice co-pilot is ready for doorstep visits and register tracking.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-full text-xs font-bold flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+            <span id="txt-voice-active">Wispr Flow Ready</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Action Option Boxes Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        
+        <!-- BOX 1: Morning Briefing -->
+        <div class="home-action-box" onclick="switchMainTab('morning-brief')">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <div class="box-icon-badge bg-gradient-to-br from-blue-500 to-indigo-700 text-white shadow-md">
+                🌅
+              </div>
+              <span class="text-[11px] font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full border border-amber-300">
+                6 Cases Today
+              </span>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900 tracking-tight" id="box1-title">
+              Morning Route & Audio Briefing
+            </h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed" id="box1-desc">
+              Listen to your &lt;30s intelligent spoken route in Telugu. Prioritizes missed medications, due vaccines, and acute fevers. Zero paper needed.
+            </p>
+          </div>
+          <div class="box-open-btn">
+            <span id="box1-btn">Open Briefing</span> <span>→</span>
+          </div>
+        </div>
+
+        <!-- BOX 2: Ambient Doorstep Voice Entry -->
+        <div class="home-action-box" onclick="switchMainTab('voice-setup')">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <div class="box-icon-badge bg-gradient-to-br from-emerald-500 to-teal-700 text-white shadow-md">
+                🎙️
+              </div>
+              <span class="text-[11px] font-bold bg-emerald-100 text-emerald-900 px-2.5 py-0.5 rounded-full border border-emerald-300">
+                Wispr Flow 16kHz
+              </span>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900 tracking-tight" id="box2-title">
+              Ambient Doorstep Voice Capture
+            </h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed" id="box2-desc">
+              Speak naturally with families in mixed Telugu/English. Wispr Flow isolates speech from village noise and auto-populates registers without typing.
+            </p>
+          </div>
+          <div class="box-open-btn">
+            <span id="box2-btn">Open Voice Console</span> <span>→</span>
+          </div>
+        </div>
+
+        <!-- BOX 3: 5 Government Health Registers -->
+        <div class="home-action-box" onclick="switchMainTab('asha-register')">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <div class="box-icon-badge bg-gradient-to-br from-blue-600 to-blue-900 text-white shadow-md">
+                📋
+              </div>
+              <span class="text-[11px] font-bold bg-blue-100 text-blue-900 px-2.5 py-0.5 rounded-full border border-blue-300">
+                CSV &amp; PDF Export
+              </span>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900 tracking-tight" id="box3-title">
+              5 Government Health Registers
+            </h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed" id="box3-desc">
+              Maternal ANC, Infant Immunizations, Acute Fever, Chronic Care, plus create custom campaign registers with daily/monthly audit downloads.
+            </p>
+          </div>
+          <div class="box-open-btn">
+            <span id="box3-btn">Open Registers</span> <span>→</span>
+          </div>
+        </div>
+
+        <!-- BOX 4: 1-Word Spoken Family Reminders -->
+        <div class="home-action-box" onclick="switchMainTab('family-simulator')">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <div class="box-icon-badge bg-gradient-to-br from-amber-500 to-orange-700 text-white shadow-md">
+                📞
+              </div>
+              <span class="text-[11px] font-bold bg-purple-100 text-purple-900 px-2.5 py-0.5 rounded-full border border-purple-300">
+                Zero-Text Access
+              </span>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900 tracking-tight" id="box4-title">
+              1-Word Spoken Family Calls
+            </h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed" id="box4-desc">
+              Automated spoken Telugu reminder calls for villagers. Patients reply with 1 word: "తీసుకున్నా" (Taken) or "ఇప్పుడు కాదు" (Not now).
+            </p>
+          </div>
+          <div class="box-open-btn">
+            <span id="box4-btn">Open Call Simulator</span> <span>→</span>
+          </div>
+        </div>
+
+        <!-- BOX 5: Clinical Safety & Cryptographic Audit -->
+        <div class="home-action-box" onclick="switchMainTab('safety-audit')">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <div class="box-icon-badge bg-gradient-to-br from-slate-700 to-slate-950 text-white shadow-md">
+                🛡️
+              </div>
+              <span class="text-[11px] font-bold bg-slate-100 text-slate-800 px-2.5 py-0.5 rounded-full border border-slate-300">
+                NDHM Certified
+              </span>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900 tracking-tight" id="box5-title">
+              Clinical Safety &amp; Audit Ledger
+            </h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed" id="box5-desc">
+              4 Hard safety rules, HIV/TB stigma protection (never saying disease names), emergency triage escalation, and immutable access audit logs.
+            </p>
+          </div>
+          <div class="box-open-btn">
+            <span id="box5-btn">Open Safety Ledger</span> <span>→</span>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ======================================================== -->
     <!-- TAB 1: MORNING BRIEFING & DAILY ROUTE -->
     <!-- ======================================================== -->
-    <section id="tab-morning-brief" class="space-y-6">
+    <section id="tab-morning-brief" class="hidden space-y-6">
+      
+      <button onclick="switchMainTab('home')" class="back-to-home-btn">
+        <span>←</span> <span class="txt-back-home">Back to Home Dashboard</span>
+      </button>
       
       <!-- Spoken Audio Player Banner -->
       <div class="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white rounded-2xl p-6 shadow-lg border border-blue-800 flex flex-col md:flex-row items-center justify-between gap-6">
@@ -312,6 +471,10 @@
     <!-- TAB 2: AMBIENT DOORSTEP VOICE ONBOARDING (WISPR FLOW) -->
     <!-- ======================================================== -->
     <section id="tab-voice-setup" class="hidden space-y-6">
+      
+      <button onclick="switchMainTab('home')" class="back-to-home-btn">
+        <span>←</span> <span class="txt-back-home">Back to Home Dashboard</span>
+      </button>
       
       <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-6">
         
@@ -402,6 +565,10 @@
     <!-- ======================================================== -->
     <section id="tab-asha-register" class="hidden space-y-6">
       
+      <button onclick="switchMainTab('home')" class="back-to-home-btn">
+        <span>←</span> <span class="txt-back-home">Back to Home Dashboard</span>
+      </button>
+      
       <!-- Injected Component: AshaRegisterScreen.js -->
       <div id="asha-register-container" class="space-y-4"></div>
 
@@ -411,6 +578,10 @@
     <!-- TAB 4: 1-WORD SPOKEN FAMILY REMINDERS SIMULATOR -->
     <!-- ======================================================== -->
     <section id="tab-family-simulator" class="hidden space-y-6">
+      
+      <button onclick="switchMainTab('home')" class="back-to-home-btn">
+        <span>←</span> <span class="txt-back-home">Back to Home Dashboard</span>
+      </button>
       
       <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-6">
         
@@ -456,6 +627,10 @@
     <!-- TAB 5: CLINICAL SAFETY, PRIVACY & AUDIT TRAIL -->
     <!-- ======================================================== -->
     <section id="tab-safety-audit" class="hidden space-y-6">
+      
+      <button onclick="switchMainTab('home')" class="back-to-home-btn">
+        <span>←</span> <span class="txt-back-home">Back to Home Dashboard</span>
+      </button>
       
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         
@@ -562,11 +737,30 @@
         langLabel: "Language:",
         modePortal: "Enterprise Portal",
         modeMobile: "ASHA Handheld",
-        tabMorning: "Morning Briefing & Route",
+        tabHome: "Home",
+        tabMorning: "Morning Briefing",
         tabAmbient: "Ambient Doorstep Voice",
         tabRegisters: "5 Government Registers",
         tabCalls: "1-Word Voice Reminders",
         tabSafety: "Safety & Audit Ledger",
+        backHome: "Back to Home Dashboard",
+        homeWelcome: "Welcome ASHA Lakshmi • Thimmapur Sub-Center",
+        homeInstruction: "Select a module box below to open. Voice co-pilot is ready for doorstep visits and register tracking.",
+        box1Title: "Morning Route & Audio Briefing",
+        box1Desc: "Listen to your <30s intelligent spoken route in Telugu. Prioritizes missed medications, due vaccines, and acute fevers. Zero paper needed.",
+        box1Btn: "Open Briefing",
+        box2Title: "Ambient Doorstep Voice Capture",
+        box2Desc: "Speak naturally with families in mixed Telugu/English. Wispr Flow isolates speech from village noise and auto-populates registers without typing.",
+        box2Btn: "Open Voice Console",
+        box3Title: "5 Government Health Registers",
+        box3Desc: "Maternal ANC, Infant Immunizations, Acute Fever, Chronic Care, plus create custom campaign registers with daily/monthly audit downloads.",
+        box3Btn: "Open Registers",
+        box4Title: "1-Word Spoken Family Calls",
+        box4Desc: "Automated spoken Telugu reminder calls for villagers. Patients reply with 1 word: 'తీసుకున్నా' (Taken) or 'ఇప్పుడు కాదు' (Not now).",
+        box4Btn: "Open Call Simulator",
+        box5Title: "Clinical Safety & Audit Ledger",
+        box5Desc: "4 Hard safety rules, HIV/TB stigma protection (never saying disease names), emergency triage escalation, and immutable access audit logs.",
+        box5Btn: "Open Safety Ledger",
         kpiCitizens: "Registered Citizens",
         kpiVisits: "Today's Priority Route",
         kpiAccuracy: "Voice STT Accuracy",
@@ -612,11 +806,30 @@
         langLabel: "భాష:",
         modePortal: "పోర్టల్ వీక్షణ",
         modeMobile: "ఆశా మొబైల్",
-        tabMorning: "ఉదయపు మార్గదర్శక నివేదిక",
+        tabHome: "హోమ్",
+        tabMorning: "ఉదయపు నివేదిక",
         tabAmbient: "గడప వద్ద వాయిస్ నమోదు",
-        tabRegisters: "5 అధికారిక ప్రభుత్వ రిజిస్టర్లు",
+        tabRegisters: "5 ప్రభుత్వ రిజిస్టర్లు",
         tabCalls: "1-మాట వాయిస్ కాల్స్",
         tabSafety: "భద్రత & ఆడిట్ లాగ్",
+        backHome: "హోమ్ డాష్‌బోర్డ్‌కు తిరిగి వెళ్లండి",
+        homeWelcome: "నమస్కారం లక్ష్మి అక్కా • తిమ్మాపూర్ సబ్-సెంటర్",
+        homeInstruction: "ప్రారంభించడానికి క్రింది బాక్స్‌లలో ఒకదాన్ని ఎంచుకోండి. వాయిస్ కో-పైలట్ సిద్ధంగా ఉంది.",
+        box1Title: "ఉదయపు మార్గదర్శక నివేదిక",
+        box1Desc: "మిస్ అయిన మాత్రలు, రాబోయే టీకాలు మరియు జ్వరాల ఆధారంగా రూపొందించిన <30 సెకన్ల రూట్ వినండి.",
+        box1Btn: "నివేదిక తెరవండి",
+        box2Title: "గడప వద్ద వాయిస్ నమోదు",
+        box2Desc: "కుటుంబాలతో సహజంగా తెలుగు/ఇంగ్లీషులో మాట్లాడండి. Wispr Flow ఆటో-ఫిల్ చేస్తుంది.",
+        box2Btn: "వాయిస్ కన్సోల్ తెరవండి",
+        box3Title: "5 అధికారిక ప్రభుత్వ రిజిస్టర్లు",
+        box3Desc: "గర్భిణులు, శిశువులు, టీకాలు, దీర్ఘకాలిక రోగులు, మరియు నూతన క్యాంప్ రిజిస్టర్లను డౌన్‌లోడ్ చేయండి.",
+        box3Btn: "రిజిస్టర్లు తెరవండి",
+        box4Title: "1-మాట కుటుంబ వాయిస్ కాల్స్",
+        box4Desc: "స్వయంచాలక వాయిస్ కాల్స్. రోగులు 1 మాట సమాధానం చెప్తారు: 'తీసుకున్నా' లేదా 'ఇప్పుడు కాదు'.",
+        box4Btn: "కాల్ సిమ్యులేటర్ తెరవండి",
+        box5Title: "భద్రత & ఆడిట్ లాగ్",
+        box5Desc: "4 కఠిన రక్షణ నియమాలు, వ్యాధి గోప్యత రక్షణ, ఎమర్జెన్సీ ఎస్కలేషన్, మరియు శాశ్వత ఆడిట్ లాగ్.",
+        box5Btn: "ఆడిట్ లాగ్ తెరవండి",
         kpiCitizens: "నమోదైన పౌరులు",
         kpiVisits: "నేటి ప్రాధాన్యత సందర్శనలు",
         kpiAccuracy: "వాయిస్ ఖచ్చితత్వం",
@@ -662,11 +875,30 @@
         langLabel: "भाषा:",
         modePortal: "पोर्टल व्यू",
         modeMobile: "आशा मोबाइल व्यू",
+        tabHome: "होम",
         tabMorning: "दैनिक सुबह की ब्रीफिंग",
         tabAmbient: "द्वार-पर वॉयस प्रविष्टि",
         tabRegisters: "5 सरकारी रजिस्टर",
         tabCalls: "1-शब्द वॉयस रिमाइंडर",
         tabSafety: "सुरक्षा और ऑडिट लेजर",
+        backHome: "होम डैशबोर्ड पर वापस जाएं",
+        homeWelcome: "नमस्ते लक्ष्मी दीदी • तिम्मापुर उप-केंद्र",
+        homeInstruction: "शुरू करने के लिए नीचे दिए गए मॉड्यूल बॉक्स में से एक चुनें। वॉयस को-पायलट सक्रिय है।",
+        box1Title: "दैनिक सुबह की ब्रीफिंग",
+        box1Desc: "छूटी हुई दवाओं और टीकों के आधार पर <30 सेकंड का प्राथमिकता दौरा मार्ग सुनें।",
+        box1Btn: "ब्रीफिंग खोलें",
+        box2Title: "द्वार-पर वॉयस प्रविष्टि",
+        box2Desc: "परिवारों के साथ स्वाभाविक भाषा में बोलें। Wispr Flow स्वतः रजिस्टर भरता है।",
+        box2Btn: "वॉयस कंसोल खोलें",
+        box3Title: "5 सरकारी स्वास्थ्य रजिस्टर",
+        box3Desc: "गर्भवती, शिशु, टीकाकरण, गैर-संचारी रोग, और विशेष शिविर रजिस्टर डाउनलोड करें।",
+        box3Btn: "रजिस्टर खोलें",
+        box4Title: "1-शब्द परिवार वॉयस रिमाइंडर",
+        box4Desc: "स्वचालित वॉयस कॉल। मरीज 1 शब्द में जवाब देते हैं: 'ले ली' या 'अभी नहीं'।",
+        box4Btn: "कॉल सिम्युलेटर खोलें",
+        box5Title: "सुरक्षा और ऑडिट लेजर",
+        box5Desc: "4 कड़े सुरक्षा नियम, गोपनीयता कवच, आपातकालीन रेफरल और सुरक्षित ऑडिट लॉग।",
+        box5Btn: "ऑडिट लेजर खोलें",
         kpiCitizens: "पंजीकृत नागरिक",
         kpiVisits: "आज के प्राथमिकता दौरे",
         kpiAccuracy: "वॉयस सटीकता",
@@ -824,11 +1056,29 @@
         'lbl-language': t.langLabel,
         'txt-mode-portal': t.modePortal,
         'txt-mode-mobile': t.modeMobile,
+        'tab-label-home': t.tabHome,
         'tab-label-morning': t.tabMorning,
         'tab-label-ambient': t.tabAmbient,
         'tab-label-registers': t.tabRegisters,
         'tab-label-calls': t.tabCalls,
         'tab-label-safety': t.tabSafety,
+        'txt-home-welcome': t.homeWelcome,
+        'txt-home-instruction': t.homeInstruction,
+        'box1-title': t.box1Title,
+        'box1-desc': t.box1Desc,
+        'box1-btn': t.box1Btn,
+        'box2-title': t.box2Title,
+        'box2-desc': t.box2Desc,
+        'box2-btn': t.box2Btn,
+        'box3-title': t.box3Title,
+        'box3-desc': t.box3Desc,
+        'box3-btn': t.box3Btn,
+        'box4-title': t.box4Title,
+        'box4-desc': t.box4Desc,
+        'box4-btn': t.box4Btn,
+        'box5-title': t.box5Title,
+        'box5-desc': t.box5Desc,
+        'box5-btn': t.box5Btn,
         'kpi-label-citizens': t.kpiCitizens,
         'kpi-label-visits': t.kpiVisits,
         'kpi-label-accuracy': t.kpiAccuracy,
@@ -868,6 +1118,10 @@
         const el = document.getElementById(id);
         if (el) el.textContent = val;
       }
+
+      document.querySelectorAll('.txt-back-home').forEach(el => {
+        el.textContent = t.backHome;
+      });
     }
 
     // View Mode Toggle (Desktop vs Mobile)
@@ -891,13 +1145,14 @@
 
     // Tab Navigation
     function switchMainTab(tabId) {
-      const tabs = ['morning-brief', 'voice-setup', 'asha-register', 'family-simulator', 'safety-audit'];
+      const tabs = ['home', 'morning-brief', 'voice-setup', 'asha-register', 'family-simulator', 'safety-audit'];
       tabs.forEach(t => {
         const sec = document.getElementById(`tab-${t}`);
         const nav = document.getElementById(`nav-${t}`);
         if (sec) sec.classList.toggle('hidden', t !== tabId);
         if (nav) nav.classList.toggle('active', t === tabId);
       });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     // Select Patient for Reminder Call
