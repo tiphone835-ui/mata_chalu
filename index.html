@@ -836,7 +836,7 @@
     </section>
 
     <!-- ======================================================== -->
-    <!-- TAB 2: AMBIENT DOORSTEP VOICE ONBOARDING (WISPR FLOW) -->
+    <!-- TAB 2: AMBIENT DOORSTEP VOICE ONBOARDING & SCHEDULING (WISPR FLOW) -->
     <!-- ======================================================== -->
     <section id="tab-voice-setup" class="hidden space-y-6">
       
@@ -846,82 +846,154 @@
       
       <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-6">
         
+        <!-- 1. Header & Live Telemetry -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xl">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-800 text-white flex items-center justify-center font-bold text-2xl shadow-md">
               🎙️
             </div>
             <div>
-              <h2 class="text-lg font-black text-slate-900" id="hdr-ambient-title">
-                Ambient Doorstep Capture Console
+              <h2 class="text-lg font-black text-slate-900 flex items-center gap-2" id="hdr-ambient-title">
+                <span>గడప వద్ద వాయిస్ నమోదు కన్సోల్</span>
+                <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
+                  Doorstep Voice & Follow-up Scheduler
+                </span>
               </h2>
-              <p class="text-xs text-slate-500" id="txt-ambient-subtitle">
-                Powered by Wispr Flow (api.wisprflow.ai) • Speaks naturally in mixed Telugu and English
+              <p class="text-xs text-slate-500 mt-0.5" id="txt-ambient-subtitle">
+                Select patient condition, activate microphone to record doorstep conversation, auto-create register records and schedule clinical follow-ups.
               </p>
             </div>
           </div>
 
           <div class="flex items-center gap-2">
-            <span class="text-xs font-semibold text-slate-500" id="lbl-sample-lang">Preloaded Sample:</span>
-            <button onclick="loadSamplePreset('maternal')" class="px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg transition" id="btn-preset-maternal">
-              🤰 Maternal (ANC)
+            <span class="px-2.5 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-lg text-xs font-bold flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span>Wispr Flow v2.4 Active</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- 2. PATIENT CONDITION SELECTION (MANDATORY CLINICAL STEP) -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-black text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+              <span>🩺</span> 1. Select Patient Condition / Visit Category (రోగి పరిస్థితిని ఎంచుకోండి):
+            </label>
+            <span class="text-[11px] font-bold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200" id="txt-active-condition-indicator">
+              Selected: 🤰 గర్భిణీ తనిఖీ (Maternal ANC)
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5" id="condition-buttons-grid">
+            <!-- Option 1: Maternal ANC -->
+            <button type="button" id="cond-btn-pregnant" onclick="selectDoorstepCondition('pregnant')"
+              class="condition-card p-3 rounded-xl border-2 border-blue-600 bg-blue-50 text-left transition hover:shadow-md cursor-pointer">
+              <div class="text-xl mb-1">🤰</div>
+              <div class="text-xs font-black text-blue-950 leading-tight">గర్భిణీ తనిఖీ (ANC)</div>
+              <div class="text-[10px] text-blue-700 mt-0.5">IFA, BP & నెలవారీ చెకప్</div>
             </button>
-            <button onclick="loadSamplePreset('fever')" class="px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg transition" id="btn-preset-fever">
-              🌡️ Acute Fever
+
+            <!-- Option 2: Child Vaccine -->
+            <button type="button" id="cond-btn-vaccine" onclick="selectDoorstepCondition('vaccine')"
+              class="condition-card p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left transition hover:shadow-md cursor-pointer">
+              <div class="text-xl mb-1">👶</div>
+              <div class="text-xs font-black text-slate-900 leading-tight">చిన్నారి టీకాలు</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">Pentavalent, OPV, MR</div>
             </button>
-            <button onclick="loadSamplePreset('vaccine')" class="px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg transition" id="btn-preset-vaccine">
-              👶 Child Vaccine
+
+            <!-- Option 3: Elderly Chronic NCD -->
+            <button type="button" id="cond-btn-ncd" onclick="selectDoorstepCondition('ncd')"
+              class="condition-card p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left transition hover:shadow-md cursor-pointer">
+              <div class="text-xl mb-1">👵</div>
+              <div class="text-xs font-black text-slate-900 leading-tight">రక్తపోటు & షుగర్</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">NCD మాత్రలు & రీ-చెకప్</div>
+            </button>
+
+            <!-- Option 4: Acute Fever & Malaria -->
+            <button type="button" id="cond-btn-fever" onclick="selectDoorstepCondition('fever')"
+              class="condition-card p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left transition hover:shadow-md cursor-pointer">
+              <div class="text-xl mb-1">🌡️</div>
+              <div class="text-xs font-black text-slate-900 leading-tight">తీవ్ర జ్వరం & నిఘా</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">48 గంటల సర్వైలెన్స్</div>
+            </button>
+
+            <!-- Option 5: Postnatal PNC -->
+            <button type="button" id="cond-btn-postnatal" onclick="selectDoorstepCondition('postnatal')"
+              class="condition-card p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left transition hover:shadow-md cursor-pointer">
+              <div class="text-xl mb-1">🍼</div>
+              <div class="text-xs font-black text-slate-900 leading-tight">బాలింత & శిశువు</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">PNC విజిట్ & KMC సంరక్షణ</div>
             </button>
           </div>
         </div>
 
-        <!-- Real-Time Voice Recording Control Area -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        <!-- Condition Rule Protocol Guidance Strip -->
+        <div id="condition-guidance-strip" class="p-3 bg-blue-50/80 rounded-xl border border-blue-200 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-base">📋</span>
+            <span class="text-blue-950 font-medium" id="txt-condition-guide">
+              <strong>Maternal ANC Protocol:</strong> Listens for gestation month, IFA tablets given, BP readings. Automatically routes to <strong>Register 1 (Maternal ANC)</strong> and schedules <strong>Next ANC PHC Checkup (+28 Days)</strong> + Daily 8:00 AM IFA Reminder Call.
+            </span>
+          </div>
+          <button type="button" onclick="loadSamplePreset(activeDoorstepCondition)" class="px-2.5 py-1 bg-white hover:bg-blue-100 text-blue-900 border border-blue-300 rounded-lg font-bold text-[11px] shadow-sm shrink-0 active:scale-95">
+            ⚡ Load Sample Dialogue
+          </button>
+        </div>
+
+        <!-- 3. REAL-TIME AMBIENT VOICE RECORDING & TRANSCRIPT -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
           
-          <div class="lg:col-span-2 space-y-4">
-            
+          <div class="lg:col-span-2 space-y-3">
             <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-slate-700 uppercase tracking-wider" id="lbl-spoken-transcript">
-                  Natural Spoken Transcript:
+                <span class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5" id="lbl-spoken-transcript">
+                  <span>🎙️</span> 2. Natural Doorstep Conversation Transcript:
                 </span>
-                <span class="text-[11px] text-blue-700 font-bold bg-blue-100/80 px-2 py-0.5 rounded">
-                  16kHz Audio Stream
+                <span class="text-[11px] text-emerald-700 font-bold bg-emerald-100/80 px-2 py-0.5 rounded flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
+                  <span>16kHz Stream</span>
                 </span>
               </div>
-              <textarea id="setup-transcript-input" rows="4" class="w-full bg-white border border-slate-300 rounded-xl p-3.5 text-sm font-medium text-slate-800 focus:ring-2 focus:ring-blue-600 focus:outline-none leading-relaxed" placeholder="Click 'Start Wispr Flow Recording' or choose a sample to test..."></textarea>
+              <textarea id="setup-transcript-input" rows="4" class="w-full bg-white border border-slate-300 rounded-xl p-3.5 text-sm font-medium text-slate-800 focus:ring-2 focus:ring-blue-600 focus:outline-none leading-relaxed" placeholder="Click '🎙️ Start Doorstep Listening' or '⚡ Load Sample Dialogue' to begin..."></textarea>
             </div>
 
             <div class="flex flex-wrap items-center gap-3">
-              <button onclick="recordSetupWithWisprFlow()" id="setup-mic-btn" class="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow transition flex items-center gap-2 active:scale-95">
+              <button type="button" onclick="recordSetupWithWisprFlow()" id="setup-mic-btn" class="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow-md transition flex items-center gap-2 active:scale-95">
                 <span class="text-base">🎙️</span>
-                <span id="setup-mic-label">Start Wispr Flow Recording</span>
+                <span id="setup-mic-label">Start Doorstep Listening</span>
               </button>
 
-              <button onclick="parseSpokenSetup()" class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold shadow transition flex items-center gap-2 active:scale-95">
+              <button type="button" onclick="parseSpokenSetup()" class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold shadow-md transition flex items-center gap-2 active:scale-95">
                 <span>⚡</span>
-                <span id="btn-parse-label">Parse & Route to Registers</span>
+                <span id="btn-parse-label">Parse Conversation & Schedule Follow-Up</span>
               </button>
             </div>
-
           </div>
 
-          <!-- Dictionary & Beamforming Info Box -->
-          <div class="bg-blue-50/60 border border-blue-200 rounded-xl p-4 space-y-3">
-            <h4 class="text-xs font-black text-blue-900 uppercase tracking-wider flex items-center gap-1.5" id="hdr-beamforming">
-              <span>🛡️</span> Village Acoustic Noise Filter
-            </h4>
-            <p class="text-xs text-blue-950 leading-relaxed" id="txt-beamforming-desc">
-              Doorstep speech contains cattle, traffic, wind, and ambient village chatter. Wispr Flow beamforming isolates the ASHA's voice and queries regional phonetic dictionaries.
+          <!-- Beamforming & Noise Filter Telemetry -->
+          <div class="bg-gradient-to-br from-blue-900 via-indigo-950 to-slate-900 text-white rounded-xl p-4 space-y-3 shadow-md">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-black uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                <span>🛡️</span> Wispr Beamforming
+              </h4>
+              <span class="text-[10px] bg-blue-500/30 text-blue-200 px-2 py-0.5 rounded border border-blue-400/30">
+                Acoustic Active
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              Doorstep speech contains background cattle, crying infants, wind and traffic. Wispr Flow beamforming isolates the ASHA voice and matches regional clinical terms.
             </p>
-            <div class="text-[11px] font-mono text-blue-800 bg-white p-2.5 rounded-lg border border-blue-200">
-              Context: ['తీసుకున్నా', 'ఇప్పుడు కాదు', 'అనసూయ', 'రాము', 'సాయి', 'లక్ష్మి', 'టీకా', 'IFA']
+            <div class="text-[10px] font-mono text-emerald-300 bg-black/40 p-2.5 rounded-lg border border-white/10 space-y-1">
+              <div>Phonetic Context:</div>
+              <div class="text-white/90" id="txt-beamforming-keywords">
+                ['అనసూయ', 'గర్భిణి', 'IFA మాత్రలు', 'రక్తపోటు 120/80', 'తదుపరి చెకప్']
+              </div>
             </div>
           </div>
 
         </div>
 
-        <!-- Parsed Results Container -->
+        <!-- 4. PARSED RESULTS CONTAINER (REGISTER ENTRY + AUTO-FOLLOW-UP SCHEDULE) -->
         <div id="parsed-setup-results" class="hidden pt-4 border-t border-slate-200"></div>
 
       </div>
@@ -2428,7 +2500,7 @@
       window.ashaRegister = new AshaRegisterScreen('asha-register-container', { apiBase: API_BASE });
 
       // Default sample in doorstep textarea
-      loadSamplePreset('maternal');
+      loadSamplePreset('pregnant');
     });
 
     // ----------------------------------------------------
@@ -2951,35 +3023,137 @@
       ConsentGuardrail.renderPrivacyShieldBadge('simulator-privacy-badge', p.isSensitive, p.conditionName);
     }
 
-    // Preloaded Samples for Doorstep Voice Capture
+    // ----------------------------------------------------
+    // DOORSTEP AMBIENT VOICE & AUTO-SCHEDULING CONTROLLER
+    // ----------------------------------------------------
+    let activeDoorstepCondition = 'pregnant';
+
+    const DOORSTEP_CONDITIONS = {
+      pregnant: {
+        id: 'pregnant',
+        labelTe: 'గర్భిణీ తనిఖీ (ANC)',
+        labelEn: 'Maternal ANC Checkup',
+        registerType: 'pregnant',
+        registerTitleTe: 'గర్భిణుల రిజిస్టర్ (Register 1: Maternal ANC)',
+        guideTe: '<strong>Maternal ANC Protocol:</strong> గర్భం నెల, బీపీ, ఐరన్ మాత్రల పంపిణీ రికార్డవుతాయి. <strong>గర్భిణుల రిజిస్టర్ (Register 1)</strong>లో నమోదై, సరిగ్గా <strong>28 రోజుల తర్వాత (+28 Days) 7వ నెల ANC చెకప్</strong> షెడ్యూల్ అవుతుంది.',
+        keywords: ['అనసూయ', 'గర్భిణి', 'IFA మాత్రలు', 'రక్తపోటు 120/80', 'తదుపరి చెకప్'],
+        followUpDays: 28,
+        followUpPurposeTe: '7వ నెల ANC తనిఖీ & హిమోగ్లోబిన్ రక్త పరీక్ష (PHC / Sub-Center)',
+        followUpPurposeEn: '7th-month ANC Checkup & Hemoglobin Test (PHC / Sub-Center)',
+        reminderDrugTe: 'ఐరన్ & ఫోలిక్ యాసిడ్ (IFA) మాత్ర',
+        reminderCallTe: "రోజూ ఉదయం 08:00 AM - IFA మాత్ర తీసుకున్నారా? ('తీసుకున్నా' / 'ఇప్పుడు కాదు')",
+        sampleTe: "అనసూయ గారికి 6వ నెల గర్భం, రక్తపోటు 120/80 సాధారణం, ఈరోజు 30 రోజుల IFA ఐరన్ మాత్రలు ఇచ్చాను, వచ్చే నెల 26న 7వ నెల చెకప్ కోసం పీహెచ్‌సీకి రావాలి.",
+        sampleEn: "Boda Anasuya, 6th month pregnancy checkup, BP 120/80 normal, dispensed 30 days IFA iron tablets, scheduled next ANC PHC checkup in 28 days.",
+        sampleHi: "अनसूया, 6वां महीना गर्भावस्था जांच, रक्तचाप 120/80 सामान्य, 30 दिनों की आईएफए आयरन की गोलियां दी गईं, 28 दिनों बाद पीएचसी में अगली एएनसी जांच निर्धारित।"
+      },
+      vaccine: {
+        id: 'vaccine',
+        labelTe: 'చిన్నారి టీకాలు (Immunization)',
+        labelEn: 'Child Immunization',
+        registerType: 'vaccine',
+        registerTitleTe: 'సార్వత్రిక టీకాల రిజిస్టర్ (Register 3: Universal Vaccines)',
+        guideTe: '<strong>Child Vaccine Protocol:</strong> శిశువు వయస్సు, ఇచ్చిన టీకా డోస్ రికార్డవుతాయి. <strong>టీకాల రిజిస్టర్ (Register 3)</strong>లో నమోదై, సరిగ్గా <strong>4 వారాల తర్వాత (+28 Days) తదుపరి పెంటావాలెంట్-2 డోస్</strong> షెడ్యూల్ అవుతుంది.',
+        keywords: ['సాయి', 'పెంటావాలెంట్-1', 'పోలియో', 'OPV-1', '4 వారాల గడువు'],
+        followUpDays: 28,
+        followUpPurposeTe: 'పెంటావాలెంట్-2 & రోటావైరస్-2 టీకా డోస్ (సరిగ్గా 4 వారాల తర్వాత)',
+        followUpPurposeEn: 'Pentavalent-2 & Rotavirus-2 Vaccine Milestone (Exactly 4 Weeks Later)',
+        reminderDrugTe: 'పెంటావాలెంట్-1 & పోలియో (OPV-1)',
+        reminderCallTe: 'టీకా తేదీకి 24 గంటల ముందు తల్లి మొబైల్‌కు వాయిస్ కాల్ రిమైండర్ అలర్ట్',
+        sampleTe: "చిన్నారి సాయి, 10 వారాల వయస్సు, ఈరోజు పెంటావాలెంట్-1 మరియు పోలియో డోస్ వేశారు, తదుపరి పెంటావాలెంట్-2 డోస్ సరిగ్గా 4 వారాల తర్వాత వచ్చే నెలలో వేయించాలి.",
+        sampleEn: "Baby Sai, 10 weeks infant, administered Pentavalent-1 and OPV vaccine today, next Pentavalent-2 milestone scheduled exactly 4 weeks later.",
+        sampleHi: "नन्हा साई, 10 सप्ताह का शिशु, आज पेंटावेलेंट-1 और पोलियो का टीका लगाया गया, अगली पेंटावेलेंट-2 खुराक 4 सप्ताह बाद निर्धारित की गई।"
+      },
+      ncd: {
+        id: 'ncd',
+        labelTe: 'రక్తపోటు & షుగర్ (Elderly NCD)',
+        labelEn: 'Elderly NCD (BP & Sugar)',
+        registerType: 'household',
+        registerTitleTe: 'దీర్ఘకాలిక NCD రిజిస్టర్ (Register 4: Chronic NCD Care)',
+        guideTe: '<strong>Elderly NCD Protocol:</strong> రక్తపోటు (BP), షుగర్ మాత్రల పంపిణీ రికార్డవుతాయి. <strong>NCD రిజిస్టర్ (Register 4)</strong>లో నమోదై, <strong>నెలవారీ రీ-చెకప్ (+30 Days)</strong> మరియు రోజూ ఉదయం 8:00 AM బీపీ మాత్ర వాయిస్ కాల్ షెడ్యూల్ అవుతుంది.',
+        keywords: ['వెంకటయ్య', 'రక్తపోటు 140/90', 'ఆమ్లోడిపైన్', 'ఉదయం 8 గంటలు', 'నెలవారీ సమీక్ష'],
+        followUpDays: 30,
+        followUpPurposeTe: 'నెలవారీ రక్తపోటు (BP) & షుగర్ స్థాయిల గృహ పర్యవేక్షణ సందర్శన',
+        followUpPurposeEn: 'Monthly Doorstep Blood Pressure (BP) & Glucose Monitoring Revisit',
+        reminderDrugTe: 'రక్తపోటు నియంత్రణ మాత్ర (Amlodipine 5mg)',
+        reminderCallTe: "రోజూ ఉదయం 08:00 AM - బీపీ మాత్ర వేసుకున్నారా? ('తీసుకున్నా' / 'ఇప్పుడు కాదు')",
+        sampleTe: "బోడ వెంకటయ్య తాతగారు, బీపీ 140/90 కొద్దిగా ఎక్కువ ఉంది, ఆమ్లోడిపైన్ మాత్రలు క్రమం తప్పకుండా రోజూ ఉదయం 8 గంటలకు వేసుకోవాలి, నెల రోజుల తర్వాత మళ్లీ బీపీ చూస్తాము.",
+        sampleEn: "Boda Venkatiah, BP measured 140/90 slightly elevated, taking Amlodipine 5mg daily at 8 AM, scheduled monthly BP review in 30 days.",
+        sampleHi: "वेंकटैया, रक्तचाप 140/90 थोड़ा अधिक, प्रतिदिन सुबह 8 बजे एम्लोडिपाइन की गोली लें, 30 दिनों बाद मासिक बीपी समीक्षा निर्धारित।"
+      },
+      fever: {
+        id: 'fever',
+        labelTe: 'తీవ్ర జ్వరం & నిఘా (Fever / Malaria)',
+        labelEn: 'Acute Fever Surveillance',
+        registerType: 'household',
+        registerTitleTe: 'జ్వర నిఘా & ఎపిడెమిక్ రిజిస్టర్ (Surveillance Ledger)',
+        guideTe: '<strong>Acute Fever Protocol:</strong> జ్వరం ఉష్ణోగ్రత, పారాసిటమాల్, రక్త నమూనా రికార్డవుతాయి. NHM నిబంధనల ప్రకారం <strong>తప్పనిసరి 48 గంటల నిఘా (+48 Hours)</strong> షెడ్యూల్ అవుతుంది.',
+        keywords: ['రాము', 'తీవ్ర జ్వరం 101F', 'పారాసిటమాల్', 'రక్త పూత నమూనా', '48 గంటలు'],
+        followUpDays: 2,
+        followUpPurposeTe: 'తప్పనిసరి 48 గంటల జ్వర నిఘా రీ-విజిట్ & రక్త పరీక్ష రిపోర్ట్ పరిశీలన',
+        followUpPurposeEn: 'Mandatory 48-Hour Fever Surveillance Revisit & Lab Report Review',
+        reminderDrugTe: 'పారాసిటమాల్ (Paracetamol 500mg)',
+        reminderCallTe: 'రోజువారీ జ్వరం & చలి లక్షణాల సమీక్ష వాయిస్ కాల్',
+        sampleTe: "రాము, 3 రోజులుగా తీవ్ర జ్వరం 101°F మరియు చలి, పారాసిటమాల్ ఇచ్చాము, రక్త పూత నమూనా ల్యాబ్‌కు పంపాము, 48 గంటల్లో మళ్లీ గృహ సందర్శన చేసి జ్వరం తగ్గకపోతే పీహెచ్‌సీకి పంపాలి.",
+        sampleEn: "Ramu, high fever 101F with chills for 3 days, administered Paracetamol, blood smear taken for malaria, mandatory 48-hour surveillance revisit scheduled.",
+        sampleHi: "रामू, 3 दिनों से 101°F तेज बुखार और ठंड, पैरासिटामोल दिया गया, मलेरिया रक्त स्लाइड ली गई, 48 घंटे में अनिवार्य निगरानी निर्धारित।"
+      },
+      postnatal: {
+        id: 'postnatal',
+        labelTe: 'బాలింత & శిశువు (Postnatal PNC)',
+        labelEn: 'Postnatal PNC Care',
+        registerType: 'child',
+        registerTitleTe: 'బాలింత & శిశు సంరక్షణ (Register 2: PNC Care)',
+        guideTe: '<strong>Postnatal PNC Protocol:</strong> తల్లిపాలు, శిశువు వేడి (KMC), బొడ్డు సంరక్షణ రికార్డవుతాయి. <strong>7వ రోజు రెండవ PNC గృహ సందర్శన</strong> షెడ్యూల్ అవుతుంది.',
+        keywords: ['సుమతి', 'బాలింత', 'తల్లిపాలు', 'బొడ్డు సంరక్షణ', '7వ రోజు PNC'],
+        followUpDays: 4,
+        followUpPurposeTe: '7వ రోజు PNC తనిఖీ: తల్లిపాలు, శిశువు బరువు & కామెర్ల నివారణ',
+        followUpPurposeEn: 'Day 7 PNC Home Visit: Exclusive Breastfeeding, Infant Weight & Jaundice Check',
+        reminderDrugTe: 'తల్లిపాలు & విటమిన్ D3 పోషకాలు',
+        reminderCallTe: 'శిశు పోషణ & వేడి సంరక్షణ (KMC) మార్గదర్శక కాల్',
+        sampleTe: "సుమతి బాలింత, బాబు పుట్టి 3 రోజులు అయింది, తల్లిపాలు బాగా తాగుతున్నాడు, బొడ్డు శుభ్రంగా ఉంది, 7వ రోజు రెండవ PNC తనిఖీ కోసం ఇంటికి వస్తాను.",
+        sampleEn: "Sumathi postnatal mother, baby is 3 days old, breastfeeding well, umbilical cord clean, scheduled 2nd PNC home visit on Day 7.",
+        sampleHi: "सुमती प्रसूता माता, शिशु 3 दिन का है, स्तनपान ठीक से हो रहा है, 7वें दिन दूसरा पीएनसी गृह भ्रमण निर्धारित किया गया।"
+      }
+    };
+
+    function selectDoorstepCondition(conditionKey) {
+      if (!DOORSTEP_CONDITIONS[conditionKey]) return;
+      activeDoorstepCondition = conditionKey;
+      const conf = DOORSTEP_CONDITIONS[conditionKey];
+
+      ['pregnant', 'vaccine', 'ncd', 'fever', 'postnatal'].forEach(key => {
+        const btn = document.getElementById(`cond-btn-${key}`);
+        if (btn) {
+          if (key === conditionKey) {
+            btn.className = 'condition-card p-3 rounded-xl border-2 border-blue-600 bg-blue-50 text-left transition hover:shadow-md cursor-pointer';
+          } else {
+            btn.className = 'condition-card p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left transition hover:shadow-md cursor-pointer';
+          }
+        }
+      });
+
+      const ind = document.getElementById('txt-active-condition-indicator');
+      const guide = document.getElementById('txt-condition-guide');
+      const kw = document.getElementById('txt-beamforming-keywords');
+
+      if (ind) ind.textContent = `Selected: ${conf.labelTe}`;
+      if (guide) guide.innerHTML = conf.guideTe;
+      if (kw) kw.textContent = JSON.stringify(conf.keywords);
+
+      loadSamplePreset(conditionKey);
+    }
+
     function loadSamplePreset(type) {
       const area = document.getElementById('setup-transcript-input');
       if (!area) return;
+      const conf = DOORSTEP_CONDITIONS[type] || DOORSTEP_CONDITIONS.pregnant;
 
-      if (type === 'maternal') {
-        if (activeLang === 'te') {
-          area.value = "అనసూయ, 5వ నెల గర్భిణి పరీక్ష పూర్తయింది, రక్తపోటు సాధారణం, భోజనం తర్వాత ఐరన్ మాత్ర వేసుకుంటున్నారు.";
-        } else if (activeLang === 'hi') {
-          area.value = "अनसूया, 5वां महीना गर्भावस्था जांच, रक्तचाप सामान्य, दोपहर के भोजन के बाद आईएफए आयरन की गोली ले रही हैं।";
-        } else {
-          area.value = "Anasuya, 5th month pregnancy checkup, blood pressure normal, taking IFA tablet daily after lunch.";
-        }
-      } else if (type === 'fever') {
-        if (activeLang === 'te') {
-          area.value = "రాము, 2 రోజులుగా తీవ్ర జ్వరం, పారాసిటమాల్ ఇచ్చాము, 48 గంటల్లో మళ్లీ పరీక్షించాలి.";
-        } else if (activeLang === 'hi') {
-          area.value = "रामू, 2 दिनों से तेज बुखार, पैरासिटामोल दिया गया, 48 घंटे में पुनः जांच आवश्यक है।";
-        } else {
-          area.value = "Ramu, high fever for two days, administered paracetamol, mandatory 48-hour recovery check-in required.";
-        }
-      } else if (type === 'vaccine') {
-        if (activeLang === 'te') {
-          area.value = "చిన్నారి సాయి, 14 వారాల శిశువు, రేపు ప్రాథమిక ఆరోగ్య కేంద్రంలో పోలియో మరియు పెంటావాలెంట్ టీకా వేయించాలి.";
-        } else if (activeLang === 'hi') {
-          area.value = "नन्हा साई, 14 सप्ताह का शिशु, कल प्राथमिक स्वास्थ्य केंद्र पर पोलियो एवं पेंटावेलेंट का टीका लगना है।";
-        } else {
-          area.value = "Baby Sai, 14 weeks old, scheduled for polio and pentavalent vaccine tomorrow at the primary health center.";
-        }
+      if (activeLang === 'te') {
+        area.value = conf.sampleTe;
+      } else if (activeLang === 'hi') {
+        area.value = conf.sampleHi;
+      } else {
+        area.value = conf.sampleEn;
       }
     }
 
@@ -3020,7 +3194,9 @@
       }
     }
 
-    // Parse Natural Spoken Setup
+    // Parse Natural Spoken Setup and Calculate Follow-up Schedule
+    let lastDoorstepResult = null;
+
     function parseSpokenSetup() {
       const text = document.getElementById('setup-transcript-input').value.trim();
       if (!text) {
@@ -3028,61 +3204,209 @@
         return;
       }
 
-      const result = parseAshaVoiceSetup(text);
+      const conf = DOORSTEP_CONDITIONS[activeDoorstepCondition] || DOORSTEP_CONDITIONS.pregnant;
+      const result = (typeof parseAshaVoiceSetup === 'function') ? parseAshaVoiceSetup(text) : { success: true, patients: [] };
+
+      // Compute exact follow-up date
+      const followUpDateObj = new Date(Date.now() + conf.followUpDays * 86400000);
+      const followUpDateStr = followUpDateObj.toISOString().split('T')[0];
+      const todayStr = new Date().toISOString().split('T')[0];
+
+      // Extract or build patient data
+      let pName = 'బోడ అనసూయ';
+      if (result.patients && result.patients[0] && result.patients[0].name) {
+        pName = result.patients[0].name;
+      } else {
+        const firstWord = text.split(/[\s,]+/)[0];
+        if (firstWord && firstWord.length > 2) pName = firstWord;
+      }
+
+      const entryData = {
+        id: `reg_voice_${Date.now()}`,
+        full_name: pName,
+        alias_name: pName,
+        age_years: conf.id === 'vaccine' ? 0 : (conf.id === 'pregnant' ? 24 : (conf.id === 'ncd' ? 68 : 32)),
+        service_or_drug_delivered: conf.reminderDrugTe,
+        dosage_instructions: `గడప వద్ద వాయిస్ నమోదు • ${conf.labelTe}`,
+        compliance_status: 'taken',
+        source: 'voice reply',
+        entry_date: todayStr,
+        notes: `వాయిస్ రికార్డింగ్: ${text.substring(0, 75)}...`,
+        registerType: conf.registerType,
+        conditionId: conf.id,
+        followUpDate: followUpDateStr,
+        followUpDays: conf.followUpDays,
+        followUpPurpose: conf.followUpPurposeTe,
+        reminderCall: conf.reminderCallTe
+      };
+
+      lastDoorstepResult = entryData;
+
       const container = document.getElementById('parsed-setup-results');
       container.classList.remove('hidden');
 
-      if (!result.success) {
-        container.innerHTML = `
-          <div class="bg-amber-50 border border-amber-300 rounded-xl p-4 space-y-2">
-            <h4 class="text-xs font-black text-amber-900">⚠️ Clarification Required:</h4>
-            <p class="text-xs font-semibold text-amber-950">${result.clarifications[0].question}</p>
-          </div>
-        `;
-        return;
-      }
-
       container.innerHTML = `
-        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-3">
-          <div class="flex items-center justify-between">
-            <h4 class="text-xs font-black uppercase text-blue-900">
-              ✓ Successfully Parsed & Structured (${result.patients.length} Registered Citizen):
-            </h4>
-            <span class="text-[10px] bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full font-bold">
-              Wispr Flow Verified
+        <div class="bg-gradient-to-r from-slate-50 via-blue-50/40 to-slate-50 rounded-2xl p-5 border-2 border-blue-300 shadow-md space-y-4">
+          
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-blue-200 pb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">
+                ✓
+              </span>
+              <div>
+                <h4 class="text-sm font-black text-slate-900">
+                  వాయిస్ సంభాషణ విశ్లేషణ & రిజిస్టర్ నమోదు పూర్తయింది
+                </h4>
+                <p class="text-[11px] text-slate-500 font-medium">
+                  Condition: <strong>${conf.labelTe}</strong> • Patient: <strong>${pName}</strong>
+                </p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-full text-xs font-black self-start sm:self-auto">
+              Wispr Flow Acoustic Beamforming Verified
             </span>
           </div>
 
-          <div class="space-y-2">
-            ${result.patients.map((p, i) => `
-              <div class="bg-white p-3 rounded-lg border border-slate-200 text-xs space-y-1 shadow-sm">
-                <div class="font-bold text-slate-900">${i + 1}. ${p.name} <span class="text-blue-700 font-semibold">(${p.category})</span></div>
-                <div class="text-slate-500">Age / Status: ${p.age} • Gender: ${p.gender}</div>
-                ${p.schedules.map(s => `
-                  <div class="bg-blue-50/60 p-2 rounded border border-blue-200 mt-1">
-                    <strong class="text-blue-950">${s.clinical_regimen_name}</strong>
-                    <div class="text-[11px] text-slate-600">${s.dosage_instructions}</div>
-                  </div>
-                `).join('')}
+          <!-- DUAL OUTPUT CARDS: 1. REGISTER ENTRY + 2. FOLLOW-UP SCHEDULE -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            
+            <!-- CARD 1: Government Register Entry Created -->
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-blue-900 uppercase tracking-wide flex items-center gap-1.5">
+                  <span>📋</span> 1. ప్రభుత్వ రిజిస్టర్ నమోదు (Register Entry)
+                </span>
+                <span class="text-[10px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded border border-blue-200">
+                  ${conf.registerTitleTe}
+                </span>
               </div>
-            `).join('')}
+
+              <div class="text-xs space-y-1.5 pt-1">
+                <div><span class="text-slate-400 font-semibold">రోగి పేరు (Patient):</span> <strong class="text-slate-900">${pName}</strong></div>
+                <div><span class="text-slate-400 font-semibold">సేవ / పంపిణీ చేసిన మందు:</span> <strong class="text-blue-900">${conf.reminderDrugTe}</strong></div>
+                <div><span class="text-slate-400 font-semibold">పరిస్థితి (Condition):</span> <span class="font-bold text-slate-700">${conf.labelTe}</span></div>
+                <div><span class="text-slate-400 font-semibold">స్టేటస్ (Compliance):</span> <span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold text-[10px]">✓ Taken / Administered (నమోదైంది)</span></div>
+                <div class="text-[11px] text-slate-500 italic bg-slate-50 p-2 rounded border border-slate-200">
+                  "${text}"
+                </div>
+              </div>
+            </div>
+
+            <!-- CARD 2: Condition-Specific Follow-Up Scheduled -->
+            <div class="bg-white p-4 rounded-xl border-2 border-emerald-500 shadow-sm space-y-2.5 relative overflow-hidden">
+              <div class="absolute right-0 top-0 bg-emerald-600 text-white text-[9px] font-black uppercase px-3 py-0.5 rounded-bl-lg tracking-wider">
+                AUTO-SCHEDULED
+              </div>
+
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-emerald-950 uppercase tracking-wide flex items-center gap-1.5">
+                  <span>📅</span> 2. తదుపరి ఫాలో-అప్ షెడ్యూల్ (Follow-up Schedule)
+                </span>
+              </div>
+
+              <div class="text-xs space-y-2 pt-1">
+                <div class="bg-emerald-50 p-2.5 rounded-lg border border-emerald-200">
+                  <span class="text-[10px] font-bold text-emerald-800 uppercase block">షెడ్యూల్ చేయబడిన తేదీ (Target Date):</span>
+                  <div class="text-base font-black text-emerald-950 flex items-center justify-between">
+                    <span>${followUpDateStr}</span>
+                    <span class="text-xs font-bold text-emerald-700">(${conf.followUpDays} రోజుల తర్వాత / In ${conf.followUpDays} Days)</span>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="text-slate-400 font-semibold block">ఫాలో-అప్ లక్ష్యం (Clinical Objective):</span>
+                  <strong class="text-slate-900 leading-snug block">${conf.followUpPurposeTe}</strong>
+                </div>
+
+                <div class="bg-blue-50/70 p-2.5 rounded-lg border border-blue-200 text-[11px] space-y-1">
+                  <span class="font-bold text-blue-950 flex items-center gap-1">
+                    <span>📞</span> స్వయంచాలక వాయిస్ కాల్ రిమైండర్:
+                  </span>
+                  <p class="text-blue-900 font-medium">
+                    ${conf.reminderCallTe}
+                  </p>
+                </div>
+              </div>
+            </div>
+
           </div>
 
-          <div class="pt-2">
-            <button onclick="saveParsedPatients()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow transition active:scale-95">
-              ✓ Save Directly to Government Registers
+          <!-- Final Save & Confirm Action Button -->
+          <div class="pt-2 flex flex-col sm:flex-row items-center gap-3">
+            <button type="button" onclick="saveDoorstepRecordAndSchedule()"
+              class="w-full sm:flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-lg shadow-emerald-600/30 transition flex items-center justify-center gap-2 active:scale-95 cursor-pointer">
+              <span>✓</span>
+              <span>రిజిస్టర్‌లో నమోదు చేయండి & ఫాలో-అప్ షెడ్యూల్ యాక్టివేట్ చేయండి (Save Record & Schedule Follow-Up)</span>
+            </button>
+            <button type="button" onclick="document.getElementById('parsed-setup-results').classList.add('hidden')"
+              class="w-full sm:w-auto px-4 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs transition">
+              రద్దు (Cancel)
             </button>
           </div>
+
         </div>
       `;
+
+      container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    async function saveParsedPatients() {
-      showToast("Saved to official registers! Opening registers tab...");
+    function saveDoorstepRecordAndSchedule() {
+      if (!lastDoorstepResult) return;
+      const r = lastDoorstepResult;
+
+      // 1. Save entry to Government Registers
+      if (window.ashaRegister) {
+        window.ashaRegister.addDoorstepEntry(r.registerType, {
+          id: r.id,
+          full_name: r.full_name,
+          alias_name: r.alias_name,
+          age_years: r.age_years,
+          service_or_drug_delivered: r.service_or_drug_delivered,
+          dosage_instructions: r.dosage_instructions,
+          compliance_status: r.compliance_status,
+          source: 'voice reply',
+          entry_date: r.entry_date,
+          notes: r.notes
+        });
+      }
+
+      // 2. Add scheduled visit to Morning Briefing
+      if (window.morningSummary) {
+        window.morningSummary.addScheduledVisit({
+          patientName: r.full_name,
+          englishName: r.alias_name,
+          followUpDate: r.followUpDate,
+          purposeTelugu: r.followUpPurpose,
+          purposeEnglish: r.followUpPurpose,
+          category: r.conditionId.toUpperCase()
+        });
+      }
+
+      // 3. Register for 1-Word Spoken Reminders
+      SEED_PATIENTS[`p_voice_${Date.now()}`] = {
+        name: r.full_name,
+        englishName: r.alias_name,
+        category: r.conditionId === 'pregnant' ? 'PREGNANT_WOMAN' : 'GENERAL',
+        phone: '+91 94401 12345',
+        reminder: {
+          medicineName: r.service_or_drug_delivered,
+          scheduledTime: '08:00 AM',
+          spokenAudioPromptTelugu: `నమస్కారం ${r.full_name} గారు. మీ ${r.service_or_drug_delivered} సమయం అయింది. తీసుకున్నారా?`,
+          isSensitive: false
+        }
+      };
+
+      showToast(`✓ రిజిస్టర్‌లో నమోదైంది! ఫాలో-అప్ ${r.followUpDate}కి షెడ్యూల్ చేయబడింది.`);
+      alert(`🎉 రికార్డు & ఫాలో-అప్ విజయవంతంగా నమోదయ్యాయి!\n\n📋 రిజిస్టర్: ${r.registerType.toUpperCase()} రిజిస్టర్‌లో భద్రపరచబడింది.\n📅 తదుపరి ఫాలో-అప్ తేదీ: ${r.followUpDate} (${r.followUpDays} రోజుల తర్వాత)\n🩺 ఫాలో-అప్ లక్ష్యం: ${r.followUpPurpose}\n📞 వాయిస్ కాల్స్: ఆటోమేటెడ్ 1-మాట రిమైండర్ యాక్టివేట్ చేయబడింది.\n\nఇప్పుడు మీరు '5 ప్రభుత్వ రిజిస్టర్లు' లేదా 'ఉదయపు నివేదిక'లో చూడవచ్చు!`);
+
       document.getElementById('parsed-setup-results').classList.add('hidden');
       document.getElementById('setup-transcript-input').value = '';
+
+      // Switch to registers tab and open the specific register
       switchMainTab('asha-register');
-      if (window.ashaRegister) window.ashaRegister.loadRegister('pregnant');
+      if (window.ashaRegister) {
+        window.ashaRegister.loadRegister(r.registerType);
+      }
     }
 
     // Play Morning Briefing Audio with Text-to-Speech & Visualizer

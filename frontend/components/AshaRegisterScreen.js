@@ -116,11 +116,29 @@ class AshaRegisterScreen {
     }
   }
 
+  addDoorstepEntry(registerType, entry) {
+    if (!this.entries) this.entries = [];
+    this.entries.unshift(entry);
+    try {
+      const key = `maata_doorstep_entries_${registerType}`;
+      const saved = JSON.parse(localStorage.getItem(key) || '[]');
+      saved.unshift(entry);
+      localStorage.setItem(key, JSON.stringify(saved));
+    } catch (e) {}
+    this.loadRegister(registerType);
+  }
+
   loadLocalFallback(tabName) {
     this.isLoading = false;
     const today = new Date().toISOString().split('T')[0];
     const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
     const prevMonth = '2026-10-15';
+
+    // Load any user-recorded doorstep entries
+    let doorstepEntries = [];
+    try {
+      doorstepEntries = JSON.parse(localStorage.getItem(`maata_doorstep_entries_${tabName}`) || '[]');
+    } catch (e) {}
 
     if (tabName === 'pregnant') {
       this.entries = [
@@ -216,6 +234,9 @@ class AshaRegisterScreen {
         entry_date: today,
         notes: 'నో ఆన్సర్ (గృహ సందర్శన అవసరం)'
       }];
+    }
+    if (doorstepEntries && doorstepEntries.length > 0) {
+      this.entries = [...doorstepEntries, ...this.entries];
     }
     this.render();
   }

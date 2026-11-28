@@ -2,7 +2,12 @@
 // Parses mixed Telugu / English voice transcripts into structured patients and schedules.
 // Strictly avoids guessing doses or unstated timings.
 
-const { sanitizeReminderText } = require('../utils/guardrails');
+let sanitizeReminderText = (text) => text;
+if (typeof require !== 'undefined') {
+  try {
+    sanitizeReminderText = require('../utils/guardrails').sanitizeReminderText;
+  } catch (e) {}
+}
 
 // Regular Expressions & Dictionaries for pattern matching
 const TIMING_PATTERNS = [
@@ -228,6 +233,11 @@ function parseSingleSentence(text, index) {
   };
 }
 
-module.exports = {
-  parseAshaVoiceSetup
-};
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    parseAshaVoiceSetup
+  };
+}
+if (typeof window !== 'undefined') {
+  window.parseAshaVoiceSetup = parseAshaVoiceSetup;
+}

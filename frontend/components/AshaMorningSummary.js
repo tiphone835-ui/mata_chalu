@@ -60,6 +60,22 @@ class AshaMorningSummary {
     }
   }
 
+  addScheduledVisit(visitData) {
+    if (!this.data) this.data = { priorityHomes: [] };
+    if (!this.data.priorityHomes) this.data.priorityHomes = [];
+    this.data.priorityHomes.unshift({
+      patientName: visitData.patientName,
+      englishName: visitData.englishName || visitData.patientName,
+      householdStreet: visitData.householdStreet || "గ్రామ వీధి (Village Lane)",
+      phone: visitData.phone || "+91 94401 12345",
+      urgencyReasonTelugu: `షెడ్యూల్ చేయబడిన ఫాలో-అప్ (${visitData.followUpDate}): ${visitData.purposeTelugu}`,
+      urgencyReasonEnglish: `Scheduled follow-up (${visitData.followUpDate}): ${visitData.purposeEnglish || visitData.purposeTelugu}`,
+      score: 30,
+      category: visitData.category || "FOLLOW_UP"
+    });
+    this.render();
+  }
+
   getCurrentLang() {
     return (typeof window !== 'undefined' && window.activeLang) ? window.activeLang : 'te';
   }
