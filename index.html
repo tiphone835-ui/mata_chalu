@@ -364,70 +364,7 @@
   <!-- ======================================================== -->
   <!-- 4. MAIN CONTENT CONTAINER -->
   <!-- ======================================================== -->
-  <main class="portal-container mt-4">
-
-    <!-- JURISDICTION HIERARCHY SELECTOR STRIP (State > District > PHC > Sub-Center/Village) -->
-    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm mb-6">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-100">
-        <div class="flex items-center gap-2">
-          <span class="text-lg">🏛️</span>
-          <div>
-            <h3 class="text-xs font-black uppercase text-slate-800 tracking-wider">
-              Administrative Health Jurisdiction (NHM Hierarchy)
-            </h3>
-            <p class="text-[11px] text-slate-500">
-              Filter registers and morning routes by State, District, PHC, and Village territory.
-            </p>
-          </div>
-        </div>
-        <div class="text-[11px] font-mono text-blue-900 bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-200 self-start lg:self-center">
-          <span class="font-bold">Active Hierarchy:</span> <span id="txt-hierarchy-breadcrumb">Telangana &gt; Karimnagar &gt; Manakondur PHC &gt; Thimmapur Village</span>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pt-3">
-        <!-- 1. State -->
-        <div>
-          <label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">State / UT</label>
-          <select id="dash-state-select" onchange="onDashboardJurisdictionChange('state')" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 bg-slate-50 focus:ring-2 focus:ring-blue-600 focus:outline-none">
-            <option value="telangana" selected>Telangana</option>
-            <option value="andhra">Andhra Pradesh</option>
-            <option value="karnataka">Karnataka</option>
-            <option value="tamilnadu">Tamil Nadu</option>
-            <option value="maharashtra">Maharashtra</option>
-            <option value="uttarpradesh">Uttar Pradesh</option>
-          </select>
-        </div>
-
-        <!-- 2. District -->
-        <div>
-          <label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">District</label>
-          <select id="dash-district-select" onchange="onDashboardJurisdictionChange('district')" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 bg-slate-50 focus:ring-2 focus:ring-blue-600 focus:outline-none">
-            <option value="karimnagar" selected>Karimnagar</option>
-            <option value="siddipet">Siddipet</option>
-            <option value="hyderabad">Hyderabad (Urban)</option>
-          </select>
-        </div>
-
-        <!-- 3. Primary Health Center (PHC) -->
-        <div>
-          <label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Primary Health Center (PHC)</label>
-          <select id="dash-phc-select" onchange="onDashboardJurisdictionChange('phc')" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 bg-slate-50 focus:ring-2 focus:ring-blue-600 focus:outline-none">
-            <option value="manakondur" selected>Manakondur PHC</option>
-            <option value="chigurumamidi">Chigurumamidi PHC</option>
-          </select>
-        </div>
-
-        <!-- 4. Sub-Center & Village -->
-        <div>
-          <label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Sub-Center &amp; Village</label>
-          <select id="dash-village-select" onchange="onDashboardJurisdictionChange('village')" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 bg-slate-50 focus:ring-2 focus:ring-blue-600 focus:outline-none">
-            <option value="thimmapur" selected>Thimmapur Sub-Center (Village)</option>
-            <option value="kothapalli">Kothapalli Sub-Center (Village)</option>
-          </select>
-        </div>
-      </div>
-    </div>
+  <main class="portal-container mt-6">
 
     <!-- ======================================================== -->
     <!-- TAB 0: HOME PAGE MODULAR OPTION BOXES -->
