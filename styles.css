@@ -336,3 +336,230 @@ body.mode-mobile .desktop-hide {
     font-size: 11px !important;
   }
 }
+
+
+/* ============================================================
+   STARTUP SPLASH SCREEN & APP LOGO ANIMATION
+   ============================================================ */
+
+#app-splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: radial-gradient(circle at center, #0f1e36 0%, #060b17 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.7s;
+}
+
+#app-splash-screen.splash-hidden {
+  opacity: 0;
+  transform: scale(1.08);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.splash-animation-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  z-index: 10;
+  padding: 20px;
+}
+
+/* Concentric Voice Waves Expansion Rings */
+.splash-pulse-rings {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 140px;
+  height: 140px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.splash-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(59, 130, 246, 0.4);
+  animation: splashRingExpand 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+.splash-ring:nth-child(2) {
+  animation-delay: 0.6s;
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.splash-ring:nth-child(3) {
+  animation-delay: 1.2s;
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+@keyframes splashRingExpand {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+/* Central Glowing Emblem */
+.splash-logo-emblem {
+  width: 90px;
+  height: 90px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 50%, #059669 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  color: #ffffff;
+  box-shadow: 0 0 50px rgba(37, 99, 235, 0.6), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+  position: relative;
+  z-index: 5;
+  animation: splashEmblemPop 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes splashEmblemPop {
+  0% {
+    transform: scale(0) rotate(-20deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.15) rotate(5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* Audio Waveform in Splash */
+.splash-waveform {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  margin-top: 20px;
+}
+
+.splash-wave-bar {
+  width: 4px;
+  height: 6px;
+  background: linear-gradient(to top, #3b82f6, #34d399);
+  border-radius: 4px;
+  animation: splashWave 1.2s ease-in-out infinite alternate;
+}
+
+.splash-wave-bar:nth-child(1) { animation-delay: 0.1s; }
+.splash-wave-bar:nth-child(2) { animation-delay: 0.3s; }
+.splash-wave-bar:nth-child(3) { animation-delay: 0.5s; }
+.splash-wave-bar:nth-child(4) { animation-delay: 0.2s; }
+.splash-wave-bar:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes splashWave {
+  0% { height: 6px; }
+  100% { height: 28px; }
+}
+
+/* Animated Titles */
+.splash-title-te {
+  font-size: 38px;
+  font-weight: 900;
+  color: #ffffff;
+  margin-top: 18px;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 30px rgba(56, 189, 248, 0.6);
+  animation: splashFadeUp 0.8s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  font-family: 'Noto Sans Telugu', system-ui, sans-serif;
+}
+
+.splash-title-en {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  color: #93c5fd;
+  margin-top: 4px;
+  text-transform: uppercase;
+  animation: splashFadeUp 0.8s 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.splash-subtitle {
+  font-size: 13px;
+  color: #94a3b8;
+  margin-top: 8px;
+  font-weight: 500;
+  max-width: 380px;
+  line-height: 1.4;
+  animation: splashFadeUp 0.8s 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes splashFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Shimmer Progress Line */
+.splash-progress-track {
+  width: 220px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  margin-top: 28px;
+  overflow: hidden;
+  position: relative;
+  animation: splashFadeUp 0.8s 0.8s both;
+}
+
+.splash-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb, #10b981);
+  border-radius: 10px;
+  animation: splashProgressFill 1.8s ease-in-out forwards;
+}
+
+@keyframes splashProgressFill {
+  0% { width: 0%; }
+  60% { width: 75%; }
+  100% { width: 100%; }
+}
+
+/* Skip Button */
+.splash-skip-btn {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #94a3b8;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  z-index: 20;
+}
+
+.splash-skip-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}

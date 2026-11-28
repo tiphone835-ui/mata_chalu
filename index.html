@@ -37,6 +37,51 @@
 <body class="antialiased">
 
   <!-- ======================================================== -->
+  <!-- 0. STARTUP APP LOGO ANIMATION SPLASH SCREEN -->
+  <!-- ======================================================== -->
+  <div id="app-splash-screen">
+    <button class="splash-skip-btn" onclick="dismissSplashScreen()">Skip Intro ✕</button>
+
+    <div class="splash-animation-wrapper">
+      <!-- Expanding Soundwave Pulse Rings -->
+      <div class="splash-pulse-rings">
+        <div class="splash-ring"></div>
+        <div class="splash-ring"></div>
+        <div class="splash-ring"></div>
+      </div>
+
+      <!-- Glowing Voice Emblem -->
+      <div class="splash-logo-emblem">
+        🎙️
+      </div>
+
+      <!-- Animated Waveform -->
+      <div class="splash-waveform">
+        <div class="splash-wave-bar"></div>
+        <div class="splash-wave-bar"></div>
+        <div class="splash-wave-bar"></div>
+        <div class="splash-wave-bar"></div>
+        <div class="splash-wave-bar"></div>
+      </div>
+
+      <!-- App Name Animation (Telugu & English) -->
+      <h1 class="splash-title-te">మాట చాలు</h1>
+      <h2 class="splash-title-en">MAATA CHALU</h2>
+      <p class="splash-subtitle">
+        One Word is Enough • Ambient Clinical Voice Co-Pilot<br>
+        <span class="text-[11px] text-blue-400 font-semibold tracking-wider uppercase mt-1 inline-block">
+          National Health Mission • Powered by Wispr Flow
+        </span>
+      </p>
+
+      <!-- Progress Track -->
+      <div class="splash-progress-track">
+        <div class="splash-progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
   <!-- 1. TOP OFFICIAL GOVERNMENT TELEMETRY STRIP -->
   <!-- ======================================================== -->
   <div class="gov-official-strip flex flex-wrap items-center justify-between gap-2">
@@ -70,7 +115,7 @@
       
       <!-- Logo & Title -->
       <div class="flex items-center gap-3.5">
-        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-700 to-indigo-900 text-white flex items-center justify-center font-black text-2xl shadow-md border border-blue-500/30">
+        <div onclick="playLogoAnimation()" class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-700 to-indigo-900 text-white flex items-center justify-center font-black text-2xl shadow-md border border-blue-500/30 cursor-pointer hover:scale-105 transition" title="Click to replay logo intro animation">
           🎙️
         </div>
         <div>
@@ -727,6 +772,9 @@
       window.activeLang = activeLang;
       applyLanguage(activeLang);
 
+      // Auto-dismiss startup splash logo animation after 2.4s
+      setTimeout(dismissSplashScreen, 2400);
+
       // Initialize Core UI Components
       window.morningSummary = new AshaMorningSummary('morning-summary-container', { apiBase: API_BASE });
       window.morningSummary.loadSummary();
@@ -1046,6 +1094,23 @@
       } catch (e) {}
       showToast(I18N[activeLang].resetSuccess);
       setTimeout(() => window.location.reload(), 600);
+    }
+
+    function dismissSplashScreen() {
+      const splash = document.getElementById('app-splash-screen');
+      if (splash) {
+        splash.classList.add('splash-hidden');
+      }
+    }
+
+    function playLogoAnimation() {
+      const splash = document.getElementById('app-splash-screen');
+      if (splash) {
+        splash.classList.remove('splash-hidden');
+        setTimeout(() => {
+          dismissSplashScreen();
+        }, 2400);
+      }
     }
 
     function showToast(msg) {
