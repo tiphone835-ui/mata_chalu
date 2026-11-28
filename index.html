@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="te">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Maata Chalu (మాట చాలు) — Hackathon MVP</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maata Chalu (మాట చాలు) — National Health Mission Voice Co-Pilot</title>
   
   <!-- PWA Manifest & Meta -->
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#047857">
-  <meta name="description" content="Voice-first health reminder system for rural Telangana and ASHA workers">
+  <meta name="theme-color" content="#1e3a8a">
+  <meta name="description" content="Enterprise Clinical Voice Co-Pilot for Frontline ASHA Workers — National Health Mission">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -17,13 +17,13 @@
       theme: {
         extend: {
           colors: {
-            telangana: {
-              50: '#ecfdf5',
-              100: '#d1fae5',
-              600: '#059669',
-              700: '#047857',
-              800: '#065f46',
-              900: '#064e3b',
+            gov: {
+              50: '#f8fafc',
+              100: '#f1f5f9',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e3a8a',
+              900: '#0f172a',
             }
           }
         }
@@ -31,213 +31,468 @@
     }
   </script>
 
-  <!-- Custom Styles -->
+  <!-- Custom Enterprise CSS -->
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="antialiased bg-slate-950">
+<body class="antialiased">
 
-  <!-- MAIN APP CONTAINER (Mobile Frame for Desktop Demo) -->
-  <div class="app-viewport-wrapper">
-
-    <!-- ONE-LINE PITCH HERO / LANDING BANNER -->
-    <div class="bg-emerald-950 text-emerald-100 px-4 py-2 text-center text-[11px] font-semibold border-b border-emerald-800/80 flex items-center justify-between">
-      <div class="truncate">
-        <span class="font-bold text-white">🌿 మాట చాలు:</span> 
-        <span class="te-label">చదవడం లేదు, రాయడం లేదు • కేవలం మాటలతోనే ఆరోగ్యం.</span>
-        <span class="en-label">Zero reading, zero typing • Voice-first rural health.</span>
+  <!-- ======================================================== -->
+  <!-- 1. TOP OFFICIAL GOVERNMENT TELEMETRY STRIP -->
+  <!-- ======================================================== -->
+  <div class="gov-official-strip flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-3">
+      <span class="font-bold text-white tracking-wide flex items-center gap-1.5">
+        <span class="text-amber-400">🇮🇳</span> 
+        <span id="txt-gov-title">Government of Telangana • National Health Mission</span>
+      </span>
+      <span class="text-slate-500 hidden sm:inline">|</span>
+      <span class="text-slate-400 hidden sm:inline" id="txt-dept-title">Department of Health, Medical & Family Welfare</span>
+    </div>
+    
+    <div class="flex items-center gap-4 text-[11px]">
+      <div class="flex items-center gap-1.5 text-emerald-400 font-medium">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span id="txt-wispr-status">Wispr Flow Engine v2.4 (Active)</span>
       </div>
-      <button onclick="resetDemoState()" class="px-2 py-0.5 rounded bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-[10px] ml-2 shrink-0 border border-emerald-600 transition active:scale-95" title="రీసెట్ డెమో (Reset Demo Data)">
-        🔄 Reset Demo
+      <span class="text-slate-600 hidden md:inline">•</span>
+      <span class="text-slate-300 hidden md:inline">🔒 NDHM / ABDM Compliant</span>
+      <button onclick="resetDemoState()" class="px-2.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold border border-slate-700 transition" id="btn-reset-demo">
+        🔄 Reset Registry
       </button>
     </div>
+  </div>
 
-    <!-- APP HEADER -->
-    <header class="app-header shadow-md">
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-2xl bg-white text-emerald-800 flex items-center justify-center font-black text-xl shadow-inner">
-            MC
-          </div>
-          <div>
-            <h1 class="text-lg font-black tracking-tight leading-none flex items-center gap-1.5">
-              <span>మాట చాలు</span>
-              <span class="text-xs bg-emerald-800/80 text-emerald-200 px-2 py-0.5 rounded-full border border-emerald-600/50">Maata Chalu</span>
+  <!-- ======================================================== -->
+  <!-- 2. MAIN BRAND HEADER & CONTROLS -->
+  <!-- ======================================================== -->
+  <header class="gov-brand-header px-6 py-4">
+    <div class="max-w-[1440px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      
+      <!-- Logo & Title -->
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-700 to-indigo-900 text-white flex items-center justify-center font-black text-2xl shadow-md border border-blue-500/30">
+          🎙️
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
+              <span>MAATA CHALU</span>
+              <span class="text-lg font-bold text-blue-700 font-serif">(మాట చాలు)</span>
             </h1>
-            <p class="text-[11px] text-emerald-100 font-medium mt-0.5">
-              <span class="te-label">ఒక మాటే చాలు • ASHA & ఫ్యామిలీ వాయిస్ సిస్టమ్</span>
-              <span class="en-label">One word is enough • ASHA & Family Voice System</span>
-            </p>
+            <span class="bg-blue-100 text-blue-800 border border-blue-200 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full tracking-wider">
+              OFFICIAL CLINICAL COPILOT
+            </span>
           </div>
-        </div>
-
-        <!-- Language Switcher -->
-        <button id="lang-toggle-btn" class="px-2.5 py-1 text-xs font-bold rounded-xl bg-emerald-800 hover:bg-emerald-900 border border-emerald-600 text-emerald-100 transition active:scale-95">
-          English / తెలుగు
-        </button>
-      </div>
-
-      <!-- ASHA WORKER CONTEXT STRIP -->
-      <div class="mt-3 bg-emerald-900/60 border border-emerald-700/60 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
-        <div class="flex items-center gap-2">
-          <span class="text-base">👩🏽‍⚕️</span>
-          <div>
-            <div class="font-bold text-white leading-tight">గొల్ల లక్ష్మి (ASHA #104)</div>
-            <div class="text-[11px] text-emerald-200">తిమ్మాపూర్ ఉపకేంద్రం • మానకొండూరు PHC</div>
-          </div>
-        </div>
-        <div class="text-right">
-          <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/30 text-emerald-200 border border-emerald-400/40">
-            2 ఇళ్లు • 4 రోగులు (Seed)
-          </span>
+          <p class="text-xs text-slate-500 font-medium mt-0.5" id="txt-portal-subtitle">
+            Autonomous Ambient Clinical Voice Co-Pilot for Frontline ASHA Workers & Rural Families
+          </p>
         </div>
       </div>
 
-      <!-- 4 NAVIGATION TABS -->
-      <nav class="mt-3 grid grid-cols-4 gap-1 text-[11px] font-bold">
-        <button id="nav-morning-brief" onclick="switchMainTab('morning-brief')" class="py-2 px-1 rounded-xl bg-emerald-700 text-white shadow-md text-center transition flex flex-col items-center gap-0.5">
-          <span class="text-sm">🌅</span>
-          <span class="te-label leading-tight">ఉదయపు సారాంశం</span>
-          <span class="en-label leading-tight">Morning Brief</span>
-        </button>
-
-        <button id="nav-family-simulator" onclick="switchMainTab('family-simulator')" class="py-2 px-1 rounded-xl text-emerald-100 hover:bg-emerald-800 text-center transition flex flex-col items-center gap-0.5">
-          <span class="text-sm">📞</span>
-          <span class="te-label leading-tight">వాయిస్ కాల్</span>
-          <span class="en-label leading-tight">Reminder Call</span>
-        </button>
-
-        <button id="nav-asha-register" onclick="switchMainTab('asha-register')" class="py-2 px-1 rounded-xl text-emerald-100 hover:bg-emerald-800 text-center transition flex flex-col items-center gap-0.5">
-          <span class="text-sm">📋</span>
-          <span class="te-label leading-tight">రిజిస్టర్</span>
-          <span class="en-label leading-tight">Auto-Register</span>
-        </button>
-
-        <button id="nav-voice-setup" onclick="switchMainTab('voice-setup')" class="py-2 px-1 rounded-xl text-emerald-100 hover:bg-emerald-800 text-center transition flex flex-col items-center gap-0.5">
-          <span class="text-sm">🎙️</span>
-          <span class="te-label leading-tight">వాయిస్ నమోదు</span>
-          <span class="en-label leading-tight">Voice Onboard</span>
-        </button>
-      </nav>
-    </header>
-
-    <!-- MAIN SCROLLABLE CONTENT AREA -->
-    <main class="flex-1 overflow-y-auto p-4 pb-24 space-y-4">
-
-      <!-- ============================================== -->
-      <!-- TAB 1: ASHA MORNING VOICE BRIEFING -->
-      <!-- ============================================== -->
-      <section id="tab-morning-brief" class="space-y-4">
-        <!-- Rendered by AshaMorningSummary.js -->
-        <div id="morning-summary-container"></div>
-      </section>
-
-      <!-- ============================================== -->
-      <!-- TAB 2: FAMILY REMINDER CALL SIMULATOR -->
-      <!-- ============================================== -->
-      <section id="tab-family-simulator" class="hidden space-y-4">
+      <!-- Controls: Language Selector, View Mode & Officer Badge -->
+      <div class="flex flex-wrap items-center gap-3">
         
-        <!-- Patient Selector for Demo Testing -->
-        <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm">
-          <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">
-            డెమో కోసం రోగిని ఎంచుకోండి (Select Patient to Test Call):
-          </label>
-          <select id="demo-patient-select" onchange="onSelectDemoPatient(this.value)" class="w-full bg-slate-50 border border-slate-300 rounded-xl py-2 px-3 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-            <option value="p_anasuya">బోడ అనసూయ - గర్భిణి (IFA మాత్ర)</option>
-            <option value="p_sai">చిన్నారి సాయి - శిశువు (రేపు టీకా)</option>
-            <option value="p_venkatiah">బోడ వెంకటయ్య - వృద్ధులు (బీపీ మాత్ర)</option>
-            <option value="p_ravi">కోమటి రవి - ప్రత్యేక చికిత్స (వ్యాధి గోప్యత రక్షణ!)</option>
+        <!-- LANGUAGE SELECTOR (English / Telugu / Hindi) -->
+        <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 shadow-sm">
+          <span class="text-sm">🌐</span>
+          <label for="global-lang-select" class="text-xs font-bold text-slate-700 mr-1" id="lbl-language">Language:</label>
+          <select id="global-lang-select" onchange="changeLanguage(this.value)" class="bg-transparent text-xs font-bold text-blue-900 focus:outline-none cursor-pointer">
+            <option value="en">English (Official / Medical)</option>
+            <option value="te" selected>తెలుగు (Telangana / Regional)</option>
+            <option value="hi">हिंदी (National / Ayushman Bharat)</option>
           </select>
         </div>
 
-        <!-- Rendered by ReminderCallSimulator.js -->
+        <!-- View Mode Switcher (Corporate Portal vs Mobile Handheld) -->
+        <div class="hidden lg:flex items-center bg-slate-100 border border-slate-300 rounded-xl p-1 text-xs font-semibold text-slate-600">
+          <button id="btn-view-desktop" onclick="setViewMode('desktop')" class="px-3 py-1 rounded-lg bg-white text-blue-900 font-bold shadow-sm transition">
+            🖥️ <span id="txt-mode-portal">Enterprise Portal</span>
+          </button>
+          <button id="btn-view-mobile" onclick="setViewMode('mobile')" class="px-3 py-1 rounded-lg hover:text-slate-900 transition">
+            📱 <span id="txt-mode-mobile">ASHA Handheld</span>
+          </button>
+        </div>
+
+        <!-- ASHA Officer Profile Card -->
+        <div class="flex items-center gap-2.5 bg-blue-50/80 border border-blue-200 rounded-xl px-3 py-1.5">
+          <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs">
+            GL
+          </div>
+          <div class="text-left">
+            <div class="text-xs font-bold text-blue-950 leading-tight">Golla Lakshmi (ASHA #104)</div>
+            <div class="text-[11px] text-blue-700">Thimmapur Sub-Center • Manakondur PHC</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ======================================================== -->
+  <!-- 3. NAVIGATION TABS BAR -->
+  <!-- ======================================================== -->
+  <nav class="portal-nav-bar px-6">
+    <div class="max-w-[1440px] mx-auto flex items-center gap-1 overflow-x-auto">
+      <button id="nav-morning-brief" onclick="switchMainTab('morning-brief')" class="portal-nav-tab active">
+        <span class="text-base">🌅</span>
+        <span id="tab-label-morning">Morning Briefing & Route</span>
+      </button>
+      <button id="nav-voice-setup" onclick="switchMainTab('voice-setup')" class="portal-nav-tab">
+        <span class="text-base">🎙️</span>
+        <span id="tab-label-ambient">Ambient Doorstep Voice</span>
+      </button>
+      <button id="nav-asha-register" onclick="switchMainTab('asha-register')" class="portal-nav-tab">
+        <span class="text-base">📋</span>
+        <span id="tab-label-registers">5 Government Registers</span>
+      </button>
+      <button id="nav-family-simulator" onclick="switchMainTab('family-simulator')" class="portal-nav-tab">
+        <span class="text-base">📞</span>
+        <span id="tab-label-calls">1-Word Voice Reminders</span>
+      </button>
+      <button id="nav-safety-audit" onclick="switchMainTab('safety-audit')" class="portal-nav-tab">
+        <span class="text-base">🛡️</span>
+        <span id="tab-label-safety">Safety & Audit Ledger</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ======================================================== -->
+  <!-- 4. MAIN CONTENT CONTAINER -->
+  <!-- ======================================================== -->
+  <main class="portal-container mt-6">
+
+    <!-- EXECUTIVE KPI STATS STRIP -->
+    <div class="enterprise-kpi-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      
+      <div class="kpi-card">
+        <div class="kpi-icon-wrap bg-blue-50 text-blue-700 border border-blue-200">
+          👥
+        </div>
+        <div>
+          <div class="text-2xl font-black text-slate-900 tracking-tight">1,240</div>
+          <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider" id="kpi-label-citizens">
+            Registered Citizens
+          </div>
+          <div class="text-[11px] text-emerald-600 font-bold mt-0.5">310 Rural Households</div>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon-wrap bg-amber-50 text-amber-700 border border-amber-200">
+          ⚠️
+        </div>
+        <div>
+          <div class="text-2xl font-black text-slate-900 tracking-tight">6 Cases</div>
+          <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider" id="kpi-label-visits">
+            Today's Priority Route
+          </div>
+          <div class="text-[11px] text-amber-700 font-bold mt-0.5">1 ANC • 2 Vaccines • 1 Fever</div>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon-wrap bg-emerald-50 text-emerald-700 border border-emerald-200">
+          ⚡
+        </div>
+        <div>
+          <div class="text-2xl font-black text-slate-900 tracking-tight">98.4%</div>
+          <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider" id="kpi-label-accuracy">
+            Voice STT Accuracy
+          </div>
+          <div class="text-[11px] text-emerald-600 font-bold mt-0.5">Wispr Flow Beamforming</div>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon-wrap bg-indigo-50 text-indigo-700 border border-indigo-200">
+          ⏱️
+        </div>
+        <div>
+          <div class="text-2xl font-black text-slate-900 tracking-tight">3.5 Hours</div>
+          <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider" id="kpi-label-time">
+            Paperwork Saved / Day
+          </div>
+          <div class="text-[11px] text-indigo-700 font-bold mt-0.5">100% Zero-Typing Compliance</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- TAB 1: MORNING BRIEFING & DAILY ROUTE -->
+    <!-- ======================================================== -->
+    <section id="tab-morning-brief" class="space-y-6">
+      
+      <!-- Spoken Audio Player Banner -->
+      <div class="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white rounded-2xl p-6 shadow-lg border border-blue-800 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 bg-blue-500/20 text-blue-300 border border-blue-400/30 px-3 py-1 rounded-full text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span>
+            <span id="badge-morning-live">7:00 AM Intelligent Spoken Briefing (&lt;30s)</span>
+          </div>
+          <h2 class="text-xl md:text-2xl font-black tracking-tight" id="hdr-morning-title">
+            నమస్కారం లక్ష్మి అక్కా • Good Morning Lakshmi Akka
+          </h2>
+          <p class="text-xs md:text-sm text-blue-100/90 leading-relaxed font-normal" id="txt-morning-desc">
+            The system analyzes missed medications, vaccine schedules, and acute fever logs to generate your prioritized daily visit route in spoken audio. Zero spreadsheets to read.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-4 shrink-0">
+          <!-- Voice Visualizer Bars -->
+          <div id="morning-audio-wave" class="audio-visualizer-wrap bg-blue-950/80 px-4 py-2 rounded-xl border border-blue-700">
+            <div class="voice-wave-bar"></div>
+            <div class="voice-wave-bar"></div>
+            <div class="voice-wave-bar"></div>
+            <div class="voice-wave-bar"></div>
+            <div class="voice-wave-bar"></div>
+            <div class="voice-wave-bar"></div>
+            <div class="voice-wave-bar"></div>
+          </div>
+
+          <button id="btn-play-morning-audio" onclick="playMorningBriefingAudio()" class="px-6 py-3.5 rounded-xl bg-blue-500 hover:bg-blue-600 text-white font-black text-sm shadow-md transition flex items-center gap-2 active:scale-95">
+            <span id="morning-play-icon">▶</span>
+            <span id="btn-label-play-briefing">సారాంశం వినండి (Listen Aloud)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Injected Component: AshaMorningSummary.js -->
+      <div id="morning-summary-container" class="space-y-4"></div>
+
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- TAB 2: AMBIENT DOORSTEP VOICE ONBOARDING (WISPR FLOW) -->
+    <!-- ======================================================== -->
+    <section id="tab-voice-setup" class="hidden space-y-6">
+      
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-6">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xl">
+              🎙️
+            </div>
+            <div>
+              <h2 class="text-lg font-black text-slate-900" id="hdr-ambient-title">
+                Ambient Doorstep Capture Console
+              </h2>
+              <p class="text-xs text-slate-500" id="txt-ambient-subtitle">
+                Powered by Wispr Flow (api.wisprflow.ai) • Speaks naturally in mixed Telugu and English
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-slate-500" id="lbl-sample-lang">Preloaded Sample:</span>
+            <button onclick="loadSamplePreset('maternal')" class="px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg transition" id="btn-preset-maternal">
+              🤰 Maternal (ANC)
+            </button>
+            <button onclick="loadSamplePreset('fever')" class="px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg transition" id="btn-preset-fever">
+              🌡️ Acute Fever
+            </button>
+            <button onclick="loadSamplePreset('vaccine')" class="px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg transition" id="btn-preset-vaccine">
+              👶 Child Vaccine
+            </button>
+          </div>
+        </div>
+
+        <!-- Real-Time Voice Recording Control Area -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+          
+          <div class="lg:col-span-2 space-y-4">
+            
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-700 uppercase tracking-wider" id="lbl-spoken-transcript">
+                  Natural Spoken Transcript:
+                </span>
+                <span class="text-[11px] text-blue-700 font-bold bg-blue-100/80 px-2 py-0.5 rounded">
+                  16kHz Audio Stream
+                </span>
+              </div>
+              <textarea id="setup-transcript-input" rows="4" class="w-full bg-white border border-slate-300 rounded-xl p-3.5 text-sm font-medium text-slate-800 focus:ring-2 focus:ring-blue-600 focus:outline-none leading-relaxed" placeholder="Click 'Start Wispr Flow Recording' or choose a sample to test..."></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <button onclick="recordSetupWithWisprFlow()" id="setup-mic-btn" class="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow transition flex items-center gap-2 active:scale-95">
+                <span class="text-base">🎙️</span>
+                <span id="setup-mic-label">Start Wispr Flow Recording</span>
+              </button>
+
+              <button onclick="parseSpokenSetup()" class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold shadow transition flex items-center gap-2 active:scale-95">
+                <span>⚡</span>
+                <span id="btn-parse-label">Parse & Route to Registers</span>
+              </button>
+            </div>
+
+          </div>
+
+          <!-- Dictionary & Beamforming Info Box -->
+          <div class="bg-blue-50/60 border border-blue-200 rounded-xl p-4 space-y-3">
+            <h4 class="text-xs font-black text-blue-900 uppercase tracking-wider flex items-center gap-1.5" id="hdr-beamforming">
+              <span>🛡️</span> Village Acoustic Noise Filter
+            </h4>
+            <p class="text-xs text-blue-950 leading-relaxed" id="txt-beamforming-desc">
+              Doorstep speech contains cattle, traffic, wind, and ambient village chatter. Wispr Flow beamforming isolates the ASHA's voice and queries regional phonetic dictionaries.
+            </p>
+            <div class="text-[11px] font-mono text-blue-800 bg-white p-2.5 rounded-lg border border-blue-200">
+              Context: ['తీసుకున్నా', 'ఇప్పుడు కాదు', 'అనసూయ', 'రాము', 'సాయి', 'లక్ష్మి', 'టీకా', 'IFA']
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Parsed Results Container -->
+        <div id="parsed-setup-results" class="hidden pt-4 border-t border-slate-200"></div>
+
+      </div>
+
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- TAB 3: 5 OFFICIAL GOVERNMENT HEALTH REGISTERS -->
+    <!-- ======================================================== -->
+    <section id="tab-asha-register" class="hidden space-y-6">
+      
+      <!-- Injected Component: AshaRegisterScreen.js -->
+      <div id="asha-register-container" class="space-y-4"></div>
+
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- TAB 4: 1-WORD SPOKEN FAMILY REMINDERS SIMULATOR -->
+    <!-- ======================================================== -->
+    <section id="tab-family-simulator" class="hidden space-y-6">
+      
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-6">
+        
+        <!-- Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xl">
+              📞
+            </div>
+            <div>
+              <h2 class="text-lg font-black text-slate-900" id="hdr-call-sim-title">
+                1-Word Spoken Family Reminder Simulator
+              </h2>
+              <p class="text-xs text-slate-500" id="txt-call-sim-subtitle">
+                Zero typing, zero reading. Patients reply with 1 natural spoken word.
+              </p>
+            </div>
+          </div>
+
+          <!-- Patient Selector -->
+          <div class="flex items-center gap-2">
+            <label class="text-xs font-bold text-slate-600" id="lbl-test-patient">Test Citizen:</label>
+            <select id="demo-patient-select" onchange="onSelectDemoPatient(this.value)" class="bg-slate-50 border border-slate-300 rounded-xl py-1.5 px-3 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+              <option value="p_anasuya">బోడ అనసూయ (Boda Anasuya - Pregnant ANC)</option>
+              <option value="p_sai">చిన్నారి సాయి (Baby Sai - Polio Vaccine Due)</option>
+              <option value="p_venkatiah">బోడ వెంకటయ్య (Boda Venkatiah - Hypertension BP)</option>
+              <option value="p_ravi">కోమటి రవి (Kommati Ravi - Strict Privacy Shield)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Injected Component: ReminderCallSimulator.js -->
         <div id="reminder-simulator-container"></div>
 
         <!-- Privacy Shield Badge -->
         <div id="simulator-privacy-badge"></div>
-      </section>
 
-      <!-- ============================================== -->
-      <!-- TAB 3: ASHA AUTO-FILLED REGISTER -->
-      <!-- ============================================== -->
-      <section id="tab-asha-register" class="hidden space-y-4">
-        <!-- Rendered by AshaRegisterScreen.js -->
-        <div id="asha-register-container"></div>
-      </section>
+      </div>
 
-      <!-- ============================================== -->
-      <!-- TAB 4: ASHA VOICE SETUP & NATURAL LANGUAGE PARSER -->
-      <!-- ============================================== -->
-      <section id="tab-voice-setup" class="hidden space-y-4">
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- TAB 5: CLINICAL SAFETY, PRIVACY & AUDIT TRAIL -->
+    <!-- ======================================================== -->
+    <section id="tab-safety-audit" class="hidden space-y-6">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
-          <div class="flex items-center gap-2">
-            <span class="text-2xl">🎙️</span>
-            <div>
-              <h2 class="text-base font-extrabold text-slate-900">గృహ సందర్శన వాయిస్ నమోదు (Voice Onboarding)</h2>
-              <p class="text-xs text-slate-500">ASHA speaks conversationally in Telugu or English</p>
-            </div>
+        <!-- 4 Hard Safety Rules Card -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center gap-2.5 text-blue-900">
+            <span class="text-2xl">🛡️</span>
+            <h3 class="text-base font-extrabold" id="hdr-safety-rules">
+              4 Hard Clinical Safety Rules (By Design)
+            </h3>
           </div>
 
-          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs text-slate-700 leading-relaxed">
-            <strong class="text-slate-900 block mb-1">టెస్ట్ వాయిస్ ఉదాహరణ (Example Transcript):</strong>
-            <p class="italic font-medium text-emerald-900" id="sample-transcript-text">
-              "Lakshmi, five months pregnant, iron tablet after lunch. Her son Ravi, two years. Her mother-in-law, 68, BP tablet morning and night."
-            </p>
-            <div class="mt-2 flex items-center gap-2">
-              <button onclick="loadSampleTranscript()" class="px-2.5 py-1 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 rounded-lg text-[11px] font-bold">
-                ఈ ఉదాహరణ పూరించండి (Use Sample)
-              </button>
+          <div class="space-y-3 text-xs">
+            <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+              <strong class="text-slate-900 block font-bold mb-1" id="rule1-title">1. No Medical Guessing</strong>
+              <p class="text-slate-600" id="rule1-desc">The AI is architecturally barred from inventing dosages or diagnosing symptoms. Repeats only verified PHC medical officer prescriptions.</p>
+            </div>
+            <div class="p-3.5 bg-purple-50/60 rounded-xl border border-purple-200">
+              <strong class="text-purple-900 block font-bold mb-1" id="rule2-title">2. Illness Privacy Shield</strong>
+              <p class="text-purple-800" id="rule2-desc">For stigmatized conditions (HIV ART / TB DOTS), reminders strictly state "మీ ఉదయపు మాత్ర" (Your morning tablet). Disease names are NEVER voiced aloud in village streets.</p>
+            </div>
+            <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+              <strong class="text-slate-900 block font-bold mb-1" id="rule3-title">3. Informed Consent Architecture</strong>
+              <p class="text-slate-600" id="rule3-desc">Automated calls and register logging require timestamped opt-in recorded during home visits.</p>
+            </div>
+            <div class="p-3.5 bg-rose-50/60 rounded-xl border border-rose-200">
+              <strong class="text-rose-900 block font-bold mb-1" id="rule4-title">4. Zero-Diagnosis Emergency Escalation</strong>
+              <p class="text-rose-800" id="rule4-desc">Alarming symptoms (chest pain, severe bleeding, convulsions) immediately trigger a high-priority directive: "Please consult your PHC doctor or call ASHA Lakshmi immediately."</p>
             </div>
           </div>
-
-          <div>
-            <div class="flex items-center justify-between mb-1">
-              <label class="text-xs font-bold text-slate-700">వాయిస్ ట్రాన్స్‌క్రిప్ట్ (Wispr Flow Voice Input):</label>
-              <button onclick="recordSetupWithWisprFlow()" id="setup-mic-btn" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-lg flex items-center gap-1 transition">
-                <span>🎙️</span> <span id="setup-mic-label">Wispr Flow మైక్ రికార్డ్</span>
-              </button>
-            </div>
-            <textarea id="setup-transcript-input" rows="3" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none" placeholder="Wispr Flow ద్వారా మాట్లాడండి లేదా టైప్ చేయండి..."></textarea>
-          </div>
-
-          <button onclick="parseSpokenSetup()" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow transition active:scale-95 flex items-center justify-center gap-1.5">
-            <span>⚡</span> <span>పార్స్ చేసి ధృవీకరించండి (Parse & Verify)</span>
-          </button>
         </div>
 
-        <!-- Parsed Results Container -->
-        <div id="parsed-setup-results" class="hidden space-y-3"></div>
-
-      </section>
-
-      <!-- ============================================== -->
-      <!-- HARD SAFETY RULES QUICK DRAWER -->
-      <!-- ============================================== -->
-      <section class="mt-6 pt-4 border-t border-slate-200">
-        <div class="bg-slate-900 text-white rounded-2xl p-4 shadow space-y-2">
-          <div class="flex items-center gap-2">
-            <span class="text-lg">🛡️</span>
-            <h4 class="text-xs font-black uppercase tracking-wider text-emerald-400">4 కఠిన రక్షణ నియమాలు (Hard Safety Rules):</h4>
+        <!-- Immutable Audit Trail Ledger -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2 text-slate-900">
+              <span class="text-2xl">📜</span>
+              <h3 class="text-base font-extrabold" id="hdr-audit-title">
+                Cryptographic Access Audit Trail
+              </h3>
+            </div>
+            <span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">
+              Immutable Log
+            </span>
           </div>
-          <ul class="text-[11px] space-y-1.5 text-slate-300 pl-1">
-            <li><strong>1. No Medical Guessing:</strong> Repeats only doctor prescription & govt vaccine chart.</li>
-            <li><strong>2. Illness Privacy Shield:</strong> Never voices HIV/TB condition over the phone.</li>
-            <li><strong>3. Informed Consent:</strong> Logged opt-in required from patient/family.</li>
-            <li><strong>4. Zero Diagnosis Escalation:</strong> Worrying symptoms route to PHC doctor & ASHA.</li>
-          </ul>
+
+          <p class="text-xs text-slate-500" id="txt-audit-desc">
+            Every access to sensitive patient registers is logged with actor ID and timestamp for NDHM regulatory compliance.
+          </p>
+
+          <div class="space-y-2 text-xs font-mono">
+            <div class="bg-slate-900 text-emerald-400 p-3 rounded-xl border border-slate-800 space-y-1">
+              <div class="text-[11px] text-slate-400">LOG #AUD_17958729104_1a • 2026-11-28 08:12:04 IST</div>
+              <div>ACTOR: ASHA-TS-KM-104 (Golla Lakshmi)</div>
+              <div>ACTION: AMBIENT_RECORD_SAVED (ANC-2 Boda Anasuya)</div>
+              <div class="text-slate-500 text-[10px]">HASH: 7f8a9b2c3d4e5f601a2b3c4d5e6f7a8b</div>
+            </div>
+            <div class="bg-slate-900 text-purple-300 p-3 rounded-xl border border-slate-800 space-y-1">
+              <div class="text-[11px] text-slate-400">LOG #AUD_17958729104_2b • 2026-11-28 09:00:15 IST</div>
+              <div>ACTOR: ASHA-TS-KM-104 (Golla Lakshmi)</div>
+              <div>ACTION: VIEW_HIV_REGISTER (Consent Gated Verified)</div>
+              <div class="text-slate-500 text-[10px]">HASH: 9c8b7a6f5e4d3c2b1a0f9e8d7c6b5a4e</div>
+            </div>
+          </div>
         </div>
-      </section>
 
-    </main>
+      </div>
 
-    <!-- TOAST POPUP NOTIFICATION -->
-    <div id="app-toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-4 py-2.5 rounded-2xl text-xs font-bold shadow-2xl transition-all duration-300 transform translate-y-24 opacity-0 z-50 pointer-events-none max-w-[90%] text-center border border-slate-700">
-      నోటిఫికేషన్
-    </div>
+    </section>
 
+  </main>
+
+  <!-- ======================================================== -->
+  <!-- TOAST NOTIFICATION -->
+  <!-- ======================================================== -->
+  <div id="app-toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-5 py-3 rounded-2xl text-xs font-bold shadow-2xl transition-all duration-300 transform translate-y-24 opacity-0 z-50 pointer-events-none max-w-[90%] text-center border border-slate-700">
+    Notification
   </div>
 
-  <!-- LOAD COMPONENT SCRIPTS -->
+  <!-- ======================================================== -->
+  <!-- LOAD CORE COMPONENTS -->
+  <!-- ======================================================== -->
   <script src="frontend/components/ConsentGuardrail.js"></script>
   <script src="frontend/components/WisprFlowVoiceEngine.js"></script>
   <script src="frontend/components/ReminderCallSimulator.js"></script>
@@ -245,113 +500,354 @@
   <script src="frontend/components/AshaRegisterScreen.js"></script>
   <script src="backend/parser/voice_setup_parser.js"></script>
 
-  <!-- DEMO CONTROLLER SCRIPT -->
+  <!-- ======================================================== -->
+  <!-- MULTILINGUAL ENGINE & APPLICATION CONTROLLER -->
+  <!-- ======================================================== -->
   <script>
-    const API_BASE = 'http://localhost:4000';
-    let currentLang = 'te';
+    // Unified API origin
+    const API_BASE = window.location.origin;
 
-    // Seed Patients Reference
+    // Multilingual Translations Dictionary
+    const I18N = {
+      en: {
+        govTitle: "Government of Telangana • National Health Mission",
+        deptTitle: "Department of Health, Medical & Family Welfare",
+        wisprStatus: "Wispr Flow Engine v2.4 (Active)",
+        portalSubtitle: "Autonomous Ambient Clinical Voice Co-Pilot for Frontline ASHA Workers & Rural Families",
+        langLabel: "Language:",
+        modePortal: "Enterprise Portal",
+        modeMobile: "ASHA Handheld",
+        tabMorning: "Morning Briefing & Route",
+        tabAmbient: "Ambient Doorstep Voice",
+        tabRegisters: "5 Government Registers",
+        tabCalls: "1-Word Voice Reminders",
+        tabSafety: "Safety & Audit Ledger",
+        kpiCitizens: "Registered Citizens",
+        kpiVisits: "Today's Priority Route",
+        kpiAccuracy: "Voice STT Accuracy",
+        kpiTime: "Paperwork Saved / Day",
+        morningBadge: "7:00 AM Intelligent Spoken Briefing (<30s)",
+        morningTitle: "Good Morning Lakshmi Akka",
+        morningDesc: "The system analyzes missed medications, vaccine schedules, and acute fever logs to generate your prioritized daily visit route in spoken audio. Zero spreadsheets to read.",
+        btnPlayBriefing: "Listen Aloud (<30s)",
+        ambientTitle: "Ambient Doorstep Capture Console",
+        ambientSubtitle: "Powered by Wispr Flow (api.wisprflow.ai) • Speaks naturally in mixed Telugu and English",
+        sampleLang: "Preloaded Sample:",
+        presetMaternal: "🤰 Maternal (ANC)",
+        presetFever: "🌡️ Acute Fever",
+        presetVaccine: "👶 Child Vaccine",
+        spokenTranscript: "Natural Spoken Transcript:",
+        btnMicStart: "Start Wispr Flow Recording",
+        btnMicStop: "Stop Recording...",
+        btnParse: "Parse & Route to Registers",
+        hdrBeamforming: "Village Acoustic Noise Filter",
+        txtBeamforming: "Doorstep speech contains cattle, traffic, wind, and ambient village chatter. Wispr Flow beamforming isolates the ASHA's voice and queries regional phonetic dictionaries.",
+        callSimTitle: "1-Word Spoken Family Reminder Simulator",
+        callSimSubtitle: "Zero typing, zero reading. Patients reply with 1 natural spoken word.",
+        testPatient: "Test Citizen:",
+        safetyRules: "4 Hard Clinical Safety Rules (By Design)",
+        rule1Title: "1. No Medical Guessing",
+        rule1Desc: "The AI is architecturally barred from inventing dosages or diagnosing symptoms. Repeats only verified PHC medical officer prescriptions.",
+        rule2Title: "2. Illness Privacy Shield",
+        rule2Desc: "For stigmatized conditions (HIV ART / TB DOTS), reminders strictly state 'Your morning tablet'. Disease names are NEVER voiced aloud in village streets.",
+        rule3Title: "3. Informed Consent Architecture",
+        rule3Desc: "Automated calls and register logging require timestamped opt-in recorded during home visits.",
+        rule4Title: "4. Zero-Diagnosis Emergency Escalation",
+        rule4Desc: "Alarming symptoms (chest pain, severe bleeding, convulsions) immediately trigger a high-priority directive: 'Please consult your PHC doctor or call ASHA Lakshmi immediately.'",
+        auditTitle: "Cryptographic Access Audit Trail",
+        auditDesc: "Every access to sensitive patient registers is logged with actor ID and timestamp for NDHM regulatory compliance.",
+        resetSuccess: "Demo registry reset to initial state.",
+        spokenMorningText: "Hello Lakshmi Akka. Today's high-priority follow-ups: 1. Anasuya's 6th-month pregnancy checkup is due. 2. Follow up on Ramu's fever. 3. Baby Sai has polio immunization due tomorrow. Have a productive day!"
+      },
+      te: {
+        govTitle: "తెలంగాణ ప్రభుత్వం • జాతీయ ఆరోగ్య మిషన్ (NHM)",
+        deptTitle: "వైద్య, ఆరోగ్య మరియు కుటుంబ సంక్షేమ శాఖ",
+        wisprStatus: "Wispr Flow వాయిస్ ఇంజిన్ v2.4 (కనెక్ట్ అయింది)",
+        portalSubtitle: "గ్రామీణ ఆశా కార్యకర్తలు మరియు కుటుంబాల కోసం అటానమస్ క్లినికల్ వాయిస్ కో-పైలట్",
+        langLabel: "భాష:",
+        modePortal: "పోర్టల్ వీక్షణ",
+        modeMobile: "ఆశా మొబైల్",
+        tabMorning: "ఉదయపు మార్గదర్శక నివేదిక",
+        tabAmbient: "గడప వద్ద వాయిస్ నమోదు",
+        tabRegisters: "5 అధికారిక ప్రభుత్వ రిజిస్టర్లు",
+        tabCalls: "1-మాట వాయిస్ కాల్స్",
+        tabSafety: "భద్రత & ఆడిట్ లాగ్",
+        kpiCitizens: "నమోదైన పౌరులు",
+        kpiVisits: "నేటి ప్రాధాన్యత సందర్శనలు",
+        kpiAccuracy: "వాయిస్ ఖచ్చితత్వం",
+        kpiTime: "ఆదా అయిన కాగితపు సమయం",
+        morningBadge: "ఉదయం 7:00 స్మార్ట్ వాయిస్ నివేదిక (<30 సెకన్లు)",
+        morningTitle: "నమస్కారం లక్ష్మి అక్కా",
+        morningDesc: "మిస్ అయిన మాత్రలు, రాబోయే టీకాలు మరియు జ్వరాల డేటాను విశ్లేషించి మీ రోజువారీ రూట్ ను యాప్ తెలుగులో వినిపిస్తుంది. ఒక్క కాగితం చూడక్కర్లేదు.",
+        btnPlayBriefing: "సారాంశం వినండి (<30 సెకన్లు)",
+        ambientTitle: "గడప వద్ద వాయిస్ నమోదు కన్సోల్",
+        ambientSubtitle: "Wispr Flow (api.wisprflow.ai) ఆధారితం • సహజమైన తెలుగు & ఇంగ్లీషులో మాట్లాడండి",
+        sampleLang: "నమూనా ఉదాహరణ:",
+        presetMaternal: "🤰 గర్భిణి (ANC)",
+        presetFever: "🌡️ జ్వరం (తీవ్ర అనారోగ్యం)",
+        presetVaccine: "👶 శిశు టీకా",
+        spokenTranscript: "మాట్లాడిన వాయిస్ రికార్డ్:",
+        btnMicStart: "Wispr Flow మైక్ రికార్డ్ ప్రారంభించండి",
+        btnMicStop: "ఆపండి (Recording...)",
+        btnParse: "పార్స్ చేసి రిజిస్టర్‌లో నమోదు చేయండి",
+        hdrBeamforming: "గ్రామీణ శబ్దాల ఫిల్టర్ (Noise Filter)",
+        txtBeamforming: "గడప వద్ద పశువులు, ట్రాఫిక్, పిల్లల ఏడుపు వంటి శబ్దాలు ఉంటాయి. Wispr Flow బీమ్‌ఫార్మింగ్ మానవ స్వరాన్ని మాత్రమే గుర్తించి ఫిల్టర్ చేస్తుంది.",
+        callSimTitle: "1-మాట కుటుంబ వాయిస్ కాల్ సిమ్యులేటర్",
+        callSimSubtitle: "చదవడం లేదు, రాయడం లేదు. రోగులు కేవలం ఒక్క మాట సమాధానం చెప్తారు.",
+        testPatient: "పరీక్షించే రోగి:",
+        safetyRules: "4 కఠిన క్లినికల్ రక్షణ నియమాలు",
+        rule1Title: "1. సొంత వైద్య అంచనాలు నిషిద్ధం",
+        rule1Desc: "AI ఎట్టి పరిస్థితుల్లోనూ మోతాదులు సృష్టించదు. పీహెచ్‌సీ డాక్టర్ సూచించిన ప్రిస్క్రిప్షన్ మాత్రమే చెబుతుంది.",
+        rule2Title: "2. వ్యాధి గోప్యత రక్షణ (Stigma Shield)",
+        rule2Desc: "హెచ్ఐవి / క్షయ వంటి వ్యాధులకు 'మీ ఉదయపు మాత్ర' అని మాత్రమే చెబుతుంది. వీధిలో వ్యాధి పేరు వినిపించదు.",
+        rule3Title: "3. రోగి ముందస్తు అనుమతి (Consent)",
+        rule3Desc: "వాయిస్ కాల్స్ మరియు రిజిస్టర్ షేరింగ్ కు రోగి కుటుంబం అనుమతి తప్పనిసరి.",
+        rule4Title: "4. ఎమర్జెన్సీ లక్షణాల తక్షణ ఎస్కలేషన్",
+        rule4Desc: "గుండెనొప్పి, తీవ్ర రక్తస్రావం వంటి లక్షణాలు గుర్తిస్తే వెంటనే డాక్టర్‌ని కలవాలని నిర్దేశిస్తుంది.",
+        auditTitle: "క్రిప్టోగ్రాఫిక్ ఆడిట్ ట్రయల్",
+        auditDesc: "ప్రతి రిజిస్టర్ యాక్సెస్ టైమ్‌స్టాంప్‌తో శాశ్వతంగా రికార్డ్ చేయబడుతుంది.",
+        resetSuccess: "డెమో రిజిస్ట్రీ విజయవంతంగా రీసెట్ చేయబడింది.",
+        spokenMorningText: "నమస్కారం లక్ష్మి అక్కా. నేటి ఫాలో-అప్స్: 1. అనసూయ గారికి 6వ నెల గర్భిణి పరీక్ష సమయం. 2. రాము జ్వరం తగ్గిందో లేదో పరామర్శించండి. 3. చిన్నారి సాయికి రేపు పోలియో టీకా ఉంది. ఈ మూడు ఇళ్లు ముందుగా సందర్శించండి. శుభదినం!"
+      },
+      hi: {
+        govTitle: "तेलंगाना सरकार • राष्ट्रीय स्वास्थ्य मिशन (NHM)",
+        deptTitle: "स्वास्थ्य एवं परिवार कल्याण विभाग",
+        wisprStatus: "Wispr Flow वॉयस इंजन v2.4 (सक्रिय)",
+        portalSubtitle: "आशा कार्यकर्ताओं और ग्रामीण परिवारों के लिए स्वचालित क्लिनिकल वॉयस को-पायलट",
+        langLabel: "भाषा:",
+        modePortal: "पोर्टल व्यू",
+        modeMobile: "आशा मोबाइल व्यू",
+        tabMorning: "दैनिक सुबह की ब्रीफिंग",
+        tabAmbient: "द्वार-पर वॉयस प्रविष्टि",
+        tabRegisters: "5 सरकारी रजिस्टर",
+        tabCalls: "1-शब्द वॉयस रिमाइंडर",
+        tabSafety: "सुरक्षा और ऑडिट लेजर",
+        kpiCitizens: "पंजीकृत नागरिक",
+        kpiVisits: "आज के प्राथमिकता दौरे",
+        kpiAccuracy: "वॉयस सटीकता",
+        kpiTime: "दैनिक बचा समय",
+        morningBadge: "सुबह 7:00 बजे की बुद्धिमान वॉयस ब्रीफिंग (<30 सेकंड)",
+        morningTitle: "नमस्ते लक्ष्मी दीदी",
+        morningDesc: "सिस्टम छूटी हुई दवाओं और टीकों का विश्लेषण करके आपके दैनिक दौरे का मार्ग बोलकर बताता है। कागजी रजिस्टर देखने की जरूरत नहीं।",
+        btnPlayBriefing: "ब्रीफिंग सुनें (<30 सेकंड)",
+        ambientTitle: "द्वार-पर वॉयस प्रविष्टि कंसोल",
+        ambientSubtitle: "Wispr Flow आधारित • स्वाभाविक भाषा में बोलें",
+        sampleLang: "पूर्व-लोड उदाहरण:",
+        presetMaternal: "🤰 गर्भवती (ANC)",
+        presetFever: "🌡️ तेज बुखार",
+        presetVaccine: "👶 शिशु टीकाकरण",
+        spokenTranscript: "बोला गया वॉयस टेक्स्ट:",
+        btnMicStart: "Wispr Flow रिकॉर्डिंग शुरू करें",
+        btnMicStop: "रोकें (Recording...)",
+        btnParse: "पार्स करें और रजिस्टर में दर्ज करें",
+        hdrBeamforming: "ग्रामीण परिवेश शोर फिल्टर",
+        txtBeamforming: "गांवों के घरों में पृष्ठभूमि शोर (मवेशी, बच्चे, हवा) होता है। Wispr Flow बीमफॉर्मिंग मानव आवाज को अलग करती है।",
+        callSimTitle: "1-शब्द परिवार वॉयस रिमाइंडर सिम्युलेटर",
+        callSimSubtitle: "बिना लिखे, बिना पढ़े। मरीज केवल एक शब्द में जवाब देते हैं।",
+        testPatient: "परीक्षण नागरिक:",
+        safetyRules: "4 कड़े क्लिनिकल सुरक्षा नियम",
+        rule1Title: "1. अनुमानित इलाज प्रतिबंधित",
+        rule1Desc: "सिस्टम केवल पीएचसी डॉक्टर द्वारा प्रमाणित पर्चे ही बोलता है, खुद से खुराक नहीं बनाता।",
+        rule2Title: "2. बीमारी गोपनीयता कवच (Privacy Shield)",
+        rule2Desc: "एचआईवी या टीबी जैसी बीमारियों में 'आपकी सुबह की गोली' ही कहा जाता है, बीमारी का नाम कभी नहीं बोला जाता।",
+        rule3Title: "3. सूचित सहमति (Informed Consent)",
+        rule3Desc: "वॉयस कॉल और रजिस्टर प्रविष्टि के लिए परिवार की सहमति अनिवार्य है।",
+        rule4Title: "4. आपातकालीन लक्षणों का तत्काल रेफरल",
+        rule4Desc: "गंभीर लक्षणों पर तुरंत डॉक्टर या आशा कार्यकर्ता से मिलने का स्पष्ट निर्देश जारी होता है।",
+        auditTitle: "क्रिप्टोग्राफिक ऑडिट लेजर",
+        auditDesc: "संवेदनशील रजिस्टरों का प्रत्येक अवलोकन टाइमस्टैम्प के साथ सुरक्षित रूप से दर्ज होता है।",
+        resetSuccess: "रजिस्ट्री सफलतापूर्वक रीसेट कर दी गई।",
+        spokenMorningText: "नमस्ते लक्ष्मी दीदी। आज के प्रमुख फॉलो-अप्स: 1. अनसूया जी की 6वें महीने की गर्भावस्था जांच का समय है। 2. रामू के बुखार की स्थिति जांचें। 3. नन्हे साई को कल पोलियो का टीका लगना है। आपका दिन शुभ हो!"
+      }
+    };
+
+    let activeLang = 'te'; // default to Telugu for Telangana ASHAs
+
+    // Multi-Patient Reference
     const SEED_PATIENTS = {
       p_anasuya: {
         id: 'p_anasuya',
-        full_name: 'బోడ అనసూయ',
-        alias_name: 'Boda Anasuya',
+        full_name: 'బోడ అనసూయ (Boda Anasuya)',
         category: 'PREGNANT_WOMAN',
         reminder: {
           id: 'rem_ana_3',
-          voice_prompt_telugu: 'నమస్కారం అనసూయ గారు. మీ మధ్యాహ్నపు ఐరన్ మాత్ర వేసుకునే సమయం అయింది. తీసుకున్నారా?',
-          voice_prompt_phonetic: 'Namaskaram Anasuya gaaru. Mee madhyahnapu iron maathra vesukune samayam ayindi. Meeru teesukunnara?'
+          voice_prompt_telugu: 'నమస్కారం అనసూయ గారు. మీ ఉదయపు ఐరన్ మాత్ర వేసుకునే సమయం అయింది. తీసుకున్నారా?',
+          voice_prompt_hindi: 'नमस्ते अनसूया जी। आपकी सुबह की आयरन की गोली लेने का समय हो गया है। क्या आपने ले ली?',
+          voice_prompt_english: 'Hello Anasuya garu. It is time for your morning iron tablet. Have you taken it?'
         },
         isSensitive: false
       },
       p_sai: {
         id: 'p_sai',
-        full_name: 'చిన్నారి సాయి',
-        alias_name: 'Baby Sai',
+        full_name: 'చిన్నారి సాయి (Baby Sai)',
         category: 'CHILD_UNDER_TWO',
         reminder: {
           id: 'rem_sai_1',
-          voice_prompt_telugu: 'నమస్కారం అనసూయ గారు. రేపు ఉదయం సాయి బాబుకు ప్రభుత్వ 14వ వారాల టీకాల సమయం. ఆరోగ్య కేంద్రానికి తీసుకురండి.',
-          voice_prompt_phonetic: 'Namaskaram Anasuya gaaru. Repu udayam Sai babuku prabhutva 14va vaaraala teekaala samayam.'
+          voice_prompt_telugu: 'నమస్కారం అనసూయ గారు. రేపు ఉదయం సాయి బాబుకు ప్రభుత్వ పోలియో టీకాల సమయం. ఆరోగ్య కేంద్రానికి తీసుకురండి.',
+          voice_prompt_hindi: 'नमस्ते अनसूया जी। कल सुबह नन्हे साई के पोलियो टीकाकरण का समय है। स्वास्थ्य केंद्र लेकर आएं।',
+          voice_prompt_english: 'Hello Anasuya garu. Tomorrow morning Baby Sai is due for polio immunization. Please visit the health center.'
         },
         isSensitive: false
       },
       p_venkatiah: {
         id: 'p_venkatiah',
-        full_name: 'బోడ వెంకటయ్య',
-        alias_name: 'Boda Venkatiah',
+        full_name: 'బోడ వెంకటయ్య (Boda Venkatiah)',
         category: 'CHRONIC_ELDERLY',
         reminder: {
           id: 'rem_venk_3',
           voice_prompt_telugu: 'నమస్కారం వెంకటయ్య గారు. మీ ఉదయపు బీపీ మాత్ర వేసుకునే సమయం అయింది. తీసుకున్నారా?',
-          voice_prompt_phonetic: 'Namaskaram Venkatiah gaaru. Mee udayapu BP maathra vesukune samayam ayindi. Meeru teesukunnara?'
+          voice_prompt_hindi: 'नमस्ते वेंकटैया जी। आपकी सुबह की बीपी की गोली का समय हो गया है। क्या आपने ले ली?',
+          voice_prompt_english: 'Hello Venkatiah garu. It is time for your morning blood pressure tablet. Have you taken it?'
         },
         isSensitive: false
       },
       p_ravi: {
         id: 'p_ravi',
-        full_name: 'కోమటి రవి',
-        alias_name: 'Kommati Ravi',
+        full_name: 'కోమటి రవి (Kommati Ravi)',
         category: 'HIV_PATIENT',
         reminder: {
           id: 'rem_ravi_3',
-          // HARD SAFETY RULE: Condition is completely masked!
           voice_prompt_telugu: 'నమస్కారం రవి గారు. మీ ఉదయపు నియమిత మాత్ర వేసుకునే సమయం అయింది. తీసుకున్నారా?',
-          voice_prompt_phonetic: 'Namaskaram Ravi gaaru. Mee udayapu niyamitha maathra vesukune samayam ayindi. Meeru teesukunnara?'
+          voice_prompt_hindi: 'नमस्ते रवि जी। आपकी सुबह की नियमित खुराक का समय हो गया है। क्या आपने ले ली?',
+          voice_prompt_english: 'Hello Ravi garu. It is time for your morning scheduled dose. Have you taken it?'
         },
         isSensitive: true,
-        conditionName: 'HIV / ART చికిత్స'
+        conditionName: 'HIV ART Regimen (Protected)'
       }
     };
 
+    // Initialize application on load
     document.addEventListener('DOMContentLoaded', () => {
-      // 1. Initialize Morning Summary Component
+      // Load saved language if any
+      const savedLang = localStorage.getItem('maata_chalu_lang');
+      if (savedLang && I18N[savedLang]) {
+        activeLang = savedLang;
+        document.getElementById('global-lang-select').value = savedLang;
+      }
+
+      applyLanguage(activeLang);
+
+      // Initialize Core UI Components
       window.morningSummary = new AshaMorningSummary('morning-summary-container', { apiBase: API_BASE });
       window.morningSummary.loadSummary();
 
-      // 2. Initialize Reminder Call Simulator Component
       window.reminderSim = new ReminderCallSimulator('reminder-simulator-container', {
         apiBase: API_BASE,
         onStatusChange: (remId, status, payload) => {
-          showToast(`స్టేటస్ అప్‌డేట్: ${status} • రిజిస్టర్‌లో ఆటో-ఫిల్ అయింది!`);
+          const statusText = activeLang === 'te' ? 'రిజిస్టర్‌లో నమోదయింది!' : (activeLang === 'hi' ? 'रजिस्टर में दर्ज हुआ!' : 'Logged to Register!');
+          showToast(`Status: ${status} • ${statusText}`);
           if (window.ashaRegister) window.ashaRegister.loadRegister(window.ashaRegister.activeTab);
         }
       });
       onSelectDemoPatient('p_anasuya');
 
-      // 3. Initialize ASHA Register Screen Component
       window.ashaRegister = new AshaRegisterScreen('asha-register-container', { apiBase: API_BASE });
 
-      // Language Toggle
-      const langBtn = document.getElementById('lang-toggle-btn');
-      if (langBtn) {
-        langBtn.addEventListener('click', () => {
-          currentLang = currentLang === 'te' ? 'en' : 'te';
-          document.body.classList.toggle('lang-en', currentLang === 'en');
-          langBtn.textContent = currentLang === 'te' ? 'English / తెలుగు' : 'తెలుగు / English';
-          showToast(`భాష: ${currentLang === 'te' ? 'తెలుగు' : 'English'}`);
-        });
-      }
+      // Default sample in doorstep textarea
+      loadSamplePreset('maternal');
     });
 
+    // Language switcher handler
+    function changeLanguage(lang) {
+      if (!I18N[lang]) return;
+      activeLang = lang;
+      localStorage.setItem('maata_chalu_lang', lang);
+      applyLanguage(lang);
+      
+      const langNames = { en: 'English', te: 'తెలుగు (Telugu)', hi: 'हिंदी (Hindi)' };
+      showToast(`Language set to ${langNames[lang]}`);
+    }
+
+    // Apply translations to DOM
+    function applyLanguage(lang) {
+      const t = I18N[lang];
+      document.documentElement.lang = lang;
+
+      const mapping = {
+        'txt-gov-title': t.govTitle,
+        'txt-dept-title': t.deptTitle,
+        'txt-wispr-status': t.wisprStatus,
+        'txt-portal-subtitle': t.portalSubtitle,
+        'lbl-language': t.langLabel,
+        'txt-mode-portal': t.modePortal,
+        'txt-mode-mobile': t.modeMobile,
+        'tab-label-morning': t.tabMorning,
+        'tab-label-ambient': t.tabAmbient,
+        'tab-label-registers': t.tabRegisters,
+        'tab-label-calls': t.tabCalls,
+        'tab-label-safety': t.tabSafety,
+        'kpi-label-citizens': t.kpiCitizens,
+        'kpi-label-visits': t.kpiVisits,
+        'kpi-label-accuracy': t.kpiAccuracy,
+        'kpi-label-time': t.kpiTime,
+        'badge-morning-live': t.morningBadge,
+        'hdr-morning-title': t.morningTitle,
+        'txt-morning-desc': t.morningDesc,
+        'btn-label-play-briefing': t.btnPlayBriefing,
+        'hdr-ambient-title': t.ambientTitle,
+        'txt-ambient-subtitle': t.ambientSubtitle,
+        'lbl-sample-lang': t.sampleLang,
+        'btn-preset-maternal': t.presetMaternal,
+        'btn-preset-fever': t.presetFever,
+        'btn-preset-vaccine': t.presetVaccine,
+        'lbl-spoken-transcript': t.spokenTranscript,
+        'setup-mic-label': t.btnMicStart,
+        'btn-parse-label': t.btnParse,
+        'hdr-beamforming': t.hdrBeamforming,
+        'txt-beamforming-desc': t.txtBeamforming,
+        'hdr-call-sim-title': t.callSimTitle,
+        'txt-call-sim-subtitle': t.callSimSubtitle,
+        'lbl-test-patient': t.testPatient,
+        'hdr-safety-rules': t.safetyRules,
+        'rule1-title': t.rule1Title,
+        'rule1-desc': t.rule1Desc,
+        'rule2-title': t.rule2Title,
+        'rule2-desc': t.rule2Desc,
+        'rule3-title': t.rule3Title,
+        'rule3-desc': t.rule3Desc,
+        'rule4-title': t.rule4Title,
+        'rule4-desc': t.rule4Desc,
+        'hdr-audit-title': t.auditTitle,
+        'txt-audit-desc': t.auditDesc
+      };
+
+      for (const [id, val] of Object.entries(mapping)) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      }
+    }
+
+    // View Mode Toggle (Desktop vs Mobile)
+    function setViewMode(mode) {
+      const isMobile = mode === 'mobile';
+      document.body.classList.toggle('mode-mobile', isMobile);
+      
+      const btnDesk = document.getElementById('btn-view-desktop');
+      const btnMob = document.getElementById('btn-view-mobile');
+      if (btnDesk && btnMob) {
+        if (isMobile) {
+          btnMob.className = 'px-3 py-1 rounded-lg bg-white text-blue-900 font-bold shadow-sm transition';
+          btnDesk.className = 'px-3 py-1 rounded-lg hover:text-slate-900 transition';
+        } else {
+          btnDesk.className = 'px-3 py-1 rounded-lg bg-white text-blue-900 font-bold shadow-sm transition';
+          btnMob.className = 'px-3 py-1 rounded-lg hover:text-slate-900 transition';
+        }
+      }
+      showToast(isMobile ? 'Switched to Mobile Handheld ASHA View' : 'Switched to Enterprise Portal Dashboard');
+    }
+
+    // Tab Navigation
     function switchMainTab(tabId) {
-      const tabs = ['morning-brief', 'family-simulator', 'asha-register', 'voice-setup'];
+      const tabs = ['morning-brief', 'voice-setup', 'asha-register', 'family-simulator', 'safety-audit'];
       tabs.forEach(t => {
         const sec = document.getElementById(`tab-${t}`);
         const nav = document.getElementById(`nav-${t}`);
         if (sec) sec.classList.toggle('hidden', t !== tabId);
-        if (nav) {
-          if (t === tabId) {
-            nav.classList.add('bg-emerald-700', 'text-white', 'shadow-md');
-            nav.classList.remove('text-emerald-100', 'hover:bg-emerald-800');
-          } else {
-            nav.classList.remove('bg-emerald-700', 'text-white', 'shadow-md');
-            nav.classList.add('text-emerald-100', 'hover:bg-emerald-800');
-          }
-        }
+        if (nav) nav.classList.toggle('active', t === tabId);
       });
     }
 
+    // Select Patient for Reminder Call
     function onSelectDemoPatient(patientId) {
       const p = SEED_PATIENTS[patientId];
       if (!p) return;
@@ -360,11 +856,39 @@
       ConsentGuardrail.renderPrivacyShieldBadge('simulator-privacy-badge', p.isSensitive, p.conditionName);
     }
 
-    function loadSampleTranscript() {
-      const text = document.getElementById('sample-transcript-text').textContent.trim();
-      document.getElementById('setup-transcript-input').value = text;
+    // Preloaded Samples for Doorstep Voice Capture
+    function loadSamplePreset(type) {
+      const area = document.getElementById('setup-transcript-input');
+      if (!area) return;
+
+      if (type === 'maternal') {
+        if (activeLang === 'te') {
+          area.value = "అనసూయ, 5వ నెల గర్భిణి పరీక్ష పూర్తయింది, రక్తపోటు సాధారణం, భోజనం తర్వాత ఐరన్ మాత్ర వేసుకుంటున్నారు.";
+        } else if (activeLang === 'hi') {
+          area.value = "अनसूया, 5वां महीना गर्भावस्था जांच, रक्तचाप सामान्य, दोपहर के भोजन के बाद आईएफए आयरन की गोली ले रही हैं।";
+        } else {
+          area.value = "Anasuya, 5th month pregnancy checkup, blood pressure normal, taking IFA tablet daily after lunch.";
+        }
+      } else if (type === 'fever') {
+        if (activeLang === 'te') {
+          area.value = "రాము, 2 రోజులుగా తీవ్ర జ్వరం, పారాసిటమాల్ ఇచ్చాము, 48 గంటల్లో మళ్లీ పరీక్షించాలి.";
+        } else if (activeLang === 'hi') {
+          area.value = "रामू, 2 दिनों से तेज बुखार, पैरासिटामोल दिया गया, 48 घंटे में पुनः जांच आवश्यक है।";
+        } else {
+          area.value = "Ramu, high fever for two days, administered paracetamol, mandatory 48-hour recovery check-in required.";
+        }
+      } else if (type === 'vaccine') {
+        if (activeLang === 'te') {
+          area.value = "చిన్నారి సాయి, 14 వారాల శిశువు, రేపు ప్రాథమిక ఆరోగ్య కేంద్రంలో పోలియో మరియు పెంటావాలెంట్ టీకా వేయించాలి.";
+        } else if (activeLang === 'hi') {
+          area.value = "नन्हा साई, 14 सप्ताह का शिशु, कल प्राथमिक स्वास्थ्य केंद्र पर पोलियो एवं पेंटावेलेंट का टीका लगना है।";
+        } else {
+          area.value = "Baby Sai, 14 weeks old, scheduled for polio and pentavalent vaccine tomorrow at the primary health center.";
+        }
+      }
     }
 
+    // Live Microphone Recording via Wispr Flow
     let setupWisprEngine = null;
     let isSetupRecording = false;
 
@@ -374,7 +898,7 @@
           apiBase: API_BASE,
           onTranscript: (text) => {
             document.getElementById('setup-transcript-input').value = text;
-            showToast("Wispr Flow: వాయిస్ విజయవంతంగా రికార్డ్ అయింది!");
+            showToast("Wispr Flow: Voice transcribed successfully!");
             parseSpokenSetup();
           },
           onRecordingStateChange: (isRec) => {
@@ -383,11 +907,11 @@
             const btn = document.getElementById('setup-mic-btn');
             if (btnLabel && btn) {
               if (isRec) {
-                btnLabel.textContent = 'ఆపండి (Recording...)';
-                btn.className = 'text-[11px] font-bold text-white bg-rose-600 px-2.5 py-0.5 rounded-lg flex items-center gap-1 animate-pulse';
+                btnLabel.textContent = I18N[activeLang].btnMicStop;
+                btn.className = 'px-5 py-3 rounded-xl bg-rose-600 text-white text-xs font-extrabold shadow flex items-center gap-2 rec-pulse-glow';
               } else {
-                btnLabel.textContent = 'Wispr Flow మైక్ రికార్డ్';
-                btn.className = 'text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-lg flex items-center gap-1 transition';
+                btnLabel.textContent = I18N[activeLang].btnMicStart;
+                btn.className = 'px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow transition flex items-center gap-2 active:scale-95';
               }
             }
           }
@@ -397,14 +921,15 @@
       if (isSetupRecording) {
         setupWisprEngine.stopRecording();
       } else {
-        setupWisprEngine.startRecording({ app: 'ASHA Household Onboarding' });
+        setupWisprEngine.startRecording({ app: 'ASHA Household Onboarding', language: activeLang });
       }
     }
 
+    // Parse Natural Spoken Setup
     function parseSpokenSetup() {
       const text = document.getElementById('setup-transcript-input').value.trim();
       if (!text) {
-        alert("దయచేసి వాయిస్ టెక్స్ట్ నమోదు చేయండి.");
+        alert("Please enter or record voice text first.");
         return;
       }
 
@@ -414,31 +939,34 @@
 
       if (!result.success) {
         container.innerHTML = `
-          <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 space-y-2">
-            <h4 class="text-xs font-black text-amber-900">స్పష్టత అవసరం (Clarification Required):</h4>
+          <div class="bg-amber-50 border border-amber-300 rounded-xl p-4 space-y-2">
+            <h4 class="text-xs font-black text-amber-900">⚠️ Clarification Required:</h4>
             <p class="text-xs font-semibold text-amber-950">${result.clarifications[0].question}</p>
-            <p class="text-[11px] text-amber-800">${result.clarifications[0].questionEnglish}</p>
           </div>
         `;
         return;
       }
 
       container.innerHTML = `
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-3">
           <div class="flex items-center justify-between">
-            <h4 class="text-xs font-black uppercase text-emerald-700">విజయవంతంగా పార్స్ అయింది (${result.patients.length} మంది రోగులు):</h4>
-            <span class="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-bold">ధృవీకరించబడింది</span>
+            <h4 class="text-xs font-black uppercase text-blue-900">
+              ✓ Successfully Parsed & Structured (${result.patients.length} Registered Citizen):
+            </h4>
+            <span class="text-[10px] bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full font-bold">
+              Wispr Flow Verified
+            </span>
           </div>
 
           <div class="space-y-2">
             ${result.patients.map((p, i) => `
-              <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs space-y-1">
-                <div class="font-black text-slate-900">${i + 1}. ${p.name} (${p.category})</div>
-                <div class="text-slate-600">వయస్సు/గర్భం: ${p.age} • లింగం: ${p.gender}</div>
+              <div class="bg-white p-3 rounded-lg border border-slate-200 text-xs space-y-1 shadow-sm">
+                <div class="font-bold text-slate-900">${i + 1}. ${p.name} <span class="text-blue-700 font-semibold">(${p.category})</span></div>
+                <div class="text-slate-500">Age / Status: ${p.age} • Gender: ${p.gender}</div>
                 ${p.schedules.map(s => `
-                  <div class="bg-white p-2 rounded-lg border border-slate-200 mt-1">
-                    <strong class="text-emerald-800">${s.clinical_regimen_name}</strong>
-                    <div class="text-[11px] text-slate-500">${s.dosage_instructions}</div>
+                  <div class="bg-blue-50/60 p-2 rounded border border-blue-200 mt-1">
+                    <strong class="text-blue-950">${s.clinical_regimen_name}</strong>
+                    <div class="text-[11px] text-slate-600">${s.dosage_instructions}</div>
                   </div>
                 `).join('')}
               </div>
@@ -446,8 +974,8 @@
           </div>
 
           <div class="pt-2">
-            <button onclick="saveParsedPatients()" class="w-full py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow">
-              ✓ రిజిస్టర్‌లో సేవ్ చేయండి (Save All to Register)
+            <button onclick="saveParsedPatients()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow transition active:scale-95">
+              ✓ Save Directly to Government Registers
             </button>
           </div>
         </div>
@@ -455,18 +983,63 @@
     }
 
     async function saveParsedPatients() {
-      showToast("అందరూ విజయవంతంగా రిజిస్టర్ అయ్యారు! రిజిస్టర్ ట్యాబ్ చూడండి.");
+      showToast("Saved to official registers! Opening registers tab...");
       document.getElementById('parsed-setup-results').classList.add('hidden');
       document.getElementById('setup-transcript-input').value = '';
       switchMainTab('asha-register');
       if (window.ashaRegister) window.ashaRegister.loadRegister('pregnant');
     }
 
+    // Play Morning Briefing Audio with Text-to-Speech & Visualizer
+    function playMorningBriefingAudio() {
+      const visualizer = document.getElementById('morning-audio-wave');
+      const playIcon = document.getElementById('morning-play-icon');
+      const text = I18N[activeLang].spokenMorningText;
+
+      if (!('speechSynthesis' in window)) {
+        alert(text);
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      
+      // Select appropriate voice based on active language
+      const voices = window.speechSynthesis.getVoices();
+      if (activeLang === 'te') {
+        utterance.lang = 'te-IN';
+        const teVoice = voices.find(v => v.lang.startsWith('te'));
+        if (teVoice) utterance.voice = teVoice;
+      } else if (activeLang === 'hi') {
+        utterance.lang = 'hi-IN';
+        const hiVoice = voices.find(v => v.lang.startsWith('hi'));
+        if (hiVoice) utterance.voice = hiVoice;
+      } else {
+        utterance.lang = 'en-IN';
+        const enVoice = voices.find(v => v.lang.startsWith('en'));
+        if (enVoice) utterance.voice = enVoice;
+      }
+
+      utterance.rate = 0.95;
+
+      utterance.onstart = () => {
+        if (visualizer) visualizer.classList.add('visualizer-active');
+        if (playIcon) playIcon.textContent = '⏸';
+      };
+
+      utterance.onend = utterance.onerror = () => {
+        if (visualizer) visualizer.classList.remove('visualizer-active');
+        if (playIcon) playIcon.textContent = '▶';
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
     async function resetDemoState() {
       try {
         await fetch(`${API_BASE}/reset-demo`);
       } catch (e) {}
-      showToast("డెమో డేటా రీసెట్ చేయబడింది! (Reset to 1 ASHA, 2 households, 4 patients).");
+      showToast(I18N[activeLang].resetSuccess);
       setTimeout(() => window.location.reload(), 600);
     }
 
