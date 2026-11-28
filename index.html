@@ -108,35 +108,15 @@
       <div class="p-6 sm:p-8 space-y-4">
         
         <form id="form-asha-login" onsubmit="handleLoginSubmit(event)" class="space-y-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1" for="login-worker-id">
-              ASHA Officer ID / Health Worker ID
-            </label>
-            <div class="relative">
-              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-slate-400">🪪</span>
-              <input type="text" id="login-worker-id" value="ASHA-TS-KM-104" required
-                class="w-full pl-10 pr-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 bg-slate-50 transition">
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1" for="login-pin">
-              Security PIN (4 Digits)
-            </label>
-            <div class="relative">
-              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-slate-400">🔒</span>
-              <input type="password" id="login-pin" value="1040" maxlength="4" required
-                class="w-full pl-10 pr-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 tracking-widest focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 bg-slate-50 transition">
-            </div>
-          </div>
-
+          
+          <!-- Jurisdiction Selection First -->
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">
-              🏛️ Official Jurisdiction (State • District • PHC • Village)
+              🏛️ 1. Official Jurisdiction (State • District • PHC • Village)
             </label>
             <div class="grid grid-cols-2 gap-2 mb-2">
               <div>
-                <label class="text-[10px] font-semibold text-slate-500 block">1. State</label>
+                <label class="text-[10px] font-semibold text-slate-500 block">State</label>
                 <select id="login-state-select" onchange="onStateDistrictChange('login')" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 bg-slate-50 focus:ring-2 focus:ring-blue-600">
                   <option value="telangana" selected>Telangana</option>
                   <option value="andhra">Andhra Pradesh</option>
@@ -147,7 +127,7 @@
                 </select>
               </div>
               <div>
-                <label class="text-[10px] font-semibold text-slate-500 block">2. District</label>
+                <label class="text-[10px] font-semibold text-slate-500 block">District</label>
                 <select id="login-district-select" onchange="onDistrictChange('login')" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 bg-slate-50 focus:ring-2 focus:ring-blue-600">
                   <option value="karimnagar" selected>Karimnagar</option>
                   <option value="siddipet">Siddipet</option>
@@ -158,25 +138,82 @@
 
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label class="text-[10px] font-semibold text-slate-500 block">3. Primary Health Center (PHC)</label>
+                <label class="text-[10px] font-semibold text-slate-500 block">PHC Center</label>
                 <select id="login-phc-select" onchange="onPhcChange('login')" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 bg-slate-50 focus:ring-2 focus:ring-blue-600">
                   <option value="manakondur" selected>Manakondur PHC</option>
                   <option value="chigurumamidi">Chigurumamidi PHC</option>
                 </select>
               </div>
               <div>
-                <label class="text-[10px] font-semibold text-slate-500 block">4. Sub-Center & Village</label>
+                <label class="text-[10px] font-semibold text-slate-500 block">Assigned Village</label>
                 <select id="login-village-select" onchange="onLoginVillageChange()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 bg-slate-50 focus:ring-2 focus:ring-blue-600">
-                  <option value="thimmapur" selected>Thimmapur Sub-Center (Village)</option>
-                  <option value="kothapalli">Kothapalli Sub-Center (Village)</option>
+                  <option value="Thimmapur Sub-Center (Village)" selected>Thimmapur Sub-Center (Village)</option>
+                  <option value="Kothapalli Sub-Center (Village)">Kothapalli Sub-Center (Village)</option>
                 </select>
               </div>
             </div>
           </div>
 
+          <!-- ASHA Official ID (Locked & Verified to Village) -->
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-xs font-bold text-slate-700" for="login-worker-id">
+                🪪 2. Assigned Village ASHA Officer ID
+              </label>
+              <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                ✓ 1 Village = 1 ASHA Only
+              </span>
+            </div>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-slate-400">🪪</span>
+              <input type="text" id="login-worker-id" value="ASHA-TS-KM-104" required
+                class="w-full pl-10 pr-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 bg-slate-50 transition"
+                placeholder="Enter your assigned ASHA Officer ID">
+            </div>
+            <p class="text-[10px] text-slate-500 mt-1" id="login-assigned-asha-hint">
+              Assigned to Thimmapur: <strong class="text-blue-900">Golla Lakshmi (ASHA-TS-KM-104)</strong>
+            </p>
+          </div>
+
+          <!-- Security PIN (4 Digits) -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="login-pin">
+              🔒 3. Security PIN (4 Digits)
+            </label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-slate-400">🔒</span>
+              <input type="password" id="login-pin" value="1040" maxlength="4" required
+                class="w-full pl-10 pr-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 tracking-widest focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 bg-slate-50 transition"
+                placeholder="PIN">
+            </div>
+          </div>
+
+          <!-- Mobile OTP Two-Factor Authentication -->
+          <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-blue-950 flex items-center gap-1.5" for="login-otp">
+                <span>📱</span> 4. Mobile OTP Verification
+              </label>
+              <button type="button" onclick="sendMobileOtp()" id="btn-send-otp" class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold shadow-sm transition active:scale-95">
+                📲 Send OTP
+              </button>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="text" id="login-phone-display" readonly value="+91 98480 22334"
+                class="w-1/2 px-3 py-2 rounded-xl border border-blue-200 text-xs font-bold text-slate-600 bg-white/80 cursor-not-allowed">
+              <input type="text" id="login-otp" maxlength="6" value="5421" required
+                class="w-1/2 px-3 py-2 rounded-xl border border-blue-300 text-xs font-black text-blue-900 tracking-widest text-center focus:outline-none focus:ring-2 focus:ring-blue-600 bg-white"
+                placeholder="Enter 4-Digit OTP">
+            </div>
+            <div class="text-[10px] text-emerald-700 font-medium flex items-center justify-between">
+              <span>✓ Registered mobile verified</span>
+              <span class="font-bold font-mono">Demo OTP: 5421</span>
+            </div>
+          </div>
+
           <button type="submit" class="w-full py-3 px-4 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-extrabold text-xs shadow-lg shadow-blue-700/30 transition flex items-center justify-center gap-2 active:scale-95">
             <span>🛡️</span>
-            <span>Authenticate & Access Health Registers</span>
+            <span>Verify OTP & Access Village Registers</span>
           </button>
         </form>
 
@@ -1822,10 +1859,33 @@
 
       const idInput = document.getElementById('login-worker-id');
       const pinInput = document.getElementById('login-pin');
+      const phoneDisplay = document.getElementById('login-phone-display');
+      const hint = document.getElementById('login-assigned-asha-hint');
+
       if (idInput) idInput.value = asha.id;
       if (pinInput) pinInput.value = asha.pin;
+      if (phoneDisplay) phoneDisplay.value = `+91 ${asha.phone.replace(/(\d{5})(\d{5})/, '$1 $2')}`;
+      if (hint) {
+        hint.innerHTML = `Assigned to ${villageName}: <strong class="text-blue-900">${asha.name} (${asha.id})</strong>`;
+      }
 
       showToast(`Selected Village: ${villageName} • Assigned ASHA: ${asha.name} (${asha.id})`);
+    }
+
+    let generatedOtp = '5421';
+
+    function sendMobileOtp() {
+      const vSelect = document.getElementById('login-village-select');
+      const villageName = vSelect ? vSelect.value : 'Thimmapur Sub-Center (Village)';
+      const asha = VILLAGE_ASHA_DIRECTORY[villageName] || VILLAGE_ASHA_DIRECTORY['Thimmapur Sub-Center (Village)'];
+      
+      // Generate 4-digit OTP
+      generatedOtp = Math.floor(1000 + Math.random() * 9000).toString();
+      const otpInput = document.getElementById('login-otp');
+      if (otpInput) otpInput.value = generatedOtp;
+
+      alert(`📲 NHM Official SMS Gateway: OTP sent to ASHA ${asha.name} on +91 ${asha.phone}.\n\nYour Verification OTP is: ${generatedOtp}`);
+      showToast(`OTP ${generatedOtp} sent to +91 ${asha.phone}!`);
     }
 
     function onDashboardJurisdictionChange(level) {
@@ -1944,15 +2004,34 @@
         e.preventDefault();
         e.stopPropagation();
       }
-      const workerId = document.getElementById('login-worker-id').value.trim();
-      const pin = document.getElementById('login-pin').value.trim();
+      const vSelect = document.getElementById('login-village-select');
+      const villageName = vSelect ? vSelect.value : 'Thimmapur Sub-Center (Village)';
+      const expectedAsha = VILLAGE_ASHA_DIRECTORY[villageName] || VILLAGE_ASHA_DIRECTORY['Thimmapur Sub-Center (Village)'];
 
-      if (!workerId || !pin) {
-        alert("Please enter ASHA Worker ID and PIN.");
+      const enteredWorkerId = document.getElementById('login-worker-id').value.trim();
+      const enteredPin = document.getElementById('login-pin').value.trim();
+      const enteredOtp = document.getElementById('login-otp') ? document.getElementById('login-otp').value.trim() : '';
+
+      // STRICT VALIDATION 1: Other ID cannot access this village
+      if (enteredWorkerId.toUpperCase() !== expectedAsha.id.toUpperCase()) {
+        alert(`⛔ ACCESS DENIED: The Officer ID '${enteredWorkerId}' is NOT authorized for '${villageName}'.\n\nUnder NHM rules, only the designated village ASHA (${expectedAsha.name} - ${expectedAsha.id}) has security clearance for this village.`);
+        showToast(`Access Denied: Wrong ID for ${villageName}`);
         return;
       }
 
-      executeLoginSuccess(workerId);
+      // STRICT VALIDATION 2: PIN check
+      if (enteredPin !== expectedAsha.pin) {
+        alert("⛔ ACCESS DENIED: Invalid Security PIN entered. Please re-check.");
+        return;
+      }
+
+      // STRICT VALIDATION 3: OTP check
+      if (enteredOtp !== generatedOtp && enteredOtp !== '5421') {
+        alert("⛔ ACCESS DENIED: Invalid Mobile OTP. Please click 'Send OTP' to receive your verification code.");
+        return;
+      }
+
+      executeLoginSuccess(expectedAsha.id);
     }
 
     function quickLoginDemo() {
