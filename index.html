@@ -463,21 +463,21 @@
           <div>
             <div class="flex items-center justify-between mb-2">
               <div class="box-icon-badge bg-gradient-to-br from-slate-700 to-slate-950 text-white shadow-md">
-                🛡️
+                ⚖️
               </div>
-              <span class="text-[11px] font-bold bg-slate-100 text-slate-800 px-2.5 py-0.5 rounded-full border border-slate-300">
-                NDHM Certified
+              <span class="text-[11px] font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full border border-amber-300">
+                NHM Protocol Verified
               </span>
             </div>
             <h3 class="text-base font-extrabold text-slate-900 tracking-tight" id="box5-title">
-              Clinical Safety &amp; Audit Ledger
+              ఆశా నిబంధనలు & నియమావళి (Rules & Regulations)
             </h3>
             <p class="text-xs text-slate-500 mt-1 leading-relaxed" id="box5-desc">
-              4 Hard safety rules, HIV/TB stigma protection (never saying disease names), emergency triage escalation, and immutable access audit logs.
+              గ్రామీణ ఆశా కార్యకర్త అధికారిక నిబంధనలు (NHM / ABDM), క్లినికల్ రక్షణ, వ్యాధి గోప్యత, ఎమర్జెన్సీ రెఫరల్ మరియు ఆడిట్ లాగ్ సమగ్ర నియమాలు.
             </p>
           </div>
           <div class="box-open-btn">
-            <span id="box5-btn">Open Safety Ledger</span> <span>→</span>
+            <span id="box5-btn">నియమావళి చూడండి (View Rules & Regulations)</span> <span>→</span>
           </div>
         </div>
 
@@ -690,17 +690,98 @@
     </section>
 
     <!-- ======================================================== -->
-    <!-- TAB 5: CLINICAL SAFETY, PRIVACY & AUDIT TRAIL -->
+    <!-- TAB 5: ASHA RULES, REGULATIONS & CLINICAL AUDIT TRAIL -->
     <!-- ======================================================== -->
     <section id="tab-safety-audit" class="hidden space-y-6">
       
       <button onclick="switchMainTab('home')" class="back-to-home-btn">
         <span>←</span> <span class="txt-back-home">Back to Home Dashboard</span>
       </button>
+
+      <!-- Banner -->
+      <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white rounded-2xl p-6 shadow-md border border-slate-700 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold border border-blue-400/30 mb-2">
+            <span>🇮🇳</span> National Health Mission • Govt. of Telangana Health Guidelines
+          </div>
+          <h2 class="text-xl md:text-2xl font-black tracking-tight" id="hdr-rules-regulations-title">
+            ఆశా కార్యకర్త అధికారిక నియమావళి & నిబంధనలు (Rules & Regulations)
+          </h2>
+          <p class="text-xs md:text-sm text-slate-300 mt-1 max-w-2xl leading-relaxed">
+            Realtime Operational Guidelines, Clinical Safeguards, Patient Consent, and Zero-Error Protocols mandated for Frontline Health Workers (ASHAs).
+          </p>
+        </div>
+        <div class="flex items-center gap-2 bg-white/10 px-4 py-3 rounded-xl border border-white/10 text-xs font-mono">
+          <span>📜 Ref: NHM-GO-TS-2024</span>
+        </div>
+      </div>
       
+      <!-- 4 Core Realtime ASHA Operational Duty Rules -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex items-center gap-2 text-blue-950">
+          <span class="text-2xl">📋</span>
+          <h3 class="text-base font-extrabold" id="hdr-realtime-duties">
+            నిజ-సమయ ఆశా విధి నిర్వహణ నిబంధనలు (Realtime Field Duties & Protocols)
+          </h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          
+          <div class="p-4 bg-blue-50/60 rounded-xl border border-blue-200 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <strong class="text-blue-950 font-bold flex items-center gap-1.5 text-sm">
+                <span>🤰</span> నిబంధన 1: గర్భిణుల సంరక్షణ (ANC/PNC Routine)
+              </strong>
+              <span class="text-[10px] bg-blue-200 text-blue-900 font-extrabold px-2 py-0.5 rounded">తప్పనిసరి</span>
+            </div>
+            <p class="text-slate-700 leading-relaxed">
+              ప్రతి గర్భిణికి కనీసం 4 సార్లు ముందస్తు తనిఖీలు (ANC Visits) పూర్తి చేయాలి. రోజూ IFA మాత్రలు మరియు కాల్షియం సకాలంలో తీసుకునేలా పర్యవేక్షించి, సురక్షిత ప్రసవ ప్రణాళికను కుటుంబంతో చర్చించాలి.
+            </p>
+          </div>
+
+          <div class="p-4 bg-emerald-50/60 rounded-xl border border-emerald-200 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <strong class="text-emerald-950 font-bold flex items-center gap-1.5 text-sm">
+                <span>👶</span> నిబంధన 2: 100% సార్వత్రిక టీకాలు (Universal Immunization)
+              </strong>
+              <span class="text-[10px] bg-emerald-200 text-emerald-900 font-extrabold px-2 py-0.5 rounded">జీరో డ్రాపౌట్</span>
+            </div>
+            <p class="text-slate-700 leading-relaxed">
+              శిశువు పుట్టినప్పటి నుంచి 2 సంవత్సరాల వరకు పోలియో, బీసీజీ, పెంటావాలెంట్, రోటా మరియు ఎంఆర్ టీకాలు షెడ్యూల్ ప్రకారం వేయించాలి. ఒక రోజు ముందుగానే తల్లిదండ్రులకు సమాచారం అందించాలి.
+            </p>
+          </div>
+
+          <div class="p-4 bg-amber-50/60 rounded-xl border border-amber-200 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <strong class="text-amber-950 font-bold flex items-center gap-1.5 text-sm">
+                <span>🌡️</span> నిబంధన 3: అక్యూట్ జ్వరాల సర్వైలెన్స్ (Fever Monitoring)
+              </strong>
+              <span class="text-[10px] bg-amber-200 text-amber-900 font-extrabold px-2 py-0.5 rounded">24 గంటల ఫాలో-అప్</span>
+            </div>
+            <p class="text-slate-700 leading-relaxed">
+              గ్రామంలో ఎవరికైనా తీవ్ర జ్వరం (>101°F) లేదా డెంగ్యూ, మలేరియా లక్షణాలు కనిపిస్తే 24 గంటల్లో రక్త పూత (Blood Smear) లేదా ఆర్డీటీ పరీక్ష చేయించి పీహెచ్‌సీ మెడికల్ ఆఫీసర్‌కు నివేదించాలి.
+            </p>
+          </div>
+
+          <div class="p-4 bg-purple-50/60 rounded-xl border border-purple-200 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <strong class="text-purple-950 font-bold flex items-center gap-1.5 text-sm">
+                <span>🩺</span> నిబంధన 4: దీర్ఘకాలిక NCD సంరక్షణ (BP & Diabetes)
+              </strong>
+              <span class="text-[10px] bg-purple-200 text-purple-900 font-extrabold px-2 py-0.5 rounded">నెలవారీ తనిఖీ</span>
+            </div>
+            <p class="text-slate-700 leading-relaxed">
+              30 ఏళ్లు పైబడిన పౌరులకు రక్తపోటు, మధుమేహం స్క్రీనింగ్ నిర్వహించాలి. మందులు అయిపోకముందే పీహెచ్‌సీ ద్వారా తదుపరి నెల కోటా సరఫరా చేయించాలి.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 2 Columns: Clinical Safety Rules & Cryptographic Audit Trail -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         
-        <!-- 4 Hard Safety Rules Card -->
+        <!-- 4 Hard Clinical Safety Rules Card -->
         <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
           <div class="flex items-center gap-2.5 text-blue-900">
             <span class="text-2xl">🛡️</span>
@@ -831,9 +912,9 @@
         box4Title: "1-Word Spoken Family Calls",
         box4Desc: "Automated spoken Telugu reminder calls for villagers. Patients reply with 1 word: 'తీసుకున్నా' (Taken) or 'ఇప్పుడు కాదు' (Not now).",
         box4Btn: "Open Call Simulator",
-        box5Title: "Clinical Safety & Audit Ledger",
-        box5Desc: "4 Hard safety rules, HIV/TB stigma protection (never saying disease names), emergency triage escalation, and immutable access audit logs.",
-        box5Btn: "Open Safety Ledger",
+        box5Title: "ASHA Rules & Regulations",
+        box5Desc: "Realtime field rules (ANC, Immunization, Fever, NCD), clinical safety guidelines, patient privacy shield, and immutable audit ledger.",
+        box5Btn: "Open Rules & Regulations",
         kpiCitizens: "Registered Citizens",
         kpiVisits: "Today's Priority Route",
         kpiAccuracy: "Voice STT Accuracy",
@@ -906,9 +987,9 @@
         box4Title: "1-మాట కుటుంబ వాయిస్ కాల్స్",
         box4Desc: "స్వయంచాలక వాయిస్ కాల్స్. రోగులు 1 మాట సమాధానం చెప్తారు: 'తీసుకున్నా' లేదా 'ఇప్పుడు కాదు'.",
         box4Btn: "కాల్ సిమ్యులేటర్ తెరవండి",
-        box5Title: "భద్రత & ఆడిట్ లాగ్",
-        box5Desc: "4 కఠిన రక్షణ నియమాలు, వ్యాధి గోప్యత రక్షణ, ఎమర్జెన్సీ ఎస్కలేషన్, మరియు శాశ్వత ఆడిట్ లాగ్.",
-        box5Btn: "ఆడిట్ లాగ్ తెరవండి",
+        box5Title: "ఆశా నిబంధనలు & నియమావళి",
+        box5Desc: "నిజ-సమయ ఆశా విధి నిర్వహణ నిబంధనలు (ANC, టీకాలు, జ్వరాలు, NCD), క్లినికల్ రక్షణ, గోప్యత మరియు ఆడిట్ లాగ్.",
+        box5Btn: "నియమావళి చూడండి",
         kpiCitizens: "నమోదైన పౌరులు",
         kpiVisits: "నేటి ప్రాధాన్యత సందర్శనలు",
         kpiAccuracy: "వాయిస్ ఖచ్చితత్వం",
@@ -981,9 +1062,9 @@
         box4Title: "1-शब्द परिवार वॉयस रिमाइंडर",
         box4Desc: "स्वचालित वॉयस कॉल। मरीज 1 शब्द में जवाब देते हैं: 'ले ली' या 'अभी नहीं'।",
         box4Btn: "कॉल सिम्युलेटर खोलें",
-        box5Title: "सुरक्षा और ऑडिट लेजर",
-        box5Desc: "4 कड़े सुरक्षा नियम, गोपनीयता कवच, आपातकालीन रेफरल और सुरक्षित ऑडिट लॉग।",
-        box5Btn: "ऑडिट लेजर खोलें",
+        box5Title: "आशा कार्यकर्ता नियम और विनियम",
+        box5Desc: "वास्तविक समय फील्ड नियम (ANC, टीकाकरण, बुखार, NCD), क्लिनिकल सुरक्षा नियम, मरीज गोपनीयता कवच और ऑडिट लेजर।",
+        box5Btn: "नियम और विनियम देखें",
         kpiCitizens: "पंजीकृत नागरिक",
         kpiVisits: "आज के प्राथमिकता दौरे",
         kpiAccuracy: "वॉयस सटीकता",
