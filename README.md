@@ -75,21 +75,23 @@ In rural Telangana:
 
 ---
 
-## 🚀 How to Run the Demo
+## 🚀 How to Run the Demo (Hackathon Evaluator Instructions)
 
-### Method 1: Instant Browser Launch (Zero Installation)
-Simply open `index.html` in Google Chrome, Microsoft Edge, or Safari:
+### Method 1: Docker (One-Command Launch)
+Starts the unified enterprise portal and backend API on port 3000 with zero external dependencies and zero API keys needed:
 ```bash
-# On Windows PowerShell
-Start-Process index.html
+docker compose up
 ```
+Open **`http://localhost:3000`** in your browser.
 
-### Method 2: Local Web Server (Recommended for PWA & Service Worker)
+### Method 2: Native Node.js (Zero Dependencies)
 ```bash
-# Using the built-in zero-dependency node server
-npm start
-# Opens at: http://localhost:3000
+node server.js
+# Or: npm start
 ```
+Open **`http://localhost:3000`** in your browser.
+
+> **Note on Secret Keys:** The app starts and functions 100% out of the box with zero secret keys or `.env` files required. If a `WISPR_FLOW_API_KEY` is supplied, it connects live to `api.wisprflow.ai`; otherwise, it smoothly falls back to built-in regional phonetic simulation.
 
 ---
 
