@@ -7,7 +7,7 @@
 class ReminderCallSimulator {
   constructor(containerId, options = {}) {
     this.container = document.getElementById(containerId);
-    this.apiBase = options.apiBase || 'http://localhost:4000';
+    this.apiBase = options.apiBase || (typeof window !== 'undefined' ? window.location.origin : 'http://localhost:3000');
     this.onStatusChange = options.onStatusChange || (() => {});
     
     this.state = 'IDLE'; // 'IDLE' | 'RINGING' | 'SPEAKING' | 'WAITING_FOR_REPLY' | 'TAKEN' | 'POSTPONED' | 'MISSED' | 'ESCALATED'

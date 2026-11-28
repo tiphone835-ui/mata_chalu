@@ -7,7 +7,7 @@
 class AshaMorningSummary {
   constructor(containerId, options = {}) {
     this.container = document.getElementById(containerId);
-    this.apiBase = options.apiBase || 'http://localhost:4000';
+    this.apiBase = options.apiBase || (typeof window !== 'undefined' ? window.location.origin : 'http://localhost:3000');
     this.ashaId = options.ashaId || 'asha_1';
     this.isPlaying = false;
     this.data = null;
