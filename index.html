@@ -1123,16 +1123,31 @@
       const mainPortal = document.getElementById('app-main-portal');
 
       if (isLoggedIn) {
-        if (loginScreen) loginScreen.classList.add('hidden');
-        if (mainPortal) mainPortal.classList.remove('hidden');
+        if (loginScreen) {
+          loginScreen.classList.add('hidden');
+          loginScreen.style.display = 'none';
+        }
+        if (mainPortal) {
+          mainPortal.classList.remove('hidden');
+          mainPortal.style.display = 'block';
+        }
       } else {
-        if (loginScreen) loginScreen.classList.remove('hidden');
-        if (mainPortal) mainPortal.classList.add('hidden');
+        if (loginScreen) {
+          loginScreen.classList.remove('hidden');
+          loginScreen.style.display = 'flex';
+        }
+        if (mainPortal) {
+          mainPortal.classList.add('hidden');
+          mainPortal.style.display = 'none';
+        }
       }
     }
 
     function handleLoginSubmit(e) {
-      if (e) e.preventDefault();
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
       const workerId = document.getElementById('login-worker-id').value.trim();
       const pin = document.getElementById('login-pin').value.trim();
 
@@ -1145,8 +1160,10 @@
     }
 
     function quickLoginDemo() {
-      document.getElementById('login-worker-id').value = 'ASHA-TS-KM-104';
-      document.getElementById('login-pin').value = '1040';
+      const workerInput = document.getElementById('login-worker-id');
+      const pinInput = document.getElementById('login-pin');
+      if (workerInput) workerInput.value = 'ASHA-TS-KM-104';
+      if (pinInput) pinInput.value = '1040';
       executeLoginSuccess('ASHA-TS-KM-104');
     }
 
@@ -1157,8 +1174,14 @@
       const loginScreen = document.getElementById('app-login-screen');
       const mainPortal = document.getElementById('app-main-portal');
 
-      if (loginScreen) loginScreen.classList.add('hidden');
-      if (mainPortal) mainPortal.classList.remove('hidden');
+      if (loginScreen) {
+        loginScreen.classList.add('hidden');
+        loginScreen.style.display = 'none';
+      }
+      if (mainPortal) {
+        mainPortal.classList.remove('hidden');
+        mainPortal.style.display = 'block';
+      }
 
       showToast(`✓ Authenticated: Golla Lakshmi (${workerId}) • Welcome!`);
 
@@ -1166,12 +1189,16 @@
       if (window.ashaRegister) {
         window.ashaRegister.loadRegister(window.ashaRegister.activeTab || 'pregnant');
       }
+      
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function logoutAsha() {
       if (confirm("Are you sure you want to log out of the ASHA Clinical Terminal?")) {
         localStorage.removeItem('maata_asha_logged_in');
         checkAuthSession();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
         showToast("Logged out successfully. Returning to login screen.");
       }
     }
@@ -1504,12 +1531,16 @@
       const splash = document.getElementById('app-splash-screen');
       if (splash) {
         splash.classList.add('splash-hidden');
+        setTimeout(() => {
+          splash.style.display = 'none';
+        }, 700);
       }
     }
 
     function playLogoAnimation() {
       const splash = document.getElementById('app-splash-screen');
       if (splash) {
+        splash.style.display = 'flex';
         splash.classList.remove('splash-hidden');
         setTimeout(() => {
           dismissSplashScreen();
