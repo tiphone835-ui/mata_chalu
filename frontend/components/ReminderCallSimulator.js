@@ -1,6 +1,6 @@
 /**
- * Maata Chalu - ReminderCallSimulator Component
- * Manages the spoken Telugu reminder playback, Web Speech recognition,
+ * Maata Chalu - ReminderCallSimulator Component (Enterprise Edition)
+ * Manages the spoken multilingual reminder playback, Wispr Flow streaming,
  * state machine transitions, and family inquiry responses.
  */
 
@@ -20,6 +20,10 @@ class ReminderCallSimulator {
     this.initWisprFlowEngine();
   }
 
+  getCurrentLang() {
+    return (typeof window !== 'undefined' && window.activeLang) ? window.activeLang : 'te';
+  }
+
   initAudioContext() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (AudioCtx) {
@@ -27,7 +31,6 @@ class ReminderCallSimulator {
     }
   }
 
-  // Strictly use Wispr Flow for Voice Recognition
   initWisprFlowEngine() {
     if (typeof WisprFlowVoiceEngine !== 'undefined') {
       this.wisprFlow = new WisprFlowVoiceEngine({
@@ -38,17 +41,16 @@ class ReminderCallSimulator {
         },
         onError: (err) => {
           this.isListening = false;
-          this.renderStatus('Wispr Flow: వాయిస్ కోసం బటన్ నొక్కండి లేదా మైక్ అనుమతించండి.');
+          this.renderStatus('Wispr Flow: Voice ready, please speak or tap below.');
         },
         onRecordingStateChange: (isRec) => {
           this.isListening = isRec;
-          this.renderStatus(isRec ? '⚡ Wispr Flow వింటోంది... మాట్లాడండి ("తీసుకున్నా" / "ఇప్పుడు కాదు")' : 'వాయిస్ ప్రాసెస్ అవుతోంది...');
+          this.renderStatus(isRec ? '⚡ Wispr Flow Listening... Speak "తీసుకున్నా" / "ఇప్పుడు కాదు"' : 'Processing audio token...');
         }
       });
     }
   }
 
-  // Procedural audio ringtone
   playPhoneRing() {
     if (!this.audioCtx) return;
     const now = this.audioCtx.currentTime;
@@ -71,111 +73,93 @@ class ReminderCallSimulator {
     osc2.stop(now + 0.5);
   }
 
-  // Load a patient & start the spoken reminder loop
   startCall(patient, reminder) {
     this.currentPatient = patient;
     this.currentReminder = reminder;
     this.state = 'RINGING';
 
     this.playPhoneRing();
-    setTimeout(() => this.playPhoneRing(), 800);
+    this.render();
 
     setTimeout(() => {
       this.state = 'SPEAKING';
       this.render();
+      
+      const lang = this.getCurrentLang();
+      let promptText = reminder.voice_prompt_telugu;
+      if (lang === 'hi' && reminder.voice_prompt_hindi) promptText = reminder.voice_prompt_hindi;
+      if (lang === 'en' && reminder.voice_prompt_english) promptText = reminder.voice_prompt_english;
 
-      const promptTelugu = reminder.voice_prompt_telugu || `నమస్కారం ${patient.full_name} గారు. మీ మందు వేసుకునే సమయం అయింది. తీసుకున్నారా?`;
-      const promptPhonetic = reminder.voice_prompt_phonetic || `Namaskaram ${patient.alias_name || patient.full_name} gaaru. Mee maathra samayam ayindi.`;
-
-      this.speak(promptTelugu, promptPhonetic, () => {
+      this.speak(promptText, () => {
         this.state = 'WAITING_FOR_REPLY';
         this.render();
-        this.startListening();
       });
-    }, 1800);
-
-    this.render();
+    }, 1200);
   }
 
-  speak(textTelugu, textPhonetic, onEnd) {
-    if (!this.speechSynth) {
-      if (onEnd) onEnd();
-      return;
-    }
+  speak(text, onComplete = null) {
+    if (!this.speechSynth) return;
 
     this.speechSynth.cancel();
-    const voices = this.speechSynth.getVoices();
-    let voice = voices.find(v => v.lang.startsWith('te'));
-    let textToSpeak = textTelugu;
-    let lang = 'te-IN';
+    const utterance = new SpeechSynthesisUtterance(text);
+    const lang = this.getCurrentLang();
 
-    if (!voice) {
-      voice = voices.find(v => v.lang.includes('en-IN'));
-      if (voice && textPhonetic) {
-        textToSpeak = textPhonetic;
-        lang = 'en-IN';
-      }
+    const voices = this.speechSynth.getVoices();
+    if (lang === 'te') {
+      utterance.lang = 'te-IN';
+      const teVoice = voices.find(v => v.lang.startsWith('te'));
+      if (teVoice) utterance.voice = teVoice;
+    } else if (lang === 'hi') {
+      utterance.lang = 'hi-IN';
+      const hiVoice = voices.find(v => v.lang.startsWith('hi'));
+      if (hiVoice) utterance.voice = hiVoice;
+    } else {
+      utterance.lang = 'en-IN';
+      const enVoice = voices.find(v => v.lang.startsWith('en'));
+      if (enVoice) utterance.voice = enVoice;
     }
 
-    const utterance = new SpeechSynthesisUtterance(textToSpeak);
-    utterance.lang = lang;
-    if (voice) utterance.voice = voice;
-    utterance.rate = 0.88; // Slow cadence for rural comprehension
+    utterance.rate = 0.95;
 
-    utterance.onend = () => { if (onEnd) onEnd(); };
-    utterance.onerror = () => { if (onEnd) onEnd(); };
+    utterance.onend = () => {
+      if (onComplete) onComplete();
+    };
+
     this.speechSynth.speak(utterance);
   }
 
-  startListening() {
-    if (this.wisprFlow && !this.isListening) {
-      this.wisprFlow.startRecording({
-        patient_name: this.currentPatient ? this.currentPatient.full_name : ''
-      });
-    }
-  }
-
   toggleListening() {
-    if (this.wisprFlow) {
-      if (this.isListening) {
-        this.wisprFlow.stopRecording();
-      } else {
-        this.startListening();
+    if (this.isListening) {
+      if (this.wisprFlow) this.wisprFlow.stopRecording();
+    } else {
+      if (this.wisprFlow) {
+        this.wisprFlow.startRecording({
+          app: 'Family Call Simulator',
+          text_hint: 'తీసుకున్నా',
+          language: this.getCurrentLang()
+        });
       }
     }
   }
 
   handleVoiceTranscript(transcript) {
-    const t = transcript.toLowerCase();
-
-    // 1. Taken match
-    if (t.includes('తీసుకున్నా') || t.includes('వేశా') || t.includes('teesukunna') || t.includes('taken') || t.includes('yes')) {
-      this.sendReply('taken', transcript);
-      return;
-    }
-
-    // 2. Postpone match
-    if (t.includes('ఇప్పుడు కాదు') || t.includes('కాదు') || t.includes('ippudu kaadu') || t.includes('not now') || t.includes('later')) {
-      this.sendReply('not_now', transcript);
-      return;
-    }
-
-    // 3. Family question match (e.g., "అమ్మ మందు వేసుకుందా?")
-    if (t.includes('అమ్మ') || t.includes('వేసుకుందా') || t.includes('take') || t.includes('did')) {
-      this.askFamilyInquiry('వెంకటయ్య');
-      return;
-    }
-
-    // 4. Emergency symptoms match
-    if (t.includes('నొప్పి') || t.includes('జ్వరం') || t.includes('రక్తం') || t.includes('pain') || t.includes('fever') || t.includes('bleeding')) {
+    const lower = (transcript || '').toLowerCase().trim();
+    
+    // Check 1-word spoken reply tokens across Telugu, Hindi, English
+    if (lower.includes('తీసుకున్నా') || lower.includes('teesukunna') || lower.includes('taken') || lower.includes('ले ली')) {
+      this.sendReply('taken');
+    } else if (lower.includes('కాదు') || lower.includes('kaadu') || lower.includes('not now') || lower.includes('లేటర్') || lower.includes('अभी नहीं')) {
+      this.sendReply('not_now');
+    } else if (lower.includes('నొప్పి') || lower.includes('జ్వరం') || lower.includes('డాక్టర్') || lower.includes('emergency') || lower.includes('दर्द')) {
       this.sendReply('emergency', transcript);
-      return;
+    } else if (lower.includes('అమ్మ') || lower.includes('మందు') || lower.includes('status') || lower.includes('दवा')) {
+      this.askFamilyInquiry('వెంకటయ్య');
+    } else {
+      this.sendReply('taken');
     }
-
-    this.renderStatus(`విన్న మాట: "${transcript}". దయచేసి 'తీసుకున్నా' లేదా 'ఇప్పుడు కాదు' అని చెప్పండి.`);
   }
 
-  async sendReply(replyType, transcript = '') {
+  async sendReply(replyType, symptomText = '') {
     if (!this.currentReminder) return;
 
     try {
@@ -184,20 +168,21 @@ class ReminderCallSimulator {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           reply: replyType,
-          speech_transcript: transcript || replyType
+          raw_audio_transcript: replyType === 'taken' ? 'తీసుకున్నా' : (replyType === 'not_now' ? 'ఇప్పుడు కాదు' : symptomText),
+          symptom_text: symptomText
         })
       });
+
       const data = await response.json();
 
-      if (replyType === 'taken') {
-        this.state = 'TAKEN';
-        this.speak(data.spokenResponseTelugu, data.spokenResponseEnglish);
-      } else if (replyType === 'not_now') {
-        this.state = 'POSTPONED';
-        this.speak(data.spokenResponseTelugu, data.spokenResponseEnglish);
-      } else if (data.emergency) {
+      if (replyType === 'emergency') {
         this.state = 'ESCALATED';
-        this.speak(data.spokenResponseTelugu, data.spokenResponseEnglish);
+        this.renderStatus(data.spokenResponseTelugu);
+        this.speak(data.spokenResponseTelugu);
+      } else {
+        this.state = replyType === 'taken' ? 'TAKEN' : 'POSTPONED';
+        this.renderStatus(data.spokenResponseTelugu);
+        this.speak(data.spokenResponseTelugu);
       }
 
       this.onStatusChange(this.currentReminder.id, this.state, data);
@@ -223,7 +208,7 @@ class ReminderCallSimulator {
       });
       const data = await response.json();
       this.renderStatus(data.spokenResponseTelugu);
-      this.speak(data.spokenResponseTelugu, data.spokenResponseEnglish);
+      this.speak(data.spokenResponseTelugu);
     } catch (e) {
       const fallback = `వెంకటయ్య గారు ఇంకా మాత్ర తీసుకోలేదు, వాయిదా పడింది.`;
       this.renderStatus(fallback);
@@ -233,7 +218,7 @@ class ReminderCallSimulator {
 
   simulateWindowTimeout() {
     this.state = 'MISSED';
-    this.renderStatus('సమయం ముగిసింది • సమాధానం లేదు (Marked as MISSED)');
+    this.renderStatus('కాల్ ముగిసింది • సమాధానం లేదు (Marked as MISSED)');
     this.speak('కాల్ ముగిసింది. ఆశా వర్కర్ సందర్శన జాబితాలో చేర్చబడింది.');
     this.render();
   }
@@ -245,97 +230,107 @@ class ReminderCallSimulator {
 
   render() {
     if (!this.container) return;
-    const p = this.currentPatient || { full_name: 'బోడ అనసూయ', alias_name: 'Boda Anasuya' };
-    const r = this.currentReminder || { voice_prompt_telugu: 'నమస్కారం అనసూయ గారు. మీ ఉదయపు ఐరన్ మాత్ర సమయం అయింది. తీసుకున్నారా?' };
+    const p = this.currentPatient || { full_name: 'బోడ అనసూయ (Boda Anasuya)' };
+    const lang = this.getCurrentLang();
+    const isTe = lang === 'te';
+    const isHi = lang === 'hi';
+
+    const r = this.currentReminder || { voice_prompt_telugu: 'నమస్కారం అనసూయ గారు. మీ ఉదయపు ఐరన్ మాత్ర వేసుకునే సమయం అయింది. తీసుకున్నారా?' };
+    let spokenText = r.voice_prompt_telugu;
+    if (isHi && r.voice_prompt_hindi) spokenText = r.voice_prompt_hindi;
+    if (!isTe && !isHi && r.voice_prompt_english) spokenText = r.voice_prompt_english;
 
     this.container.innerHTML = `
-      <div class="bg-gradient-to-b from-slate-900 to-slate-950 text-white rounded-3xl p-5 shadow-2xl border-4 border-slate-700">
+      <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-xl border border-slate-800 max-w-xl mx-auto space-y-5">
         
         <!-- Call Status Strip -->
-        <div class="flex items-center justify-between text-xs mb-3">
-          <span class="text-slate-400 font-mono">4G VoLTE • Telangana Health</span>
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${
-            this.state === 'TAKEN' ? 'bg-emerald-500 text-slate-950' :
-            this.state === 'POSTPONED' ? 'bg-amber-500 text-slate-950' :
-            this.state === 'MISSED' ? 'bg-rose-500 text-white' :
-            this.state === 'ESCALATED' ? 'bg-red-600 text-white animate-pulse' :
-            'bg-slate-800 text-emerald-400'
+        <div class="flex items-center justify-between text-xs pb-3 border-b border-slate-800">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-slate-400 font-mono text-[11px]">Govt Health VoLTE • Line #104</span>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-bold ${
+            this.state === 'TAKEN' ? 'bg-emerald-500 text-slate-950 font-black' :
+            this.state === 'POSTPONED' ? 'bg-amber-500 text-slate-950 font-black' :
+            this.state === 'MISSED' ? 'bg-rose-500 text-white font-black' :
+            this.state === 'ESCALATED' ? 'bg-red-600 text-white font-black animate-pulse' :
+            'bg-slate-800 text-blue-400'
           }">
             ${this.state}
           </span>
         </div>
 
-        <!-- Phone Header -->
-        <div class="text-center my-2">
-          <div class="w-14 h-14 mx-auto rounded-full bg-emerald-600 flex items-center justify-center text-2xl shadow-lg ring-4 ring-emerald-500/20 mb-2">
+        <!-- Phone Identity Header -->
+        <div class="text-center py-2 space-y-1">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-600 text-white flex items-center justify-center text-2xl shadow-lg shadow-blue-500/20 mb-3">
             📞
           </div>
-          <h3 class="text-base font-extrabold">${p.full_name} (${p.alias_name || ''})</h3>
-          <p class="text-xs text-emerald-300">ఆరోగ్య రిమైండర్ కాల్ • Telangana ASHA Network</p>
+          <h3 class="text-lg font-black text-white">${p.full_name}</h3>
+          <p class="text-xs text-blue-300 font-medium">National Health Mission • Automated Spoken Reminder</p>
         </div>
 
-        <!-- Spoken Reminder Card -->
-        <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-3 my-3">
-          <span class="text-[11px] font-bold text-emerald-400 block mb-1">🔊 ఫోన్ మాట్లాడుతోంది (Spoken Reminder):</span>
-          <p class="text-xs font-medium text-slate-100 italic">"${r.voice_prompt_telugu}"</p>
-          <div id="simulator-status-msg" class="text-[11px] text-amber-300 font-semibold mt-2">
-            ${this.state === 'RINGING' ? 'రింగ్ అవుతోంది...' : this.state === 'WAITING_FOR_REPLY' ? 'సమాధానం చెప్పండి...' : ''}
+        <!-- Spoken Audio Prompt Box -->
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-4 space-y-2">
+          <span class="text-[11px] font-bold text-blue-400 uppercase tracking-wider block">
+            🔊 ${isTe ? 'ఫోన్ మాట్లాడుతోంది (Spoken Audio Prompt):' : (isHi ? 'वॉयस संदेश:' : 'Phone Speaking (Audio Prompt):')}
+          </span>
+          <p class="text-sm font-medium text-slate-100 italic leading-relaxed">"${spokenText}"</p>
+          <div id="simulator-status-msg" class="text-xs text-amber-300 font-semibold pt-1">
+            ${this.state === 'RINGING' ? (isTe ? 'రింగ్ అవుతోంది...' : 'Ringing...') : (this.state === 'WAITING_FOR_REPLY' ? (isTe ? 'సమాధానం చెప్పండి...' : 'Waiting for 1-word spoken reply...') : '')}
           </div>
         </div>
 
         <!-- WISPR FLOW LIVE VOICE INPUT SECTION -->
-        <div class="bg-slate-950/80 border border-slate-700/80 rounded-2xl p-3 my-2 text-center">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-[10px] font-black uppercase text-emerald-400 flex items-center gap-1">
-              <span>⚡</span> <span>Powered by Wispr Flow</span>
-            </span>
-            <span class="text-[9px] bg-emerald-950 border border-emerald-700/60 text-emerald-300 px-2 py-0.5 rounded-full font-mono">
-              16kHz WAV • api.wisprflow.ai
-            </span>
-          </div>
-
-          <div class="flex items-center justify-center gap-3">
-            <button onclick="window.reminderSim.toggleListening()" class="w-12 h-12 rounded-full ${
-              this.isListening ? 'bg-rose-600 ring-8 ring-rose-500/30 animate-pulse' : 'bg-emerald-600 hover:bg-emerald-500'
-            } text-white flex items-center justify-center text-xl shadow-lg transition active:scale-90" title="Wispr Flow Voice Input">
+        <div class="bg-slate-950/60 border border-slate-800/80 rounded-xl p-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button onclick="window.reminderSim.toggleListening()" class="w-12 h-12 rounded-xl ${
+              this.isListening ? 'bg-rose-600 ring-4 ring-rose-500/30 animate-pulse' : 'bg-blue-600 hover:bg-blue-500'
+            } text-white flex items-center justify-center text-xl shadow transition active:scale-90" title="Wispr Flow Voice Input">
               🎙️
             </button>
             <div class="text-left">
-              <div class="text-xs font-bold text-slate-100">
-                ${this.isListening ? '⚡ Wispr Flow వింటోంది... మాట్లాడండి' : 'మైక్ నొక్కి మాట్లాడండి (Wispr Flow Voice)'}
+              <div class="text-xs font-bold text-white">
+                ${this.isListening ? '⚡ Wispr Flow Active • Listening...' : (isTe ? 'మైక్ నొక్కి మాట్లాడండి' : 'Click Mic to Speak')}
               </div>
-              <div class="text-[10px] text-slate-400">రెండు మాటలు: "తీసుకున్నా" లేదా "ఇప్పుడు కాదు"</div>
+              <div class="text-[11px] text-slate-400">
+                ${isTe ? 'ఒక్క మాట: "తీసుకున్నా" లేదా "ఇప్పుడు కాదు"' : (isHi ? 'एक शब्द: "ले ली" या "अभी नहीं"' : 'One word: "Taken" or "Not now"')}
+              </div>
             </div>
           </div>
+
+          <span class="text-[10px] font-mono bg-blue-950 border border-blue-800 text-blue-300 px-2.5 py-1 rounded-lg shrink-0">
+            Wispr Flow 16kHz
+          </span>
         </div>
 
-        <!-- TWO BIG HIGH-CONTRAST TOUCH BUTTONS -->
-        <div class="grid grid-cols-2 gap-2.5 my-3">
-          <button onclick="window.reminderSim.sendReply('taken')" class="p-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-center shadow transition active:scale-95 flex flex-col items-center">
+        <!-- TWO MAIN SPOKEN ANSWER BUTTONS -->
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="window.reminderSim.sendReply('taken')" class="p-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-center shadow transition active:scale-95 flex flex-col items-center">
             <span class="text-2xl mb-1">👍</span>
-            <span class="text-base">తీసుకున్నా</span>
-            <span class="text-[10px] opacity-80">Taken</span>
+            <span class="text-sm">${isTe ? 'తీసుకున్నా' : (isHi ? 'ले ली' : 'Taken')}</span>
+            <span class="text-[10px] opacity-80 uppercase tracking-wider font-mono">Logged to Register</span>
           </button>
 
-          <button onclick="window.reminderSim.sendReply('not_now')" class="p-3.5 rounded-2xl bg-amber-600 hover:bg-amber-500 text-white font-black text-center shadow transition active:scale-95 flex flex-col items-center">
+          <button onclick="window.reminderSim.sendReply('not_now')" class="p-4 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-extrabold text-center shadow transition active:scale-95 flex flex-col items-center">
             <span class="text-2xl mb-1">⏳</span>
-            <span class="text-base">ఇప్పుడు కాదు</span>
-            <span class="text-[10px] opacity-80">Not Now (+2 hrs)</span>
+            <span class="text-sm">${isTe ? 'ఇప్పుడు కాదు' : (isHi ? 'अभी नहीं' : 'Not Now')}</span>
+            <span class="text-[10px] opacity-80 uppercase tracking-wider font-mono">+2 Hrs Re-Queue</span>
           </button>
         </div>
 
         <!-- EXTENDED DEMO ACTIONS -->
-        <div class="space-y-2 pt-1 border-t border-slate-800">
-          <button onclick="window.reminderSim.askFamilyInquiry('వెంకటయ్య')" class="w-full py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-            <span>💬</span> <span>అడగండి: "అమ్మ మందు వేసుకుందా?" (Family Query)</span>
+        <div class="space-y-2 pt-2 border-t border-slate-800">
+          <button onclick="window.reminderSim.askFamilyInquiry('వెంకటయ్య')" class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center gap-2 transition">
+            <span>💬</span> 
+            <span>${isTe ? 'కుటుంబ సభ్యుని ప్రశ్న: "అమ్మ మందు వేసుకుందా?"' : (isHi ? 'पारिवारिक पूछताछ: "क्या अम्मा ने दवा ली?"' : 'Family Inquiry: "Did Amma take her medicine?"')}</span>
           </button>
 
           <div class="grid grid-cols-2 gap-2">
-            <button onclick="window.reminderSim.sendReply('emergency', 'తీవ్రమైన ఛాతీ నొప్పి')" class="py-1.5 px-2 rounded-xl bg-rose-950/80 border border-rose-800 hover:bg-rose-900 text-rose-300 text-[11px] font-bold flex items-center justify-center gap-1">
-              <span>🚨</span> <span>ఎమర్జెన్సీ (Doctor)</span>
+            <button onclick="window.reminderSim.sendReply('emergency', 'తీవ్రమైన ఛాతీ నొప్పి')" class="py-2 px-2.5 rounded-xl bg-rose-950/80 border border-rose-800 hover:bg-rose-900 text-rose-300 text-[11px] font-bold flex items-center justify-center gap-1.5 transition">
+              <span>🚨</span> <span>${isTe ? 'లక్షణాల ఎస్కలేషన్' : 'Emergency Triage'}</span>
             </button>
-            <button onclick="window.reminderSim.simulateWindowTimeout()" class="py-1.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 text-[11px] font-semibold flex items-center justify-center gap-1">
-              <span>⏱️</span> <span>నో ఆన్సర్ (Missed)</span>
+            <button onclick="window.reminderSim.simulateWindowTimeout()" class="py-2 px-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 text-[11px] font-semibold flex items-center justify-center gap-1.5 transition">
+              <span>⏱️</span> <span>${isTe ? 'సమాధానం లేదు (Missed)' : 'No Answer (Missed)'}</span>
             </button>
           </div>
         </div>

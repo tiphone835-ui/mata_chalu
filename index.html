@@ -724,7 +724,7 @@
         activeLang = savedLang;
         document.getElementById('global-lang-select').value = savedLang;
       }
-
+      window.activeLang = activeLang;
       applyLanguage(activeLang);
 
       // Initialize Core UI Components
@@ -751,8 +751,13 @@
     function changeLanguage(lang) {
       if (!I18N[lang]) return;
       activeLang = lang;
+      window.activeLang = lang;
       localStorage.setItem('maata_chalu_lang', lang);
       applyLanguage(lang);
+
+      if (window.ashaRegister) window.ashaRegister.render();
+      if (window.morningSummary) window.morningSummary.render();
+      if (window.reminderSim) window.reminderSim.render();
       
       const langNames = { en: 'English', te: 'తెలుగు (Telugu)', hi: 'हिंदी (Hindi)' };
       showToast(`Language set to ${langNames[lang]}`);

@@ -295,3 +295,44 @@ body.mode-mobile .desktop-hide {
     -webkit-overflow-scrolling: touch;
   }
 }
+
+
+/* ============================================================
+   OFFICIAL CLINICAL PRINT & EXPORT STYLING
+   ============================================================ */
+@media print {
+  .gov-official-strip,
+  .gov-brand-header,
+  .portal-nav-bar,
+  .enterprise-kpi-grid,
+  button,
+  input,
+  select,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 0 !important;
+  }
+
+  .portal-container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .gov-data-table {
+    border: 1px solid #000000 !important;
+  }
+
+  .gov-data-table th,
+  .gov-data-table td {
+    border: 1px solid #000000 !important;
+    color: #000000 !important;
+    padding: 6px 8px !important;
+    font-size: 11px !important;
+  }
+}

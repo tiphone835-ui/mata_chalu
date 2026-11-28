@@ -1,7 +1,6 @@
 /**
- * Maata Chalu - AshaMorningSummary Component
- * Renders the ASHA Morning Spoken Briefing player, English transcript,
- * and prioritized home visit route cards.
+ * Maata Chalu - AshaMorningSummary Component (Enterprise Edition)
+ * Renders the prioritized daily visit route cards, priority scores, and clinical reasonings.
  */
 
 class AshaMorningSummary {
@@ -28,20 +27,32 @@ class AshaMorningSummary {
           {
             patientName: "కోమటి రవి",
             englishName: "Kommati Ravi",
-            householdStreet: "రామాలయం వెనుక వీధి",
-            phone: "9989033445",
-            urgencyReasonTelugu: "ముఖ్యమైన ఆరోగ్య ఫాలో-అప్ అవసరం (రాత్రి మాత్ర మిస్)",
-            urgencyReasonEnglish: "Follow-up needed for critical adherence",
-            score: 25
+            householdStreet: "రామాలయం వీధి (Street #2)",
+            phone: "+91 99890 33445",
+            urgencyReasonTelugu: "ముఖ్యమైన ఆరోగ్య ఫాలో-అప్ అవసరం (నిన్నటి మాత్ర మిస్)",
+            urgencyReasonEnglish: "Priority adherence review required",
+            score: 25,
+            category: "CONFIDENTIAL_CARE"
           },
           {
             patientName: "చిన్నారి సాయి",
             englishName: "Baby Sai",
-            householdStreet: "పాఠశాల వీధి",
-            phone: "9440112345",
-            urgencyReasonTelugu: "రేపు ప్రభుత్వ శిశు టీకాల సమయం",
-            urgencyReasonEnglish: "Infant vaccine due tomorrow",
-            score: 8
+            householdStreet: "పాఠశాల వీధి (Street #4)",
+            phone: "+91 94401 12345",
+            urgencyReasonTelugu: "రేపు ప్రభుత్వ ప్రాథమిక కేంద్రంలో 14వ వారాల టీకా సమయం",
+            urgencyReasonEnglish: "Infant immunization milestone due tomorrow",
+            score: 18,
+            category: "IMMUNIZATION_DUE"
+          },
+          {
+            patientName: "బోడ అనసూయ",
+            englishName: "Boda Anasuya",
+            householdStreet: "తిమ్మాపూర్ ప్రధాన వీధి (Main Road)",
+            phone: "+91 94401 12345",
+            urgencyReasonTelugu: "6వ నెల గర్భిణి పరీక్ష & ఐరన్ మాత్రల సమీక్ష",
+            urgencyReasonEnglish: "6th-month maternal ANC checkup review",
+            score: 14,
+            category: "MATERNAL_ANC"
           }
         ]
       };
@@ -49,147 +60,70 @@ class AshaMorningSummary {
     }
   }
 
-  togglePlay() {
-    if (this.isPlaying) {
-      this.stop();
-    } else {
-      this.play();
-    }
-  }
-
-  play() {
-    if (!this.data || !this.speechSynth) return;
-    this.speechSynth.cancel();
-
-    this.isPlaying = true;
-    this.render();
-
-    const voices = this.speechSynth.getVoices();
-    let voice = voices.find(v => v.lang.startsWith('te'));
-    let text = this.data.spokenSummaryTelugu;
-    let lang = 'te-IN';
-
-    if (!voice) {
-      voice = voices.find(v => v.lang.includes('en-IN'));
-      if (voice) {
-        text = this.data.transcriptEnglish;
-        lang = 'en-IN';
-      }
-    }
-
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = lang;
-    if (voice) utterance.voice = voice;
-    utterance.rate = 0.90; // Slower cadence for clarity
-
-    utterance.onend = () => {
-      this.isPlaying = false;
-      this.render();
-    };
-
-    utterance.onerror = () => {
-      this.isPlaying = false;
-      this.render();
-    };
-
-    this.speechSynth.speak(utterance);
-  }
-
-  stop() {
-    if (this.speechSynth) {
-      this.speechSynth.cancel();
-    }
-    this.isPlaying = false;
-    this.render();
+  getCurrentLang() {
+    return (typeof window !== 'undefined' && window.activeLang) ? window.activeLang : 'te';
   }
 
   render() {
     if (!this.container || !this.data) return;
 
+    const isTe = this.getCurrentLang() === 'te';
+    const isHi = this.getCurrentLang() === 'hi';
+
     this.container.innerHTML = `
       <div class="space-y-4">
         
-        <!-- Spoken Audio Player Card -->
-        <div class="bg-gradient-to-r from-emerald-800 to-teal-800 text-white rounded-3xl p-5 shadow-xl">
-          <div class="flex items-center justify-between mb-3">
-            <div class="flex items-center gap-2.5">
-              <span class="text-3xl">🌅</span>
-              <div>
-                <h2 class="text-base font-extrabold text-white">ఉదయపు వాయిస్ సారాంశం</h2>
-                <p class="text-xs text-emerald-200">Morning Spoken Briefing (Under 30s)</p>
-              </div>
-            </div>
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/30 text-emerald-100 border border-emerald-400/30">
-              60 సెకన్ల బ్రీఫింగ్
+        <!-- Priority Route Cards -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-black text-slate-900 tracking-tight flex items-center gap-2">
+              <span>🚶🏽‍♀️</span> 
+              <span>${isTe ? 'నేటి ప్రాధాన్యతా గృహ సందర్శన మార్గం (Priority Route)' : (isHi ? 'आज का प्राथमिकता दौरा मार्ग' : 'Today\'s Prioritized Home Visit Route')}</span>
+            </h3>
+            <span class="text-xs font-semibold text-slate-500">
+              ${(this.data.priorityHomes || []).length} ${isTe ? 'ఇళ్లు షెడ్యూల్ చేయబడ్డాయి' : 'Homes Scheduled'}
             </span>
           </div>
 
-          <button onclick="window.morningSummary.togglePlay()" class="w-full py-3 px-4 rounded-2xl ${
-            this.isPlaying ? 'bg-rose-500 text-white' : 'bg-emerald-400 text-slate-950 hover:bg-emerald-300'
-          } font-black text-xs flex items-center justify-center gap-2 shadow-lg transition active:scale-95">
-            <span>${this.isPlaying ? '⏹️' : '▶️'}</span>
-            <span>${this.isPlaying ? 'ఆపండి (Stop Speaking)' : 'వాయిస్ సారాంశం వినండి (Play Summary)'}</span>
-          </button>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${(this.data.priorityHomes || []).map((home, idx) => {
+              const borderAccent = idx === 0 ? 'border-rose-300 bg-rose-50/20' : (idx === 1 ? 'border-amber-300 bg-amber-50/20' : 'border-blue-300 bg-blue-50/20');
+              const badgeClass = idx === 0 ? 'bg-rose-100 text-rose-800' : (idx === 1 ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800');
+              
+              return `
+                <div class="bg-white rounded-2xl p-5 border ${borderAccent} shadow-sm hover:shadow-md transition space-y-3 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-[10px] font-black uppercase ${badgeClass} px-2.5 py-0.5 rounded-full">
+                        #${idx + 1} ${isTe ? 'ప్రాధాన్యత' : 'Priority'}
+                      </span>
+                      <span class="text-[11px] font-mono font-bold text-slate-500">
+                        Score: ${home.score}
+                      </span>
+                    </div>
 
-          ${this.isPlaying ? `
-            <div class="flex items-center justify-center gap-1.5 h-6 mt-3">
-              <span class="w-1.5 bg-emerald-300 rounded-full animate-bounce h-4"></span>
-              <span class="w-1.5 bg-emerald-300 rounded-full animate-bounce h-6"></span>
-              <span class="w-1.5 bg-emerald-300 rounded-full animate-bounce h-3"></span>
-              <span class="w-1.5 bg-emerald-300 rounded-full animate-bounce h-5"></span>
-            </div>
-          ` : ''}
-        </div>
+                    <h4 class="text-base font-extrabold text-slate-900">${home.patientName}</h4>
+                    <p class="text-xs text-slate-500 font-medium">${home.householdStreet} • 📞 ${home.phone}</p>
 
-        <!-- Bilingual Transcript Card -->
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">టెక్స్ట్ ట్రాన్స్‌క్రిప్ట్ (Transcript):</span>
-            <span class="text-[10px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-bold">తెలుగు & English</span>
-          </div>
+                    <div class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                      <strong class="text-slate-800 block font-bold">${isTe ? 'క్లినికల్ కారణం:' : 'Clinical Reason:'}</strong>
+                      <span class="text-slate-700 leading-tight block mt-0.5">${home.urgencyReasonTelugu}</span>
+                      <span class="text-[10px] text-slate-400 block mt-1 italic">${home.urgencyReasonEnglish}</span>
+                    </div>
+                  </div>
 
-          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 text-xs text-slate-800 leading-relaxed space-y-2">
-            <p class="font-bold text-slate-900">🗣️ "${this.data.spokenSummaryTelugu}"</p>
-            <p class="text-slate-600 text-[11px] italic">📝 "${this.data.transcriptEnglish}"</p>
-          </div>
-        </div>
-
-        <!-- Priority Route: Who to Visit First -->
-        <div class="space-y-2.5">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-            <span>🚶🏽‍♀️</span> <span>ఈరోజు మొదటి సందర్శనల జాబితా (Priority Visit Route):</span>
-          </h3>
-
-          ${(this.data.priorityHomes || []).map((home, idx) => `
-            <div class="bg-white rounded-2xl p-3.5 border-l-4 ${idx === 0 ? 'border-l-rose-500' : 'border-l-amber-500'} border-slate-200 shadow-sm">
-              <div class="flex items-start justify-between">
-                <div>
-                  <span class="text-[10px] font-black uppercase ${idx === 0 ? 'text-rose-600 bg-rose-50' : 'text-amber-700 bg-amber-50'} px-2 py-0.5 rounded">
-                    ${idx + 1}వ ప్రాధాన్యత • Priority ${idx + 1}
-                  </span>
-                  <h4 class="text-sm font-bold text-slate-900 mt-1">${home.patientName} (${home.englishName || ''})</h4>
-                  <p class="text-xs text-slate-600">${home.householdStreet} • 📞 ${home.phone}</p>
+                  <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
+                    <button onclick="alert('కాల్ కనెక్ట్ అవుతోంది: ${home.phone}')" class="flex-1 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition flex items-center justify-center gap-1">
+                      <span>📞</span> <span>${isTe ? 'కాల్' : 'Call'}</span>
+                    </button>
+                    <button onclick="alert('${home.patientName} గారి గృహ సందర్శన విజయవంతంగా పూర్తయినట్లు నమోదు చేయబడింది!')" class="flex-1 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                      ✓ ${isTe ? 'పూర్తయింది' : 'Done'}
+                    </button>
+                  </div>
                 </div>
-                <span class="text-xs font-bold px-2 py-0.5 rounded-full ${idx === 0 ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'}">
-                  స్కోర్: ${home.score}
-                </span>
-              </div>
-
-              <div class="mt-2 text-xs bg-slate-50 p-2 rounded-lg text-slate-800">
-                <strong>కారణం:</strong> ${home.urgencyReasonTelugu}
-                <div class="text-[10px] text-slate-500 mt-0.5">${home.urgencyReasonEnglish}</div>
-              </div>
-
-              <div class="mt-2.5 flex items-center justify-end gap-2">
-                <button onclick="alert('కాల్ కనెక్ట్ అవుతోంది...')" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold shadow-sm">
-                  📞 కాల్ చేయండి
-                </button>
-                <button onclick="alert('${home.patientName} గారి గృహ సందర్శన పూర్తయినట్లు నమోదు చేయబడింది!')" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold">
-                  ✓ పూర్తయింది
-                </button>
-              </div>
-            </div>
-          `).join('')}
+              `;
+            }).join('')}
+          </div>
         </div>
 
       </div>
