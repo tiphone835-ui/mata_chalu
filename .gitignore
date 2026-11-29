@@ -1,0 +1,4 @@
+node_modules/
+video_frames/
+test_shot*.png
+.env
