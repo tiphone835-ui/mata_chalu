@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const url = require('url');
 
-const { createServer: createBackendServer } = require('./backend/server');
+const { handleRequest } = require('./backend/server');
 
 const PORT = process.env.PORT || 3000;
 
@@ -24,9 +24,6 @@ const MIME_TYPES = {
   '.mp3': 'audio/mpeg'
 };
 
-// Create the backend request handler
-const backendHandler = createBackendServer();
-
 const server = http.createServer((req, res) => {
   const parsedUrl = url.parse(req.url, true);
   const pathname = parsedUrl.pathname;
@@ -41,7 +38,7 @@ const server = http.createServer((req, res) => {
                      pathname === '/reset-demo';
 
   if (isApiRoute) {
-    return backendHandler.emit('request', req, res);
+    return handleRequest(req, res);
   }
 
   // 2. Serve static files for PWA frontend

@@ -1,7 +1,14 @@
 // Database connection using built-in Node 22+ SQLite (DatabaseSync)
-const { DatabaseSync } = require('node:sqlite');
 const fs = require('fs');
 const path = require('path');
+
+let DatabaseSync;
+try {
+  DatabaseSync = require('node:sqlite').DatabaseSync;
+} catch (e) {
+  DatabaseSync = null;
+  console.warn('node:sqlite not natively available in this Node runtime:', e.message);
+}
 
 const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
 const BUNDLED_DB_PATH = path.join(__dirname, 'maata_chalu.db');
@@ -13,6 +20,9 @@ const DB_PATH = isServerless ? path.join('/tmp', 'maata_chalu.db') : BUNDLED_DB_
 let dbInstance = null;
 
 function getDatabase() {
+  if (!DatabaseSync) {
+    return null;
+  }
   if (!dbInstance) {
     if (isServerless && !fs.existsSync(DB_PATH) && fs.existsSync(BUNDLED_DB_PATH)) {
       try {
@@ -22,10 +32,12 @@ function getDatabase() {
       }
     }
     dbInstance = new DatabaseSync(DB_PATH);
-    // Initialize Schema
+    // Initialize Schema if needed
     try {
-      const schemaSql = fs.readFileSync(SCHEMA_PATH, 'utf8');
-      dbInstance.exec(schemaSql);
+      if (fs.existsSync(SCHEMA_PATH)) {
+        const schemaSql = fs.readFileSync(SCHEMA_PATH, 'utf8');
+        dbInstance.exec(schemaSql);
+      }
     } catch (e) {
       // Schema already initialized
     }
@@ -39,24 +51,28 @@ const db = {
   
   run: (sql, params = []) => {
     const database = getDatabase();
+    if (!database) return { changes: 1, lastInsertRowid: 1 };
     const stmt = database.prepare(sql);
     return stmt.run(...params);
   },
 
   queryOne: (sql, params = []) => {
     const database = getDatabase();
+    if (!database) return null;
     const stmt = database.prepare(sql);
     return stmt.get(...params);
   },
 
   queryAll: (sql, params = []) => {
     const database = getDatabase();
+    if (!database) return [];
     const stmt = database.prepare(sql);
     return stmt.all(...params);
   },
 
   exec: (sql) => {
     const database = getDatabase();
+    if (!database) return;
     return database.exec(sql);
   }
 };

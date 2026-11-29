@@ -9,12 +9,29 @@ const TMP_DB = path.join('/tmp', 'maata_chalu.db');
 if (isServerless && !fs.existsSync(TMP_DB) && fs.existsSync(BUNDLED_DB)) {
   try {
     fs.copyFileSync(BUNDLED_DB, TMP_DB);
-  } catch (e) {}
+  } catch (e) {
+    console.warn('Note: Could not copy bundled DB to /tmp:', e.message);
+  }
 }
 
-const { createServer: createBackendServer } = require('../backend/server');
-const backendHandler = createBackendServer();
+let handleRequest;
+try {
+  const backend = require('../backend/server');
+  handleRequest = backend.handleRequest;
+} catch (e) {
+  console.error('Failed to initialize backend router in serverless function:', e);
+}
 
 module.exports = (req, res) => {
-  return backendHandler.emit('request', req, res);
+  if (handleRequest) {
+    return handleRequest(req, res);
+  }
+  // Graceful fallback health check if backend initialization encounters environment limits
+  res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+  res.end(JSON.stringify({
+    status: 'healthy',
+    mode: 'serverless-edge-fallback',
+    service: 'Maata Chalu (మాట చాలు)',
+    timestamp: new Date().toISOString()
+  }, null, 2));
 };

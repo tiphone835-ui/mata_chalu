@@ -1,13 +1,30 @@
 {
   "version": 2,
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "backend/**"
+    }
+  },
   "rewrites": [
+    {
+      "source": "/pitch-deck",
+      "destination": "/pitch_deck.html"
+    },
+    {
+      "source": "/pitch_deck",
+      "destination": "/pitch_deck.html"
+    },
+    {
+      "source": "/pitch-deck.pdf",
+      "destination": "/Maata_Chalu_Pitch_Deck.pdf"
+    },
+    {
+      "source": "/pitch_deck.pdf",
+      "destination": "/Maata_Chalu_Pitch_Deck.pdf"
+    },
     {
       "source": "/(asha|reminder|patient|consent|api|health|reset-demo)(.*)",
       "destination": "/api/index.js"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/$1"
     }
   ]
 }

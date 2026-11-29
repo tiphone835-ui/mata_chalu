@@ -13,15 +13,31 @@ const { wisprFlowService } = require('./services/wisprflow');
 
 const PORT = process.env.API_PORT || 4000;
 
-// Auto-seed if database is unseeded
-const ashaCount = db.queryOne(`SELECT COUNT(*) as count FROM asha_workers`);
-if (!ashaCount || ashaCount.count === 0) {
-  seedDatabase();
+let isSeeded = false;
+function ensureDatabaseSeeded() {
+  if (isSeeded) return;
+  try {
+    const ashaCount = db.queryOne(`SELECT COUNT(*) as count FROM asha_workers`);
+    if (!ashaCount || ashaCount.count === 0) {
+      seedDatabase();
+    }
+    isSeeded = true;
+  } catch (err) {
+    console.warn('Auto-seed check note:', err.message);
+    try {
+      seedDatabase();
+      isSeeded = true;
+    } catch (e) {
+      // safe fallback
+    }
+  }
 }
 
-// Minimal, robust Express-compatible router
-function createServer() {
-  return http.createServer(async (req, res) => {
+// Request dispatcher for both standalone server and serverless environments
+async function handleRequest(req, res) {
+  try {
+    ensureDatabaseSeeded();
+
     const parsedUrl = url.parse(req.url, true);
     const pathname = parsedUrl.pathname;
     const method = req.method.toUpperCase();
@@ -38,7 +54,9 @@ function createServer() {
 
     // JSON response helper
     res.json = (data) => {
-      res.writeHead(res.statusCode || 200, { 'Content-Type': 'application/json; charset=utf-8' });
+      if (!res.headersSent) {
+        res.writeHead(res.statusCode || 200, { 'Content-Type': 'application/json; charset=utf-8' });
+      }
       res.end(JSON.stringify(data, null, 2));
     };
 
@@ -50,22 +68,47 @@ function createServer() {
     req.query = parsedUrl.query;
     req.params = {};
 
-    // Body parsing helper for POST
+    // Body parsing helper for POST / PUT
     if (method === 'POST' || method === 'PUT') {
-      let bodyData = '';
-      req.on('data', chunk => { bodyData += chunk; });
-      req.on('end', () => {
-        try {
-          req.body = bodyData ? JSON.parse(bodyData) : {};
-        } catch (e) {
-          req.body = {};
-        }
+      if (req.body && typeof req.body === 'object' && Object.keys(req.body).length > 0) {
+        // Pre-parsed body (e.g. Vercel serverless request)
         dispatchRoute(method, pathname, req, res);
-      });
+      } else if (req.complete || req.readableEnded) {
+        req.body = req.body || {};
+        dispatchRoute(method, pathname, req, res);
+      } else {
+        let bodyData = '';
+        req.on('data', chunk => { bodyData += chunk; });
+        req.on('end', () => {
+          try {
+            req.body = bodyData ? JSON.parse(bodyData) : (req.body || {});
+          } catch (e) {
+            req.body = req.body || {};
+          }
+          dispatchRoute(method, pathname, req, res);
+        });
+        req.on('error', () => {
+          req.body = req.body || {};
+          dispatchRoute(method, pathname, req, res);
+        });
+      }
     } else {
-      req.body = {};
+      req.body = req.body || {};
       dispatchRoute(method, pathname, req, res);
     }
+  } catch (err) {
+    console.error('Unhandled API Error in handleRequest:', err);
+    if (!res.headersSent) {
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Internal Server Error', message: err.message }));
+    }
+  }
+}
+
+// Minimal, robust Express-compatible router
+function createServer() {
+  return http.createServer((req, res) => {
+    handleRequest(req, res);
   });
 }
 
@@ -195,4 +238,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { createServer };
+module.exports = { createServer, handleRequest };

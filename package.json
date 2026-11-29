@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Voice-first health reminder system for rural Telangana and ASHA workers",
   "main": "server.js",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js",

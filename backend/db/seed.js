@@ -3,6 +3,10 @@ const db = require('./db');
 
 function seedDatabase() {
   const rawDb = db.getRawDb();
+  if (!rawDb) {
+    console.warn('Database not available for seeding');
+    return;
+  }
   
   // Clean existing data
   rawDb.exec(`
