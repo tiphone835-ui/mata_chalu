@@ -8,7 +8,7 @@
 - **Tagline:** A voice-first rural health reminder & auto-register system for Telangana families and ASHA workers, powered by Wispr Flow — zero reading, zero typing.
 - **Track:** Healthcare / Everyday Access for Bharat
 - **Target Audience:** Frontline ASHA workers (Accredited Social Health Activists) and low-literacy rural families (pregnant women, infants, elders, and chronic TB/HIV patients).
-- **GitHub Repository:** `https://github.com/<your-username>/mata_chalu`
+- **GitHub Repository:** `https://github.com/tiphone835-ui/mata_chalu`
 - **Demo Prototype URL:** `http://localhost:3000` / Self-contained PWA
 
 ---
@@ -98,7 +98,7 @@ Wispr Flow's **Voice Interface API (`api.wisprflow.ai`)** is the core speech int
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/<your-username>/mata_chalu.git
+git clone https://github.com/tiphone835-ui/mata_chalu.git
 cd mata_chalu
 
 # 2. Run the automated test suites (All 4 verification modules)
