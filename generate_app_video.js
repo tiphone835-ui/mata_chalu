@@ -495,9 +495,15 @@ function buildMasterAudio(timeline, outWavPath) {
 }
 
 async function runCapture() {
+  // Preserve audio/ subdirectory (Edge TTS / pre-generated voiceovers)
+  // Only remove PNG frames from the previous run, NOT the audio folder
   try {
     if (fs.existsSync(FRAMES_DIR)) {
-      fs.rmSync(FRAMES_DIR, { recursive: true, force: true, maxRetries: 3, retryDelay: 200 });
+      for (const entry of fs.readdirSync(FRAMES_DIR)) {
+        if (entry === 'audio') continue; // keep pre-generated voiceovers
+        const entryPath = path.join(FRAMES_DIR, entry);
+        fs.rmSync(entryPath, { recursive: true, force: true, maxRetries: 3, retryDelay: 200 });
+      }
     }
   } catch (e) {}
   fs.mkdirSync(AUDIO_DIR, { recursive: true });
@@ -541,10 +547,15 @@ async function runCapture() {
       console.log(`Capturing [${idx + 1}/${total}] ${scene.id}...`);
       await captureFn(imgPath, scene, idx);
 
+      // Use pre-generated Edge TTS WAV if available; skip SAPI synthesis
       const voPath = path.join(AUDIO_DIR, `${scene.id}.wav`);
-      const hasVo = trySynthesizeVoiceover(scene.narration, voPath);
+      const hasVo = fs.existsSync(voPath);
+      if (!hasVo) {
+        // Fallback: try SAPI only if Edge TTS WAV missing
+        trySynthesizeVoiceover(scene.narration, voPath);
+      }
       let voDur = 0;
-      if (hasVo) {
+      if (fs.existsSync(voPath)) {
         const parsed = readWavAsFloatMono(voPath);
         if (parsed) voDur = parsed.durationSec;
       }
@@ -556,7 +567,7 @@ async function runCapture() {
         caption: scene.caption,
         narration: scene.narration,
         image: imgFile,
-        voPath: hasVo ? voPath : null,
+        voPath: fs.existsSync(voPath) ? voPath : null,
         voDuration: Number(voDur.toFixed(2)),
         duration: Number(duration.toFixed(2)),
         sfx: scene.sfx
@@ -643,6 +654,8 @@ async function runCapture() {
     // Scene 08: Family Call Reply "తీసుకున్నా" (Taken)
     await recordScene(7, async (imgPath, scene, idx) => {
       await page.evaluate(() => {
+        const toast = document.getElementById('app-toast');
+        if (toast) toast.style.bottom = '104px';
         if (window.reminderSim) window.reminderSim.sendReply('taken');
       });
       await new Promise((r) => setTimeout(r, 1000));
@@ -658,13 +671,24 @@ async function runCapture() {
         if (typeof onSelectDemoPatient === 'function') onSelectDemoPatient('p_ravi');
       });
       await new Promise((r) => setTimeout(r, 1500));
+      await page.evaluate(() => {
+        window.scrollTo(0, 240);
+      });
+      await new Promise((r) => setTimeout(r, 300));
       await injectCaptionOverlay(page, scene, idx, total);
       await page.screenshot({ path: imgPath });
     });
 
-    // Scene 10: Family Status Inquiry ("అమ్మ మందు వేసుకుందా?")
+    // Scene 10: Family Status Inquiry ("అమ్మ మందు వేసుకుందా?") in same Boda household
     await recordScene(9, async (imgPath, scene, idx) => {
       await page.evaluate(() => {
+        const sel = document.getElementById('demo-patient-select');
+        if (sel) sel.value = 'p_anasuya';
+        if (typeof onSelectDemoPatient === 'function') onSelectDemoPatient('p_anasuya');
+      });
+      await new Promise((r) => setTimeout(r, 1400));
+      await page.evaluate(() => {
+        window.scrollTo(0, 180);
         if (window.reminderSim) window.reminderSim.askFamilyInquiry('వెంకటయ్య');
       });
       await new Promise((r) => setTimeout(r, 1000));
