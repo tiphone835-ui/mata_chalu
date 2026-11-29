@@ -323,6 +323,24 @@ function handleUpdateRegisterEntry(req, res) {
 }
 
 /**
+ * DELETE /asha/:id/register/:entryId
+ * Deletes a register entry from SQLite register_entries table
+ */
+function handleDeleteRegisterEntry(req, res) {
+  const { entryId } = req.params;
+  try {
+    db.run(`DELETE FROM register_entries WHERE id = ?`, [entryId]);
+    res.json({
+      success: true,
+      message: 'Register entry deleted successfully.',
+      entryId
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+}
+
+/**
  * POST /asha/:id/register/entry
  * Adds a new register entry directly into SQLite register_entries table
  */
@@ -362,5 +380,6 @@ module.exports = {
   handleSetupVoice,
   handleParseVoiceSetup,
   handleUpdateRegisterEntry,
+  handleDeleteRegisterEntry,
   handleAddRegisterEntry
 };

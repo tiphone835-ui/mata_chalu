@@ -6,7 +6,7 @@ const url = require('url');
 const db = require('./db/db');
 const seedDatabase = require('./db/seed');
 
-const { handleMorningSummary, handleGetRegister, handleSetupVoice, handleParseVoiceSetup, handleUpdateRegisterEntry, handleAddRegisterEntry } = require('./routes/asha');
+const { handleMorningSummary, handleGetRegister, handleSetupVoice, handleParseVoiceSetup, handleUpdateRegisterEntry, handleDeleteRegisterEntry, handleAddRegisterEntry } = require('./routes/asha');
 const { handleReminderReply, handleGetPatientReminders } = require('./routes/reminders');
 const { handleRecordConsent } = require('./routes/consent');
 const { wisprFlowService } = require('./services/wisprflow');
@@ -107,6 +107,13 @@ function dispatchRoute(method, pathname, req, res) {
     req.params.id = registerUpdateMatch[1];
     req.params.entryId = registerUpdateMatch[2];
     return handleUpdateRegisterEntry(req, res);
+  }
+
+  // 3b2. DELETE /asha/:id/register/:entryId (ASHA Delete Register Entry)
+  if (method === 'DELETE' && registerUpdateMatch) {
+    req.params.id = registerUpdateMatch[1];
+    req.params.entryId = registerUpdateMatch[2];
+    return handleDeleteRegisterEntry(req, res);
   }
 
   // 3c. POST /asha/:id/register/entry (ASHA Add Register Entry)

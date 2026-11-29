@@ -789,6 +789,54 @@ class AshaRegisterScreen {
     this.render();
   }
 
+  async deleteEntry(entryId) {
+    if (!entryId) return;
+    const isTe = this.getCurrentLang() === 'te';
+    const isHi = this.getCurrentLang() === 'hi';
+    const confirmMsg = isTe 
+      ? 'ఈ రికార్డును ఖచ్చితంగా తొలగించాలనుకుంటున్నారా?' 
+      : (isHi ? 'क्या आप वाकई इस रिकॉर्ड को हटाना चाहते हैं?' : 'Are you sure you want to delete this record?');
+
+    if (!confirm(confirmMsg)) return;
+
+    // 1. Remove from active entries array
+    this.entries = (this.entries || []).filter(e => e.id !== entryId);
+
+    // 2. Remove from custom register if applicable
+    const customReg = this.customRegisters.find(c => c.id === this.activeTab);
+    if (customReg && customReg.entries) {
+      customReg.entries = customReg.entries.filter(e => e.id !== entryId);
+      this.saveCustomRegisters();
+    }
+
+    // 3. Remove from localStorage doorstep entries
+    try {
+      const key = `maata_doorstep_entries_${this.activeTab}`;
+      const saved = JSON.parse(localStorage.getItem(key) || '[]');
+      const filtered = saved.filter(e => e.id !== entryId);
+      localStorage.setItem(key, JSON.stringify(filtered));
+    } catch (e) {}
+
+    // 4. Delete from SQLite backend
+    try {
+      await fetch(`${this.apiBase}/asha/${this.ashaId}/register/${entryId}`, {
+        method: 'DELETE'
+      });
+    } catch (err) {
+      console.warn("Could not delete entry from backend:", err);
+    }
+
+    // 5. Close edit modal if open
+    this.closeEditModal();
+
+    // 6. Toast & Re-render
+    if (typeof showToast === 'function') {
+      showToast(isTe ? '✓ రికార్డు విజయవంతంగా తొలగించబడింది!' : (isHi ? '✓ रिकॉर्ड हटा दिया गया!' : '✓ Record deleted successfully!'));
+    }
+
+    this.render();
+  }
+
   render() {
     if (!this.container) return;
 
@@ -1009,10 +1057,15 @@ class AshaRegisterScreen {
                         <td>
                           <span class="text-xs font-mono text-slate-600">${entry.entry_date}</span>
                         </td>
-                        <td style="text-align: right;">
-                          <button onclick="window.ashaRegister.openEditModal('${entry.id}')" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg transition active:scale-95">
-                            ✏️ ${isTe ? 'సవరణ' : 'Edit'}
-                          </button>
+                        <td style="text-align: right; white-space: nowrap;">
+                          <div class="flex items-center justify-end gap-1.5">
+                            <button onclick="window.ashaRegister.openEditModal('${entry.id}')" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg transition active:scale-95" title="${isTe ? 'సవరణ' : 'Edit'}">
+                              ✏️ ${isTe ? 'సవరణ' : 'Edit'}
+                            </button>
+                            <button onclick="window.ashaRegister.deleteEntry('${entry.id}')" class="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold rounded-lg transition active:scale-95" title="${isTe ? 'తొలగించు' : 'Delete'}">
+                              🗑️ ${isTe ? 'తొలగించు' : (isHi ? 'हटाएं' : 'Delete')}
+                            </button>
+                          </div>
                         </td>
                       </tr>
                     `;
@@ -1062,11 +1115,16 @@ class AshaRegisterScreen {
           <input type="text" id="edit-notes" placeholder="${isTe ? 'గృహ సందర్శన ద్వారా ధృవీకరించాను' : 'Verified during home visit'}" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-xs">
         </div>
 
-        <div class="flex items-center justify-end gap-2 pt-2 border-t">
-          <button onclick="window.ashaRegister.closeEditModal()" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">${isTe ? 'రద్దు' : 'Cancel'}</button>
-          <button onclick="window.ashaRegister.saveManualCorrection(document.getElementById('edit-compliance-status').value, document.getElementById('edit-notes').value)" class="px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow">
-            ${isTe ? 'సేవ్ చేయండి (Save)' : 'Save Override'}
+        <div class="flex items-center justify-between pt-2 border-t">
+          <button type="button" onclick="window.ashaRegister.deleteEntry('${entry.id}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition flex items-center gap-1 active:scale-95">
+            <span>🗑️</span> <span>${isTe ? 'తొలగించు' : (isHi ? 'हटाएं' : 'Delete')}</span>
           </button>
+          <div class="flex items-center gap-2">
+            <button onclick="window.ashaRegister.closeEditModal()" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">${isTe ? 'రద్దు' : 'Cancel'}</button>
+            <button onclick="window.ashaRegister.saveManualCorrection(document.getElementById('edit-compliance-status').value, document.getElementById('edit-notes').value)" class="px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow">
+              ${isTe ? 'సేవ్ చేయండి (Save)' : 'Save Override'}
+            </button>
+          </div>
         </div>
       </div>
     `;
