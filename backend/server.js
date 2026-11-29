@@ -6,7 +6,7 @@ const url = require('url');
 const db = require('./db/db');
 const seedDatabase = require('./db/seed');
 
-const { handleMorningSummary, handleGetRegister, handleSetupVoice, handleParseVoiceSetup, handleUpdateRegisterEntry } = require('./routes/asha');
+const { handleMorningSummary, handleGetRegister, handleSetupVoice, handleParseVoiceSetup, handleUpdateRegisterEntry, handleAddRegisterEntry } = require('./routes/asha');
 const { handleReminderReply, handleGetPatientReminders } = require('./routes/reminders');
 const { handleRecordConsent } = require('./routes/consent');
 const { wisprFlowService } = require('./services/wisprflow');
@@ -107,6 +107,13 @@ function dispatchRoute(method, pathname, req, res) {
     req.params.id = registerUpdateMatch[1];
     req.params.entryId = registerUpdateMatch[2];
     return handleUpdateRegisterEntry(req, res);
+  }
+
+  // 3c. POST /asha/:id/register/entry (ASHA Add Register Entry)
+  const registerAddMatch = pathname.match(/^\/asha\/([a-zA-Z0-9_-]+)\/register\/entry$/);
+  if (method === 'POST' && registerAddMatch) {
+    req.params.id = registerAddMatch[1];
+    return handleAddRegisterEntry(req, res);
   }
 
   // 4. POST /asha/:id/setup-voice-parse

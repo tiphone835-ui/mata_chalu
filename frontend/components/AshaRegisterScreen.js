@@ -107,7 +107,19 @@ class AshaRegisterScreen {
       }
 
       const data = await res.json();
-      this.entries = data.entries || [];
+      const serverEntries = data.entries || [];
+
+      // Merge local doorstep entries recorded during household visits
+      let doorstepEntries = [];
+      try {
+        doorstepEntries = JSON.parse(localStorage.getItem(`maata_doorstep_entries_${tabName}`) || '[]');
+      } catch (e) {}
+
+      // Keep newest doorstep entries on top, deduplicating by id
+      const serverIds = new Set(serverEntries.map(e => e.id));
+      const freshDoorstep = doorstepEntries.filter(e => !serverIds.has(e.id));
+      
+      this.entries = [...freshDoorstep, ...serverEntries];
       this.isLoading = false;
       this.render();
     } catch (err) {
@@ -116,16 +128,39 @@ class AshaRegisterScreen {
     }
   }
 
-  addDoorstepEntry(registerType, entry) {
+  async addDoorstepEntry(registerType, entry) {
     if (!this.entries) this.entries = [];
-    this.entries.unshift(entry);
+    
+    // Save to localStorage immediately
     try {
       const key = `maata_doorstep_entries_${registerType}`;
       const saved = JSON.parse(localStorage.getItem(key) || '[]');
       saved.unshift(entry);
       localStorage.setItem(key, JSON.stringify(saved));
     } catch (e) {}
-    this.loadRegister(registerType);
+
+    // Also persist asynchronously to server SQLite database
+    try {
+      fetch(`${this.apiBase}/asha/${this.ashaId}/register/entry`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: entry.id,
+          patient_id: entry.patient_id || 'p_anasuya',
+          register_type: registerType,
+          entry_date: entry.entry_date || new Date().toISOString().split('T')[0],
+          service_or_drug_delivered: entry.service_or_drug_delivered,
+          compliance_status: entry.compliance_status || 'taken',
+          source: entry.source || 'doorstep voice',
+          notes: entry.notes || ''
+        })
+      }).catch(err => console.warn('Could not sync doorstep entry to backend:', err));
+    } catch (e) {}
+
+    // Prepend to current entries and reload matching tab
+    this.entries.unshift(entry);
+    this.activeTab = registerType;
+    await this.loadRegister(registerType);
   }
 
   loadLocalFallback(tabName) {
@@ -167,7 +202,34 @@ class AshaRegisterScreen {
           notes: 'సబ్-సెంటర్ వద్ద టిటి వ్యాక్సిన్ పూర్తయింది'
         }
       ];
-    } else if (tabName === 'child' || tabName === 'vaccine') {
+    } else if (tabName === 'child') {
+      this.entries = [
+        {
+          id: 'reg_child_1',
+          full_name: 'చిన్నారి సాయి',
+          alias_name: 'Baby Sai',
+          age_years: 0,
+          service_or_drug_delivered: 'వృద్ధి పర్యవేక్షణ & బరువు తనిఖీ (Growth Monitoring)',
+          dosage_instructions: 'నెలవారీ పౌష్టికాహార & శారీరక ఎదుగుదల పరిశీలన',
+          compliance_status: 'taken',
+          source: 'ASHA manual',
+          entry_date: today,
+          notes: 'బరువు: 7.2 కిలోలు. సాధారణ అభివృద్ధి'
+        },
+        {
+          id: 'reg_child_2',
+          full_name: 'చిన్నారి సాయి',
+          alias_name: 'Baby Sai',
+          age_years: 0,
+          service_or_drug_delivered: 'విటమిన్-A సిరప్ 1వ డోస్ (Vitamin A Drops)',
+          dosage_instructions: '9వ నెల విటమిన్-A వ్యాధినిరోధక డోస్',
+          compliance_status: 'taken',
+          source: 'voice reply',
+          entry_date: yesterday,
+          notes: 'తల్లి ధృవీకరించింది (Voice Verified)'
+        }
+      ];
+    } else if (tabName === 'vaccine') {
       this.entries = [
         {
           id: 'reg_2',
@@ -176,10 +238,10 @@ class AshaRegisterScreen {
           age_years: 0,
           service_or_drug_delivered: 'పెంటావాలెంట్-3 & పోలియో (OPV-3)',
           dosage_instructions: '14వ వారం ప్రభుత్వ ఉచిత టీకా',
-          compliance_status: 'due',
+          compliance_status: 'taken',
           source: 'ASHA manual',
           entry_date: today,
-          notes: 'రేపు టీకా సమయం'
+          notes: 'సబ్-సెంటర్లో విజయవంతంగా టీకా ఇవ్వబడింది'
         },
         {
           id: 'reg_2_prev',
@@ -654,6 +716,29 @@ class AshaRegisterScreen {
       this.saveCustomRegisters();
     } else {
       this.entries.unshift(newEntry);
+      try {
+        const key = `maata_doorstep_entries_${this.activeTab}`;
+        const saved = JSON.parse(localStorage.getItem(key) || '[]');
+        saved.unshift(newEntry);
+        localStorage.setItem(key, JSON.stringify(saved));
+      } catch (e) {}
+
+      try {
+        fetch(`${this.apiBase}/asha/${this.ashaId}/register/entry`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            id: newEntry.id,
+            patient_id: 'p_anasuya',
+            register_type: this.activeTab,
+            entry_date: newEntry.entry_date,
+            service_or_drug_delivered: newEntry.service_or_drug_delivered,
+            compliance_status: newEntry.compliance_status,
+            source: 'ASHA manual',
+            notes: newEntry.notes
+          })
+        }).catch(err => console.warn('Could not sync quick entry to backend:', err));
+      } catch (e) {}
     }
 
     const modal = document.getElementById('quick-add-modal');

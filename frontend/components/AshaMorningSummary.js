@@ -166,7 +166,17 @@ class AshaMorningSummary {
 
     // Automatically log attendance entry to Government Registers
     if (window.ashaRegister) {
-      window.ashaRegister.addDoorstepEntry('pregnant', {
+      let regType = 'pregnant';
+    if (home.category === 'IMMUNIZATION_DUE' || home.category === 'VACCINE') {
+      regType = 'vaccine';
+    } else if (home.category === 'CHILD' || home.category === 'INFANT') {
+      regType = 'child';
+    } else if (home.category === 'CHRONIC_ELDERLY' || home.category === 'NCD') {
+      regType = 'household';
+    } else if (home.category === 'CONFIDENTIAL_CARE') {
+      regType = 'hiv';
+    }
+    window.ashaRegister.addDoorstepEntry(regType, {
         id: `att_${Date.now()}`,
         full_name: home.patientName,
         alias_name: home.englishName,

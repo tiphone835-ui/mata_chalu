@@ -586,6 +586,38 @@
   </header>
 
   <!-- ======================================================== -->
+  <!-- 3. NAVIGATION TABS BAR (NHM Health Portal Nav) -->
+  <!-- ======================================================== -->
+  <nav class="portal-nav-bar px-6">
+    <div class="max-w-[1440px] mx-auto flex items-center gap-1 overflow-x-auto">
+      <button id="nav-home" onclick="switchMainTab('home')" class="portal-nav-tab active">
+        <span class="text-base">🏠</span>
+        <span id="tab-label-home">హోమ్</span>
+      </button>
+      <button id="nav-morning-brief" onclick="switchMainTab('morning-brief')" class="portal-nav-tab">
+        <span class="text-base">🌅</span>
+        <span id="tab-label-morning">ఉదయపు నివేదిక</span>
+      </button>
+      <button id="nav-voice-setup" onclick="switchMainTab('voice-setup')" class="portal-nav-tab">
+        <span class="text-base">🎙️</span>
+        <span id="tab-label-ambient">గడప వద్ద వాయిస్ నమోదు</span>
+      </button>
+      <button id="nav-asha-register" onclick="switchMainTab('asha-register')" class="portal-nav-tab">
+        <span class="text-base">📋</span>
+        <span id="tab-label-registers">5 ప్రభుత్వ రిజిస్టర్లు</span>
+      </button>
+      <button id="nav-family-simulator" onclick="switchMainTab('family-simulator')" class="portal-nav-tab">
+        <span class="text-base">📞</span>
+        <span id="tab-label-calls">1-మాట వాయిస్ కాల్స్</span>
+      </button>
+      <button id="nav-safety-audit" onclick="switchMainTab('safety-audit')" class="portal-nav-tab">
+        <span class="text-base">🛡️</span>
+        <span id="tab-label-safety">భద్రత & ఆడిట్ లాగ్</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ======================================================== -->
   <!-- 4. MAIN CONTENT CONTAINER -->
   <!-- ======================================================== -->
   <main class="portal-container mt-6">

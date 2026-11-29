@@ -203,29 +203,56 @@ function seedDatabase() {
     ['rem_sai_1', 'p_sai', 'sch_sai_vaccine', tomorrow, '09:00:00', 'SCHEDULED']);
 
   // 8. AUTO-FILLED REGISTER ENTRIES
-  // Pregnant register
+  // 8. INITIAL REGISTER ENTRIES (5 Government Registers)
+  // Pregnant register (ANC / Maternal)
   db.run(`
-    INSERT INTO register_entries (id, asha_worker_id, patient_id, register_type, entry_date, service_or_drug_delivered, compliance_status, source, source_reminder_id)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `, ['reg_1', 'asha_1', 'p_anasuya', 'pregnant', today, 'ఐరన్ & ఫోలిక్ యాసిడ్ (IFA) మాత్ర', 'taken', 'voice reply', 'rem_ana_3']);
+    INSERT INTO register_entries (id, asha_worker_id, patient_id, register_type, entry_date, service_or_drug_delivered, compliance_status, source, source_reminder_id, notes)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `, ['reg_1', 'asha_1', 'p_anasuya', 'pregnant', today, 'ఐరన్ & ఫోలిక్ యాసిడ్ (IFA) మాత్ర', 'taken', 'voice reply', 'rem_ana_3', 'తీసుకున్నా (Voice Verified)']);
 
-  // Child/Vaccine register
   db.run(`
-    INSERT INTO register_entries (id, asha_worker_id, patient_id, register_type, entry_date, service_or_drug_delivered, compliance_status, source, source_reminder_id)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `, ['reg_2', 'asha_1', 'p_sai', 'vaccine', tomorrow, 'పెంటావాలెంట్-3 & పోలియో (OPV-3)', 'due', 'ASHA manual', 'rem_sai_1']);
+    INSERT INTO register_entries (id, asha_worker_id, patient_id, register_type, entry_date, service_or_drug_delivered, compliance_status, source, source_reminder_id, notes)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `, ['reg_1_pnc', 'asha_1', 'p_anasuya', 'pregnant', yesterday, '4వ నెల టిటి ఇంజెక్షన్ & కాల్షియం మాత్రలు', 'taken', 'ASHA manual', null, 'సబ్-సెంటర్ వద్ద టిటి వ్యాక్సిన్ పూర్తయింది']);
 
-  // Household / NCD register
+  // Child register (<2 Years Growth & Nutrition)
   db.run(`
-    INSERT INTO register_entries (id, asha_worker_id, patient_id, register_type, entry_date, service_or_drug_delivered, compliance_status, source, source_reminder_id)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `, ['reg_3', 'asha_1', 'p_venkatiah', 'household', today, 'రక్తపోటు (BP) నియంత్రణ మాత్ర', 'postponed', 'voice reply', 'rem_venk_3']);
+    INSERT INTO register_entries (id, asha_worker_id, patient_id, register_type, entry_date, service_or_drug_delivered, compliance_status, source, source_reminder_id, notes)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `, ['reg_child_1', 'asha_1', 'p_sai', 'child', today, 'వృద్ధి పర్యవేక్షణ & బరువు తనిఖీ (Growth Monitoring)', 'taken', 'ASHA manual', null, 'బరువు: 7.2 కిలోలు. సాధారణ శారీరక ఎదుగుదల']);
+
+  db.run(`
+    INSERT INTO register_entries (id, asha_worker_id, patient_id, register_type, entry_date, service_or_drug_delivered, compliance_status, source, source_reminder_id, notes)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `, ['reg_child_2', 'asha_1', 'p_sai', 'child', yesterday, 'విటమిన్-A సిరప్ 1వ డోస్ (Vitamin A Drops)', 'taken', 'voice reply', null, 'తల్లి ధృవీకరించింది (Voice Verified)']);
+
+  // Universal Vaccine register (Immunization)
+  db.run(`
+    INSERT INTO register_entries (id, asha_worker_id, patient_id, register_type, entry_date, service_or_drug_delivered, compliance_status, source, source_reminder_id, notes)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `, ['reg_2', 'asha_1', 'p_sai', 'vaccine', today, 'పెంటావాలెంట్-3 & పోలియో (OPV-3)', 'taken', 'ASHA manual', 'rem_sai_1', 'సబ్-సెంటర్లో విజయవంతంగా టీకా ఇవ్వబడింది']);
+
+  db.run(`
+    INSERT INTO register_entries (id, asha_worker_id, patient_id, register_type, entry_date, service_or_drug_delivered, compliance_status, source, source_reminder_id, notes)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `, ['reg_2_prev', 'asha_1', 'p_sai', 'vaccine', yesterday, 'పెంటావాలెంట్-2 & రోటావైరస్ 2వ డోస్', 'taken', 'ASHA manual', null, '10వ వారం షెడ్యూల్ ప్రకారం సమయానికి పూర్తయింది']);
+
+  // Household / NCD register (Hypertension & Diabetes)
+  db.run(`
+    INSERT INTO register_entries (id, asha_worker_id, patient_id, register_type, entry_date, service_or_drug_delivered, compliance_status, source, source_reminder_id, notes)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `, ['reg_3', 'asha_1', 'p_venkatiah', 'household', today, 'రక్తపోటు (BP) నియంత్రణ మాత్ర (Amlodipine 5mg)', 'taken', 'voice reply', 'rem_venk_3', 'తీసుకున్నా (Voice Verified) • BP 130/85']);
+
+  db.run(`
+    INSERT INTO register_entries (id, asha_worker_id, patient_id, register_type, entry_date, service_or_drug_delivered, compliance_status, source, source_reminder_id, notes)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `, ['reg_3_sugar', 'asha_1', 'p_venkatiah', 'household', yesterday, 'ఫాస్టింగ్ గ్లూకోజ్ షుగర్ తనిఖీ (132 mg/dL)', 'taken', 'ASHA manual', null, 'నెలవారీ మధుమేహ పర్యవేక్షణ']);
 
   // HIV/Confidential register (Requires consent & auth)
   db.run(`
     INSERT INTO register_entries (id, asha_worker_id, patient_id, register_type, entry_date, service_or_drug_delivered, compliance_status, source, source_reminder_id, notes)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `, ['reg_4', 'asha_1', 'p_ravi', 'hiv', today, 'ప్రత్యేక నియమిత చికిత్స (ART)', 'missed', 'voice reply', 'rem_ravi_3', 'వరుసగా రెండు రోజులు మిస్ అయ్యారు. గృహ సందర్శన అవసరం.']);
+  `, ['reg_4', 'asha_1', 'p_ravi', 'hiv', today, 'ప్రత్యేక నియమిత చికిత్స (ART Regimen)', 'missed', 'voice reply', 'rem_ravi_3', 'వరుసగా రెండు రోజులు మిస్ అయ్యారు. గృహ సందర్శన అవసరం.']);
 
   // ========================================================
   // 9. DeFRID / LGD ADMINISTRATIVE HIERARCHY & ROLES SEEDING

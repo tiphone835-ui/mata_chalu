@@ -322,10 +322,45 @@ function handleUpdateRegisterEntry(req, res) {
   });
 }
 
+/**
+ * POST /asha/:id/register/entry
+ * Adds a new register entry directly into SQLite register_entries table
+ */
+function handleAddRegisterEntry(req, res) {
+  const ashaId = req.params.id;
+  const {
+    patient_id = 'p_anasuya',
+    register_type = 'pregnant',
+    entry_date = new Date().toISOString().split('T')[0],
+    service_or_drug_delivered = '',
+    compliance_status = 'taken',
+    source = 'doorstep voice',
+    notes = '',
+    dosage_instructions = ''
+  } = req.body || {};
+
+  const entryId = req.body && req.body.id ? req.body.id : `reg_${Date.now()}`;
+  try {
+    db.run(`
+      INSERT INTO register_entries (id, asha_worker_id, patient_id, register_type, entry_date, service_or_drug_delivered, compliance_status, source, notes)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `, [entryId, ashaId, patient_id, register_type, entry_date, service_or_drug_delivered, compliance_status, source, notes]);
+
+    res.json({
+      success: true,
+      entryId,
+      message: 'Entry successfully added to official register.'
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+}
+
 module.exports = {
   handleMorningSummary,
   handleGetRegister,
   handleSetupVoice,
   handleParseVoiceSetup,
-  handleUpdateRegisterEntry
+  handleUpdateRegisterEntry,
+  handleAddRegisterEntry
 };

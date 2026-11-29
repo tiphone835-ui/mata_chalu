@@ -26,7 +26,7 @@ function createMockRes() {
   handleGetRegister(req, res);
 
   assert.strictEqual(res.statusCode, 200);
-  assert.strictEqual(res.body.count, 1);
+  assert.ok(res.body.count >= 1);
   assert.strictEqual(res.body.entries[0].full_name, 'బోడ అనసూయ');
   assert.strictEqual(res.body.entries[0].source, 'voice reply', 'Source must be voice reply');
   console.log('✓ Test 1 Passed: Register contains auto-filled voice reply.\n');
