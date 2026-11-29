@@ -5,7 +5,9 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "test": "node backend/test_api.js && node backend/test_register_flow.js && node backend/test_guardrails.js && node backend/test_morning_summary.js",
+    "seed": "node backend/db/seed.js"
   },
   "keywords": [
     "telangana",

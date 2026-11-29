@@ -101,17 +101,15 @@ Wispr Flow's **Voice Interface API (`api.wisprflow.ai`)** is the core speech int
 git clone https://github.com/<your-username>/mata_chalu.git
 cd mata_chalu
 
-# 2. Run automated verification test suite across all 6 modules
-node backend/test_api.js
-node backend/test_wisprflow.js
-node backend/test_guardrails.js
+# 2. Run the automated test suites (All 4 verification modules)
+npm test
 
-# 3. Start the Backend API Server (Runs on port 4000)
-node backend/server.js
+# 3. Start the Unified Server (Zero external dependencies - Node.js + SQLite)
+npm start
+# or: node server.js
 
-# 4. Open the Web PWA in any browser
-Start-Process index.html   # On Windows
-# or open index.html directly in Chrome / Edge
+# 4. Open in any browser
+# http://localhost:3000
 ```
 
 ---
