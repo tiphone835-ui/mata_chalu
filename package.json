@@ -7,8 +7,8 @@
   },
   "scripts": {
     "build": "echo 'Maata Chalu Build Complete'",
-    "start": "node local_server.js",
-    "dev": "node local_server.js",
+    "start": "node scripts/local_server.js",
+    "dev": "node scripts/local_server.js",
     "test": "node backend/test_api.js && node backend/test_register_flow.js && node backend/test_guardrails.js && node backend/test_morning_summary.js",
     "seed": "node backend/db/seed.js"
   },

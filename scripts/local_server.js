@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const url = require('url');
 
-const { handleRequest } = require('./backend/server');
+const { handleRequest } = require('../backend/server');
 
 const PORT = process.env.PORT || 3000;
 
@@ -46,8 +46,8 @@ const server = http.createServer((req, res) => {
   let reqPath = pathname;
   if (reqPath === '/' || reqPath === '') reqPath = '/index.html';
 
-  const publicFilePath = path.join(__dirname, 'public', reqPath);
-  const rootFilePath = path.join(__dirname, reqPath);
+  const publicFilePath = path.join(__dirname, '..', 'public', reqPath);
+  const rootFilePath = path.join(__dirname, '..', reqPath);
   const filePath = (fs.existsSync(publicFilePath) && fs.statSync(publicFilePath).isFile()) ? publicFilePath : rootFilePath;
   const ext = path.extname(filePath).toLowerCase();
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
