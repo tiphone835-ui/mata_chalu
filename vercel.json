@@ -1,17 +1,24 @@
 {
   "version": 2,
-  "rewrites": [
+  "routes": [
     {
-      "source": "/pitch-deck",
-      "destination": "/pitch_deck.html"
+      "src": "^/$",
+      "dest": "/index.html"
     },
     {
-      "source": "/pitch-deck.pdf",
-      "destination": "/Maata_Chalu_Pitch_Deck.pdf"
+      "src": "^/pitch-deck$",
+      "dest": "/pitch_deck.html"
     },
     {
-      "source": "/health",
-      "destination": "/health.json"
+      "src": "^/pitch-deck.pdf$",
+      "dest": "/Maata_Chalu_Pitch_Deck.pdf"
+    },
+    {
+      "src": "^/health$",
+      "dest": "/health.json"
+    },
+    {
+      "handle": "filesystem"
     }
   ]
 }
