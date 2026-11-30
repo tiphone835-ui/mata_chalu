@@ -3,7 +3,10 @@
   "routes": [
     {
       "src": "^/$",
-      "dest": "/index.html"
+      "status": 302,
+      "headers": {
+        "Location": "/index.html"
+      }
     },
     {
       "src": "^/pitch-deck$",
