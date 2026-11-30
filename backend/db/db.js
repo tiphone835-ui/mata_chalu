@@ -1,6 +1,7 @@
 // Database connection using built-in Node 22+ SQLite (DatabaseSync)
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 
 let DatabaseSync;
 try {
@@ -14,8 +15,9 @@ const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTI
 const BUNDLED_DB_PATH = path.join(__dirname, 'maata_chalu.db');
 const SCHEMA_PATH = path.join(__dirname, 'schema.sql');
 
-// On serverless platforms (Vercel), only /tmp is writable
-const DB_PATH = isServerless ? path.join('/tmp', 'maata_chalu.db') : BUNDLED_DB_PATH;
+// Use os.tmpdir() for serverless platforms (writable /tmp)
+const TMP_DIR = os.tmpdir();
+const DB_PATH = isServerless ? path.join(TMP_DIR, 'maata_chalu.db') : BUNDLED_DB_PATH;
 
 let dbInstance = null;
 
@@ -28,18 +30,32 @@ function getDatabase() {
       try {
         fs.copyFileSync(BUNDLED_DB_PATH, DB_PATH);
       } catch (e) {
-        console.error('Failed to copy bundled DB to /tmp:', e);
+        console.warn('Note: Could not copy bundled DB to tmpdir:', e.message);
       }
     }
-    dbInstance = new DatabaseSync(DB_PATH);
-    // Initialize Schema if needed
+    
+    // Attempt to open file DB, fallback to in-memory SQLite if filesystem is read-only
     try {
-      if (fs.existsSync(SCHEMA_PATH)) {
-        const schemaSql = fs.readFileSync(SCHEMA_PATH, 'utf8');
-        dbInstance.exec(schemaSql);
-      }
+      dbInstance = new DatabaseSync(DB_PATH);
     } catch (e) {
-      // Schema already initialized
+      console.warn('Falling back to in-memory SQLite database:', e.message);
+      try {
+        dbInstance = new DatabaseSync(':memory:');
+      } catch (e2) {
+        dbInstance = null;
+      }
+    }
+
+    // Initialize Schema if needed
+    if (dbInstance) {
+      try {
+        if (fs.existsSync(SCHEMA_PATH)) {
+          const schemaSql = fs.readFileSync(SCHEMA_PATH, 'utf8');
+          dbInstance.exec(schemaSql);
+        }
+      } catch (e) {
+        // Schema already initialized
+      }
     }
   }
   return dbInstance;
