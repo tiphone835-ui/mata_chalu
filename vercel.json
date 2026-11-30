@@ -11,7 +11,7 @@
     },
     {
       "source": "/health",
-      "destination": "/api/server"
+      "destination": "/health.json"
     }
   ]
 }
