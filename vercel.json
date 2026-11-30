@@ -2,28 +2,28 @@
   "version": 2,
   "functions": {
     "api/index.js": {
-      "includeFiles": "backend/**"
+      "includeFiles": "{index.html,styles.css,app.js,manifest.json,sw.js,pitch_deck.html,Maata_Chalu_Pitch_Deck.pdf,frontend/**,backend/**}"
     }
   },
   "rewrites": [
     {
       "source": "/pitch-deck",
-      "destination": "/pitch_deck.html"
+      "destination": "/api/index.js"
     },
     {
       "source": "/pitch_deck",
-      "destination": "/pitch_deck.html"
+      "destination": "/api/index.js"
     },
     {
       "source": "/pitch-deck.pdf",
-      "destination": "/Maata_Chalu_Pitch_Deck.pdf"
+      "destination": "/api/index.js"
     },
     {
       "source": "/pitch_deck.pdf",
-      "destination": "/Maata_Chalu_Pitch_Deck.pdf"
+      "destination": "/api/index.js"
     },
     {
-      "source": "/(asha|reminder|patient|consent|api|health|reset-demo)(.*)",
+      "source": "/(.*)",
       "destination": "/api/index.js"
     }
   ]
