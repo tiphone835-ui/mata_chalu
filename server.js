@@ -3,7 +3,7 @@
 // Zero external dependencies - uses native Node.js and SQLite
 
 const http = require('http');
-const handler = require('./api/index');
+const handler = require('./api/server');
 
 const PORT = process.env.PORT || 3000;
 const server = http.createServer(handler);

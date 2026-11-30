@@ -2,6 +2,10 @@
   "version": 2,
   "rewrites": [
     {
+      "source": "/",
+      "destination": "/index.html"
+    },
+    {
       "source": "/pitch-deck",
       "destination": "/pitch_deck.html"
     },
@@ -19,7 +23,7 @@
     },
     {
       "source": "/(health|asha|reminder|patient|consent|reset-demo|api)(.*)",
-      "destination": "/api/index.js"
+      "destination": "/api/server.js"
     }
   ]
 }
