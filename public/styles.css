@@ -1,0 +1,709 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary-navy: #0f172a;
+  --secondary-navy: #1e293b;
+  --accent-blue: #2563eb;
+  --accent-blue-hover: #1d4ed8;
+  --accent-emerald: #059669;
+  --accent-emerald-light: #ecfdf5;
+  --bg-slate: #f8fafc;
+  --card-bg: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-slate: #e2e8f0;
+  --border-subtle: #cbd5e1;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Inter', 'Noto Sans Telugu', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  background-color: #f1f5f9;
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================================
+   ENTERPRISE DESKTOP & MOBILE VIEWPORT SYSTEM
+   ============================================================ */
+
+/* Default: Full Enterprise Portal Dashboard (Wide) */
+.portal-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 24px 40px;
+  transition: max-width 0.3s ease;
+}
+
+/* Mobile Handheld Field View Mode (when toggled) */
+body.mode-mobile .portal-container {
+  max-width: 480px;
+  padding: 0 12px 60px;
+}
+
+body.mode-mobile .enterprise-kpi-grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+body.mode-mobile .desktop-hide {
+  display: none !important;
+}
+
+/* ============================================================
+   OFFICIAL GOVERNMENT HEADER & TELEMETRY STRIP
+   ============================================================ */
+
+.gov-official-strip {
+  background: #0f172a;
+  border-bottom: 2px solid #2563eb;
+  color: #94a3b8;
+  font-size: 11px;
+  padding: 6px 24px;
+}
+
+.gov-brand-header {
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-slate);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.portal-nav-bar {
+  background: #f8fafc;
+  border-bottom: 1px solid var(--border-slate);
+}
+
+.portal-nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  background: transparent;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+}
+
+.portal-nav-tab:hover {
+  color: #1e3a8a;
+  background: #f1f5f9;
+}
+
+.portal-nav-tab.active {
+  color: #2563eb;
+  border-bottom-color: #2563eb;
+  background: #ffffff;
+  font-weight: 700;
+}
+
+/* ============================================================
+   KPI EXECUTIVE CARDS
+   ============================================================ */
+
+.kpi-card {
+  background: #ffffff;
+  border: 1px solid var(--border-slate);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+}
+
+.kpi-icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   AUDIO WAVEFORM & VISUALIZER
+   ============================================================ */
+
+.audio-visualizer-wrap {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 28px;
+}
+
+.voice-wave-bar {
+  width: 4px;
+  height: 8px;
+  background-color: #2563eb;
+  border-radius: 4px;
+  transition: height 0.15s ease;
+}
+
+.visualizer-active .voice-wave-bar {
+  animation: wavePulse 1s ease-in-out infinite alternate;
+}
+
+.visualizer-active .voice-wave-bar:nth-child(1) { animation-delay: 0.1s; }
+.visualizer-active .voice-wave-bar:nth-child(2) { animation-delay: 0.3s; }
+.visualizer-active .voice-wave-bar:nth-child(3) { animation-delay: 0.15s; }
+.visualizer-active .voice-wave-bar:nth-child(4) { animation-delay: 0.4s; }
+.visualizer-active .voice-wave-bar:nth-child(5) { animation-delay: 0.25s; }
+.visualizer-active .voice-wave-bar:nth-child(6) { animation-delay: 0.35s; }
+.visualizer-active .voice-wave-bar:nth-child(7) { animation-delay: 0.2s; }
+
+@keyframes wavePulse {
+  0% { height: 4px; opacity: 0.5; }
+  100% { height: 26px; opacity: 1; }
+}
+
+/* Mic Recording Glow */
+.rec-pulse-glow {
+  animation: recGlow 1.6s infinite;
+}
+
+@keyframes recGlow {
+  0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.6); }
+  70% { box-shadow: 0 0 0 14px rgba(220, 38, 38, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+}
+
+/* ============================================================
+   CORPORATE DATA TABLES
+   ============================================================ */
+
+.gov-data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.gov-data-table th {
+  background: #f8fafc;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 12px 16px;
+  border-bottom: 2px solid #cbd5e1;
+  text-align: left;
+}
+
+.gov-data-table td {
+  padding: 14px 16px;
+  font-size: 13px;
+  color: #1e293b;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.gov-data-table tr:hover td {
+  background-color: #f8fafc;
+}
+
+/* Status Badges */
+.badge-compliant {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.badge-urgent {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.badge-postponed {
+  background: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fde68a;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.badge-protected {
+  background: #f5f3ff;
+  color: #5b21b6;
+  border: 1px solid #ddd6fe;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ============================================================
+   RESPONSIVE UTILITIES
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .portal-container {
+    padding: 0 12px 40px;
+  }
+  .portal-nav-bar {
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+
+/* ============================================================
+   OFFICIAL CLINICAL PRINT & EXPORT STYLING
+   ============================================================ */
+@media print {
+  .gov-official-strip,
+  .gov-brand-header,
+  .portal-nav-bar,
+  .enterprise-kpi-grid,
+  button,
+  input,
+  select,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 0 !important;
+  }
+
+  .portal-container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .gov-data-table {
+    border: 1px solid #000000 !important;
+  }
+
+  .gov-data-table th,
+  .gov-data-table td {
+    border: 1px solid #000000 !important;
+    color: #000000 !important;
+    padding: 6px 8px !important;
+    font-size: 11px !important;
+  }
+}
+
+
+/* ============================================================
+   STARTUP SPLASH SCREEN & APP LOGO ANIMATION
+   ============================================================ */
+
+#app-splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: radial-gradient(circle at center, #0f1e36 0%, #060b17 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.7s;
+}
+
+#app-splash-screen.splash-hidden {
+  opacity: 0;
+  transform: scale(1.08);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.splash-animation-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  z-index: 10;
+  padding: 20px;
+}
+
+/* Concentric Voice Waves Expansion Rings */
+.splash-pulse-rings {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 140px;
+  height: 140px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.splash-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(59, 130, 246, 0.4);
+  animation: splashRingExpand 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+.splash-ring:nth-child(2) {
+  animation-delay: 0.6s;
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.splash-ring:nth-child(3) {
+  animation-delay: 1.2s;
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+@keyframes splashRingExpand {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+/* Central Glowing Emblem */
+.splash-logo-emblem {
+  width: 90px;
+  height: 90px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 50%, #059669 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  color: #ffffff;
+  box-shadow: 0 0 50px rgba(37, 99, 235, 0.6), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+  position: relative;
+  z-index: 5;
+  animation: splashEmblemPop 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes splashEmblemPop {
+  0% {
+    transform: scale(0) rotate(-20deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.15) rotate(5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* Audio Waveform in Splash */
+.splash-waveform {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  margin-top: 20px;
+}
+
+.splash-wave-bar {
+  width: 4px;
+  height: 6px;
+  background: linear-gradient(to top, #3b82f6, #34d399);
+  border-radius: 4px;
+  animation: splashWave 1.2s ease-in-out infinite alternate;
+}
+
+.splash-wave-bar:nth-child(1) { animation-delay: 0.1s; }
+.splash-wave-bar:nth-child(2) { animation-delay: 0.3s; }
+.splash-wave-bar:nth-child(3) { animation-delay: 0.5s; }
+.splash-wave-bar:nth-child(4) { animation-delay: 0.2s; }
+.splash-wave-bar:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes splashWave {
+  0% { height: 6px; }
+  100% { height: 28px; }
+}
+
+/* Animated Titles */
+.splash-title-te {
+  font-size: 38px;
+  font-weight: 900;
+  color: #ffffff;
+  margin-top: 18px;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 30px rgba(56, 189, 248, 0.6);
+  animation: splashFadeUp 0.8s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  font-family: 'Noto Sans Telugu', system-ui, sans-serif;
+}
+
+.splash-title-en {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  color: #93c5fd;
+  margin-top: 4px;
+  text-transform: uppercase;
+  animation: splashFadeUp 0.8s 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.splash-subtitle {
+  font-size: 13px;
+  color: #94a3b8;
+  margin-top: 8px;
+  font-weight: 500;
+  max-width: 380px;
+  line-height: 1.4;
+  animation: splashFadeUp 0.8s 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes splashFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Shimmer Progress Line */
+.splash-progress-track {
+  width: 220px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  margin-top: 28px;
+  overflow: hidden;
+  position: relative;
+  animation: splashFadeUp 0.8s 0.8s both;
+}
+
+.splash-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb, #10b981);
+  border-radius: 10px;
+  animation: splashProgressFill 1.8s ease-in-out forwards;
+}
+
+@keyframes splashProgressFill {
+  0% { width: 0%; }
+  60% { width: 75%; }
+  100% { width: 100%; }
+}
+
+/* Skip Button */
+.splash-skip-btn {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #94a3b8;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  z-index: 20;
+}
+
+.splash-skip-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+
+/* ============================================================
+   HOME PAGE INTERACTIVE OPTION BOXES SYSTEM
+   ============================================================ */
+
+.home-action-box {
+  background: #ffffff;
+  border: 1.5px solid var(--border-slate);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.home-action-box:hover {
+  transform: translateY(-5px);
+  border-color: #3b82f6;
+  box-shadow: 0 16px 32px -8px rgba(37, 99, 235, 0.12), 0 0 0 1px #3b82f6;
+}
+
+.home-action-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: transparent;
+  transition: background 0.2s ease;
+}
+
+.home-action-box:hover::before {
+  background: linear-gradient(90deg, #2563eb, #10b981);
+}
+
+.box-icon-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  margin-bottom: 16px;
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.4);
+}
+
+.box-open-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #2563eb;
+  padding-top: 14px;
+  border-top: 1px solid #f1f5f9;
+  margin-top: 16px;
+  transition: gap 0.2s ease, color 0.2s ease;
+}
+
+.home-action-box:hover .box-open-btn {
+  color: #1d4ed8;
+  gap: 10px;
+}
+
+.back-to-home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #ffffff;
+  border: 1px solid var(--border-slate);
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+
+.back-to-home-btn:hover {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #94a3b8;
+  transform: translateX(-2px);
+}
+
+
+/* ============================================================
+   OFFICIAL GOVERNMENT ASHA LOGIN PORTAL
+   ============================================================ */
+
+#app-login-screen {
+  min-height: 100vh;
+  width: 100%;
+  background: radial-gradient(circle at 50% 20%, #1e293b 0%, #0f172a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 540px;
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  transition: max-width 0.3s ease;
+  animation: loginSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.login-card.register-mode {
+  max-width: 660px;
+}
+
+@keyframes loginSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.evaluator-credentials-box {
+  background: #eff6ff;
+  border: 1.5px dashed #3b82f6;
+  border-radius: 16px;
+  padding: 18px;
+  margin-top: 20px;
+}

@@ -8,28 +8,32 @@ function seedDatabase() {
     return;
   }
   
-  // Clean existing data
-  rawDb.exec(`
-    DELETE FROM audit_logs;
-    DELETE FROM register_entries;
-    DELETE FROM replies;
-    DELETE FROM reminders;
-    DELETE FROM schedules;
-    DELETE FROM consents;
-    DELETE FROM confidential_health_profiles;
-    DELETE FROM patients;
-    DELETE FROM households;
-    DELETE FROM asha_workers;
-    DELETE FROM users;
-    DELETE FROM user_roles;
-    DELETE FROM village_phc_mapping;
-    DELETE FROM health_facilities;
-    DELETE FROM villages;
-    DELETE FROM blocks;
-    DELETE FROM sub_districts;
-    DELETE FROM districts;
-    DELETE FROM states;
-  `);
+  // Clean existing data safely
+  try {
+    rawDb.exec(`
+      DELETE FROM audit_logs;
+      DELETE FROM register_entries;
+      DELETE FROM replies;
+      DELETE FROM reminders;
+      DELETE FROM schedules;
+      DELETE FROM consents;
+      DELETE FROM confidential_health_profiles;
+      DELETE FROM patients;
+      DELETE FROM households;
+      DELETE FROM asha_workers;
+      DELETE FROM users;
+      DELETE FROM user_roles;
+      DELETE FROM village_phc_mapping;
+      DELETE FROM health_facilities;
+      DELETE FROM villages;
+      DELETE FROM blocks;
+      DELETE FROM sub_districts;
+      DELETE FROM districts;
+      DELETE FROM states;
+    `);
+  } catch (e) {
+    console.warn('Seed clean note:', e.message);
+  }
 
   const today = new Date().toISOString().split('T')[0];
   const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];

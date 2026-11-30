@@ -70,7 +70,9 @@ module.exports = (req, res) => {
 
     // Normalize and sanitize path
     const safePath = path.normalize(pathname).replace(/^(\.\.[\/\\])+/, '');
-    const filePath = path.join(__dirname, '..', safePath);
+    const publicPath = path.join(__dirname, '..', 'public', safePath);
+    const rootPath = path.join(__dirname, '..', safePath);
+    const filePath = (fs.existsSync(publicPath) && fs.statSync(publicPath).isFile()) ? publicPath : rootPath;
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
 

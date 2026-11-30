@@ -2,6 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
+const SCHEMA_SQL = require('./schema_sql');
 
 let DatabaseSync;
 try {
@@ -13,7 +14,6 @@ try {
 
 const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
 const BUNDLED_DB_PATH = path.join(__dirname, 'maata_chalu.db');
-const SCHEMA_PATH = path.join(__dirname, 'schema.sql');
 
 // Use os.tmpdir() for serverless platforms (writable /tmp)
 const TMP_DIR = os.tmpdir();
@@ -46,13 +46,10 @@ function getDatabase() {
       }
     }
 
-    // Initialize Schema if needed
+    // Initialize Schema from embedded JS string (100% reliable in serverless)
     if (dbInstance) {
       try {
-        if (fs.existsSync(SCHEMA_PATH)) {
-          const schemaSql = fs.readFileSync(SCHEMA_PATH, 'utf8');
-          dbInstance.exec(schemaSql);
-        }
+        dbInstance.exec(SCHEMA_SQL);
       } catch (e) {
         // Schema already initialized
       }
