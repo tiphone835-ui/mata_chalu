@@ -1,0 +1,9 @@
+{
+  "name": "Maata Chalu (మాట చాలు) Voice-First Clinical Co-Pilot",
+  "version": "1.0.0-hackathon-mvp",
+  "status": "healthy",
+  "hackathon": "Scaler x Wispr Flow Hackathon",
+  "deployment": "Vercel Edge Global CDN",
+  "pwa": "active",
+  "timestamp": "2026-11-30T06:05:00.000Z"
+}

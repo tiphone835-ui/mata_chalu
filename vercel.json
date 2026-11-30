@@ -1,12 +1,5 @@
 {
-  "outputDirectory": "public",
-  "redirects": [
-    {
-      "source": "/",
-      "destination": "/index.html",
-      "permanent": false
-    }
-  ],
+  "version": 2,
   "rewrites": [
     {
       "source": "/pitch-deck",

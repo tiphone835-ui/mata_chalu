@@ -2,11 +2,7 @@
   "name": "maata-chalu",
   "version": "1.0.0",
   "description": "Voice-first health reminder system for rural Telangana and ASHA workers",
-  "engines": {
-    "node": ">=20.0.0"
-  },
   "scripts": {
-    "build": "echo 'Maata Chalu Build Complete'",
     "start": "node scripts/local_server.js",
     "dev": "node scripts/local_server.js",
     "test": "node backend/test_api.js && node backend/test_register_flow.js && node backend/test_guardrails.js && node backend/test_morning_summary.js",
